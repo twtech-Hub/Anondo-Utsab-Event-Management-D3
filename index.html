@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আনন্দ উৎসব - ইভেন্ট ম্যানেজমেন্ট | বাংলাদেশের নিজস্ব আয়োজক</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom Styles -->
+    <style>
+        * {
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+        }
+        .bangla-font {
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .english-font {
+            font-family: 'Poppins', sans-serif;
+        }
+        .nakshi-border {
+            background-image: repeating-linear-gradient(45deg, #0d9488 0px, #0d9488 2px, transparent 2px, transparent 8px);
+        }
+        .rickshaw-pattern {
+            background-color: #fef3c7;
+            background-image: radial-gradient(circle at 10px 10px, #b45309 2px, transparent 2px), radial-gradient(circle at 30px 25px, #b45309 2px, transparent 2px);
+            background-size: 40px 40px;
+        }
+        .jamdani-pattern {
+            background-image: linear-gradient(45deg, #fcd34d 1px, transparent 1px), linear-gradient(-45deg, #fcd34d 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .floating-lantern {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .gamcha-bg {
+            background: linear-gradient(45deg, #dc2626 25%, transparent 25%) -10px 0, linear-gradient(-45deg, #dc2626 25%, transparent 25%) -10px 0, linear-gradient(45deg, transparent 75%, #dc2626 75%) -10px 0, linear-gradient(-45deg, transparent 75%, #dc2626 75%) -10px 0;
+            background-color: #fef2f2;
+            background-size: 20px 20px;
+        }
+        .chatai-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06), inset 0 -2px 0 rgba(245, 158, 11, 0.3);
+        }
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-amber-50/30">
+
+    <!-- Floating Boi Mela Navigation -->
+    <nav class="fixed top-1/2 -translate-y-1/2 left-4 z-50 hidden lg:block">
+        <div class="bg-white/90 backdrop-blur-sm rounded-2xl chatai-shadow p-3 border-2 border-amber-600/30">
+            <ul class="space-y-4">
+                <li><a href="index.html" class="block p-3 bg-teal-600 text-white rounded-xl hover:bg-teal-700 transition-all text-center" title="বাড়ি"><i class="fas fa-home text-xl"></i></a></li>
+                <li><a href="biye.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center group" title="বিয়ে"><i class="fas fa-heart text-amber-600 group-hover:text-amber-700 text-xl"></i></a></li>
+                <li><a href="picnic.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center group" title="পিকনিক"><i class="fas fa-tree text-emerald-600 group-hover:text-emerald-700 text-xl"></i></a></li>
+                <li><a href="khatna-annaprashon.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center group" title="খাতনা ও অন্নপ্রাশন"><i class="fas fa-child text-orange-600 group-hover:text-orange-700 text-xl"></i></a></li>
+                <li><a href="boishakhi.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center group" title="বৈশাখী"><i class="fas fa-drum text-red-600 group-hover:text-red-700 text-xl"></i></a></li>
+                <li><a href="gallery.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center group" title="গ্যালারি"><i class="fas fa-camera text-purple-600 group-hover:text-purple-700 text-xl"></i></a></li>
+                <li><a href="contact.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center group" title="যোগাযোগ"><i class="fas fa-phone text-blue-600 group-hover:text-blue-700 text-xl"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile Bottom Navigation (Chatai style) -->
+    <div class="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-t-4 border-amber-600 chatai-shadow">
+        <div class="flex justify-around items-center p-2">
+            <a href="index.html" class="flex flex-col items-center p-2 text-teal-600"><i class="fas fa-home text-xl"></i><span class="text-xs">বাড়ি</span></a>
+            <a href="biye.html" class="flex flex-col items-center p-2 text-amber-600"><i class="fas fa-heart text-xl"></i><span class="text-xs">বিয়ে</span></a>
+            <a href="picnic.html" class="flex flex-col items-center p-2 text-emerald-600"><i class="fas fa-tree text-xl"></i><span class="text-xs">পিকনিক</span></a>
+            <a href="khatna-annaprashon.html" class="flex flex-col items-center p-2 text-orange-600"><i class="fas fa-child text-xl"></i><span class="text-xs">ধর্মীয়</span></a>
+            <a href="boishakhi.html" class="flex flex-col items-center p-2 text-red-600"><i class="fas fa-drum text-xl"></i><span class="text-xs">বৈশাখী</span></a>
+            <a href="gallery.html" class="flex flex-col items-center p-2 text-purple-600"><i class="fas fa-camera text-xl"></i><span class="text-xs">গ্যালারি</span></a>
+            <a href="contact.html" class="flex flex-col items-center p-2 text-blue-600"><i class="fas fa-phone text-xl"></i><span class="text-xs">যোগাযোগ</span></a>
+        </div>
+    </div>
+
+    <!-- Main Content (with bottom padding for mobile) -->
+    <div class="pb-20 lg:pb-0">
+
+        <!-- Section 1: Mela Entrance (Hero) -->
+        <header class="relative min-h-screen flex items-center justify-center overflow-hidden">
+            <!-- Background Pattern -->
+            <div class="absolute inset-0 rickshaw-pattern opacity-20"></div>
+            <!-- Floating Lanterns -->
+            <div class="absolute top-20 left-10 floating-lantern">
+                <i class="fas fa-lightbulb text-6xl text-amber-500 opacity-50"></i>
+            </div>
+            <div class="absolute bottom-20 right-10 floating-lantern" style="animation-delay: 1s;">
+                <i class="fas fa-lightbulb text-6xl text-teal-500 opacity-50"></i>
+            </div>
+            <div class="absolute top-40 right-20 floating-lantern" style="animation-delay: 2s;">
+                <i class="fas fa-lightbulb text-6xl text-red-500 opacity-50"></i>
+            </div>
+            
+            <div class="container mx-auto px-4 text-center relative z-10">
+                <div class="bg-white/80 backdrop-blur-sm p-8 md:p-12 rounded-3xl border-4 border-amber-600/30 max-w-4xl mx-auto">
+                    <h1 class="text-5xl md:text-7xl font-bold text-teal-800 mb-4 bangla-font">আনন্দ উৎসব</h1>
+                    <p class="text-2xl md:text-3xl text-amber-700 mb-6 bangla-font">বাংলাদেশের নিজস্ব আয়োজক</p>
+                    <div class="w-24 h-1 bg-teal-600 mx-auto mb-8 nakshi-border"></div>
+                    <p class="text-lg md:text-xl text-gray-700 mb-8 max-w-2xl mx-auto bangla-font">আপনার আনন্দকে আমরা দেই নতুন মাত্রা। বিয়ে, পিকনিক, অন্নপ্রাশন থেকে বৈশাখী মেলা - সব আয়োজনে আমরা আছি আপনার পাশে।</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="contact.html" class="bg-teal-600 hover:bg-teal-700 text-white font-bold py-4 px-8 rounded-full text-xl transition-all transform hover:scale-105 shadow-lg bangla-font">
+                            <i class="fas fa-phone-alt mr-2"></i>আয়োজন শুরু করুন
+                        </a>
+                        <button onclick="playLalonsVoice()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-4 px-8 rounded-full text-xl transition-all transform hover:scale-105 shadow-lg bangla-font">
+                            <i class="fas fa-music mr-2"></i>লালনের গান শুনুন
+                        </button>
+                    </div>
+                    <!-- Audio element for Lalon's voice -->
+                    <audio id="lalonAudio" loop class="hidden">
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <i class="fas fa-chevron-down text-3xl text-amber-600"></i>
+            </div>
+        </header>
+
+        <!-- Section 2: Welcome Song (Greeting) -->
+        <section class="py-16 bg-gradient-to-b from-amber-100 to-white">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="md:w-1/2">
+                        <div class="bg-teal-600/10 p-8 rounded-3xl border-2 border-teal-600/20">
+                            <h2 class="text-3xl md:text-4xl font-bold text-teal-800 mb-4 bangla-font">আপনাকে স্বাগতম <i class="fas fa-hands-clapping text-amber-600"></i></h2>
+                            <p class="text-lg text-gray-700 mb-6 bangla-font">বাংলার প্রতিটি উৎসব, প্রতিটি আনন্দ আমাদের কাছে সমান গুরুত্বপূর্ণ। আমরা শুধু আয়োজন করি না, আমরা তৈরি করি স্মৃতি যা থাকে চিরকাল।</p>
+                            <div class="grid grid-cols-3 gap-4 text-center">
+                                <div class="bg-white p-4 rounded-xl shadow">
+                                    <div class="text-3xl font-bold text-teal-600 bangla-font" id="eventCounter">500+</div>
+                                    <div class="text-sm text-gray-600 bangla-font">আয়োজন</div>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl shadow">
+                                    <div class="text-3xl font-bold text-amber-600 bangla-font" id="clientCounter">1000+</div>
+                                    <div class="text-sm text-gray-600 bangla-font">খুশি গ্রাহক</div>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl shadow">
+                                    <div class="text-3xl font-bold text-red-600 bangla-font" id="yearCounter">10+</div>
+                                    <div class="text-sm text-gray-600 bangla-font">বছরের পথচলা</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2">
+                        <img src="https://images.unsplash.com/photo-1464349153735-7db50ed7c5a5?q=80&w=1000" alt="Bengali Wedding" class="rounded-3xl shadow-2xl border-4 border-amber-600/30">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Notun Notun (Latest Events Carousel) -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-teal-800 mb-4 bangla-font">নতুন নতুন আয়োজন <i class="fas fa-sparkles text-amber-500"></i></h2>
+                <p class="text-center text-gray-600 mb-12 bangla-font">সাম্প্রতিক কিছু ইভেন্টের ঝলক</p>
+                
+                <div class="relative">
+                    <!-- Carousel Container -->
+                    <div class="overflow-hidden">
+                        <div id="carousel" class="flex transition-transform duration-500 ease-in-out">
+                            <!-- Slide 1 -->
+                            <div class="w-full md:w-1/3 flex-shrink-0 px-3">
+                                <div class="bg-amber-50 rounded-2xl overflow-hidden shadow-lg border border-amber-200">
+                                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1000" alt="Wedding" class="w-full h-64 object-cover">
+                                    <div class="p-6">
+                                        <h3 class="text-xl font-bold text-teal-800 mb-2 bangla-font">রাজকীয় বাঙালি বিয়ে</h3>
+                                        <p class="text-gray-600 bangla-font">গাজীপুর, ১৫ই জানুয়ারি ২০২৪</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Slide 2 -->
+                            <div class="w-full md:w-1/3 flex-shrink-0 px-3">
+                                <div class="bg-amber-50 rounded-2xl overflow-hidden shadow-lg border border-amber-200">
+                                    <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?q=80&w=1000" alt="Corporate Picnic" class="w-full h-64 object-cover">
+                                    <div class="p-6">
+                                        <h3 class="text-xl font-bold text-teal-800 mb-2 bangla-font">সাজেক ভ্যালি কর্পোরেট পিকনিক</h3>
+                                        <p class="text-gray-600 bangla-font">রাঙ্গামাটি, ৫ই ফেব্রুয়ারি ২০২৪</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Slide 3 -->
+                            <div class="w-full md:w-1/3 flex-shrink-0 px-3">
+                                <div class="bg-amber-50 rounded-2xl overflow-hidden shadow-lg border border-amber-200">
+                                    <img src="https://images.unsplash.com/photo-1591085686350-798c0f9faa7f?q=80&w=1000" alt="Annaprashon" class="w-full h-64 object-cover">
+                                    <div class="p-6">
+                                        <h3 class="text-xl font-bold text-teal-800 mb-2 bangla-font">অন্নপ্রাশন উৎসব</h3>
+                                        <p class="text-gray-600 bangla-font">কুমিল্লা, ২০শে মার্চ ২০২৪</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Slide 4 -->
+                            <div class="w-full md:w-1/3 flex-shrink-0 px-3">
+                                <div class="bg-amber-50 rounded-2xl overflow-hidden shadow-lg border border-amber-200">
+                                    <img src="https://images.unsplash.com/photo-1558383331-5203a718b5fe?q=80&w=1000" alt="Boishakhi Mela" class="w-full h-64 object-cover">
+                                    <div class="p-6">
+                                        <h3 class="text-xl font-bold text-teal-800 mb-2 bangla-font">বর্ষবরণ বৈশাখী মেলা</h3>
+                                        <p class="text-gray-600 bangla-font">ঢাকা বিশ্ববিদ্যালয়, ১৪ই এপ্রিল ২০২৪</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Carousel Controls -->
+                    <button onclick="slideCarousel(-1)" class="absolute left-0 top-1/2 transform -translate-y-1/2 bg-teal-600 text-white w-10 h-10 rounded-full shadow-lg hover:bg-teal-700 transition-all">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button onclick="slideCarousel(1)" class="absolute right-0 top-1/2 transform -translate-y-1/2 bg-teal-600 text-white w-10 h-10 rounded-full shadow-lg hover:bg-teal-700 transition-all">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Carousel Dots -->
+                <div class="flex justify-center mt-6 space-x-2">
+                    <span class="carousel-dot w-3 h-3 bg-teal-600 rounded-full cursor-pointer"></span>
+                    <span class="carousel-dot w-3 h-3 bg-gray-300 rounded-full cursor-pointer"></span>
+                    <span class="carousel-dot w-3 h-3 bg-gray-300 rounded-full cursor-pointer"></span>
+                    <span class="carousel-dot w-3 h-3 bg-gray-300 rounded-full cursor-pointer"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Service Boithok (Service Icons) -->
+        <section class="py-16 bg-amber-50/50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-teal-800 mb-12 bangla-font">আমাদের সেবাসমূহ <i class="fas fa-hands-helping text-amber-600"></i></h2>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <a href="biye.html" class="group bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all text-center border-2 border-transparent hover:border-amber-400">
+                        <div class="w-20 h-20 mx-auto bg-amber-100 rounded-full flex items-center justify-center mb-4 group-hover:bg-amber-200 transition-all">
+                            <i class="fas fa-heart text-3xl text-red-500"></i>
+                        </div>
+                        <h3 class="font-bold text-teal-800 bangla-font">বিয়ে</h3>
+                        <p class="text-sm text-gray-600 bangla-font">স্বপ্নের বিয়ের আয়োজন</p>
+                    </a>
+                    
+                    <a href="picnic.html" class="group bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all text-center border-2 border-transparent hover:border-amber-400">
+                        <div class="w-20 h-20 mx-auto bg-emerald-100 rounded-full flex items-center justify-center mb-4 group-hover:bg-emerald-200 transition-all">
+                            <i class="fas fa-tree text-3xl text-emerald-600"></i>
+                        </div>
+                        <h3 class="font-bold text-teal-800 bangla-font">পিকনিক ও ট্যুর</h3>
+                        <p class="text-sm text-gray-600 bangla-font">প্রকৃতির মাঝে আনন্দ</p>
+                    </a>
+                    
+                    <a href="khatna-annaprashon.html" class="group bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all text-center border-2 border-transparent hover:border-amber-400">
+                        <div class="w-20 h-20 mx-auto bg-orange-100 rounded-full flex items-center justify-center mb-4 group-hover:bg-orange-200 transition-all">
+                            <i class="fas fa-child text-3xl text-orange-600"></i>
+                        </div>
+                        <h3 class="font-bold text-teal-800 bangla-font">খাতনা ও অন্নপ্রাশন</h3>
+                        <p class="text-sm text-gray-600 bangla-font">ধর্মীয় আচার-অনুষ্ঠান</p>
+                    </a>
+                    
+                    <a href="boishakhi.html" class="group bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all text-center border-2 border-transparent hover:border-amber-400">
+                        <div class="w-20 h-20 mx-auto bg-red-100 rounded-full flex items-center justify-center mb-4 group-hover:bg-red-200 transition-all">
+                            <i class="fas fa-drum text-3xl text-red-600"></i>
+                        </div>
+                        <h3 class="font-bold text-teal-800 bangla-font">বৈশাখী ও উৎসব</h3>
+                        <p class="text-sm text-gray-600 bangla-font">সাংস্কৃতিক আয়োজন</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Pheriwala (Vendor Showcase) -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-teal-800 mb-4 bangla-font">আমাদের ফেরিওয়ালা <i class="fas fa-store text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-12 bangla-font">বিশ্বস্ত ভেন্ডর যারা আপনার আয়োজনকে করে তোলে স্মরণীয়</p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-amber-50 p-4 rounded-xl text-center hover:bg-amber-100 transition-all cursor-pointer" onclick="showVendorDetails('ক্যাটারিং')">
+                        <i class="fas fa-utensils text-4xl text-teal-600 mb-2"></i>
+                        <h3 class="font-bold bangla-font">ক্যাটারিং</h3>
+                        <p class="text-xs text-gray-600 bangla-font">১৫+ ভেন্ডর</p>
+                    </div>
+                    <div class="bg-amber-50 p-4 rounded-xl text-center hover:bg-amber-100 transition-all cursor-pointer" onclick="showVendorDetails('ফটোগ্রাফি')">
+                        <i class="fas fa-camera text-4xl text-amber-600 mb-2"></i>
+                        <h3 class="font-bold bangla-font">ফটোগ্রাফি</h3>
+                        <p class="text-xs text-gray-600 bangla-font">১২+ ভেন্ডর</p>
+                    </div>
+                    <div class="bg-amber-50 p-4 rounded-xl text-center hover:bg-amber-100 transition-all cursor-pointer" onclick="showVendorDetails('ডেকোরেশন')">
+                        <i class="fas fa-palette text-4xl text-red-600 mb-2"></i>
+                        <h3 class="font-bold bangla-font">ডেকোরেশন</h3>
+                        <p class="text-xs text-gray-600 bangla-font">২০+ ভেন্ডর</p>
+                    </div>
+                    <div class="bg-amber-50 p-4 rounded-xl text-center hover:bg-amber-100 transition-all cursor-pointer" onclick="showVendorDetails('মিউজিক')">
+                        <i class="fas fa-music text-4xl text-purple-600 mb-2"></i>
+                        <h3 class="font-bold bangla-font">মিউজিক</h3>
+                        <p class="text-xs text-gray-600 bangla-font">১০+ ভেন্ডর</p>
+                    </div>
+                </div>
+                
+                <!-- Vendor Details Modal (Hidden by default) -->
+                <div id="vendorModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+                    <div class="bg-white p-8 rounded-2xl max-w-md">
+                        <h3 id="vendorModalTitle" class="text-2xl font-bold text-teal-800 mb-4 bangla-font"></h3>
+                        <p id="vendorModalContent" class="text-gray-700 mb-6 bangla-font"></p>
+                        <button onclick="closeVendorModal()" class="bg-teal-600 text-white px-6 py-2 rounded-full bangla-font">বন্ধ করুন</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Chhobi Tola (Gallery Preview) -->
+        <section class="py-16 bg-amber-50/50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-teal-800 mb-4 bangla-font">ছবি তোলা <i class="fas fa-camera-retro text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">আমাদের কিছু স্মৃতির মুহূর্ত</p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="relative group overflow-hidden rounded-2xl">
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1000" alt="Wedding" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                            <span class="text-white font-bold bangla-font">বাঙালি বিয়ে</span>
+                        </div>
+                    </div>
+                    <div class="relative group overflow-hidden rounded-2xl">
+                        <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?q=80&w=1000" alt="Picnic" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                            <span class="text-white font-bold bangla-font">পিকনিক</span>
+                        </div>
+                    </div>
+                    <div class="relative group overflow-hidden rounded-2xl">
+                        <img src="https://images.unsplash.com/photo-1591085686350-798c0f9faa7f?q=80&w=1000" alt="Annaprashon" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                            <span class="text-white font-bold bangla-font">অন্নপ্রাশন</span>
+                        </div>
+                    </div>
+                    <div class="relative group overflow-hidden rounded-2xl">
+                        <img src="https://images.unsplash.com/photo-1558383331-5203a718b5fe?q=80&w=1000" alt="Boishakhi" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                            <span class="text-white font-bold bangla-font">বৈশাখী মেলা</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-8">
+                    <a href="gallery.html" class="inline-block bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-8 rounded-full transition-all bangla-font">
+                        আরো ছবি দেখুন <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Golpo (Stories/Testimonials) -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-teal-800 mb-4 bangla-font">আমাদের গল্প <i class="fas fa-book-open text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-12 bangla-font">আমাদের গ্রাহকদের মুখেই শুনুন</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-amber-50 p-6 rounded-2xl shadow-lg relative">
+                        <i class="fas fa-quote-right text-6xl text-amber-200 absolute bottom-4 right-4"></i>
+                        <div class="flex items-center mb-4">
+                            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Client" class="w-16 h-16 rounded-full border-4 border-teal-600">
+                            <div class="ml-4">
+                                <h3 class="font-bold text-teal-800 bangla-font">নাজমা আক্তার</h3>
+                                <p class="text-sm text-gray-600 bangla-font">বিয়ে, গাজীপুর</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 relative z-10 bangla-font">"আনন্দ উৎসব টিম আমাদের মেয়ের বিয়ে অসম্ভব সুন্দর করেছে। সবকিছু ছিল নিখুঁত। আমার স্বপ্নের বিয়ে সত্যি হয়েছে।"</p>
+                    </div>
+                    
+                    <div class="bg-amber-50 p-6 rounded-2xl shadow-lg relative">
+                        <i class="fas fa-quote-right text-6xl text-amber-200 absolute bottom-4 right-4"></i>
+                        <div class="flex items-center mb-4">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client" class="w-16 h-16 rounded-full border-4 border-amber-600">
+                            <div class="ml-4">
+                                <h3 class="font-bold text-teal-800 bangla-font">রফিকুল ইসলাম</h3>
+                                <p class="text-sm text-gray-600 bangla-font">কর্পোরেট পিকনিক</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 relative z-10 bangla-font">"অফিস পিকনিকের জন্য সাজেক ভ্যালি নিয়ে গিয়েছিলাম। সবকিছু ছিল সুপার। সবাই খুব এনজয় করেছে। ধন্যবাদ আনন্দ উৎসব।"</p>
+                    </div>
+                    
+                    <div class="bg-amber-50 p-6 rounded-2xl shadow-lg relative">
+                        <i class="fas fa-quote-right text-6xl text-amber-200 absolute bottom-4 right-4"></i>
+                        <div class="flex items-center mb-4">
+                            <img src="https://randomuser.me/api/portraits/women/90.jpg" alt="Client" class="w-16 h-16 rounded-full border-4 border-red-600">
+                            <div class="ml-4">
+                                <h3 class="font-bold text-teal-800 bangla-font">শারমিন সুলতানা</h3>
+                                <p class="text-sm text-gray-600 bangla-font">অন্নপ্রাশন</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 relative z-10 bangla-font">"আমার ছেলের অন্নপ্রাশন অনুষ্ঠানটা ছিল অসাধারণ। তারা ঐতিহ্যবাহী আয়োজনটা খুব সুন্দরভাবে করেছে। সব অতিথি মুগ্ধ।"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Ranna Banna (Food Menu Preview) -->
+        <section class="py-16 bg-amber-50/50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-teal-800 mb-4 bangla-font">রান্না বান্না <i class="fas fa-utensils text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">আমাদের জনপ্রিয় কিছু মেনু</p>
+                
+                <div class="flex flex-wrap justify-center gap-4 mb-8">
+                    <button onclick="filterMenu('all')" class="filter-btn active bg-teal-600 text-white px-6 py-2 rounded-full bangla-font" data-filter="all">সবগুলো</button>
+                    <button onclick="filterMenu('wedding')" class="filter-btn bg-gray-200 hover:bg-gray-300 px-6 py-2 rounded-full bangla-font" data-filter="wedding">বিয়ের মেনু</button>
+                    <button onclick="filterMenu('picnic')" class="filter-btn bg-gray-200 hover:bg-gray-300 px-6 py-2 rounded-full bangla-font" data-filter="picnic">পিকনিক মেনু</button>
+                    <button onclick="filterMenu('religious')" class="filter-btn bg-gray-200 hover:bg-gray-300 px-6 py-2 rounded-full bangla-font" data-filter="religious">ধর্মীয় মেনু</button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 menu-items">
+                    <!-- Wedding Menu Items -->
+                    <div class="menu-item bg-white p-4 rounded-xl shadow border-l-4 border-red-500" data-category="wedding">
+                        <h3 class="font-bold text-teal-800 bangla-font">বাঙালি বিয়ের ভূরিভোজ</h3>
+                        <p class="text-sm text-gray-600 bangla-font">ইলিশ পোলাও, গরুর মাংস, চিংড়ি মালাইকারি, পাটলি শুটকি</p>
+                    </div>
+                    <div class="menu-item bg-white p-4 rounded-xl shadow border-l-4 border-red-500" data-category="wedding">
+                        <h3 class="font-bold text-teal-800 bangla-font">রাজকীয় দাওয়াত</h3>
+                        <p class="text-sm text-gray-600 bangla-font">চিকেন রোস্ট, রেজালা, খাসির রেজালা, ফিরনি</p>
+                    </div>
+                    
+                    <!-- Picnic Menu Items -->
+                    <div class="menu-item bg-white p-4 rounded-xl shadow border-l-4 border-emerald-500" data-category="picnic">
+                        <h3 class="font-bold text-teal-800 bangla-font">খোলা আয়োজন</h3>
+                        <p class="text-sm text-gray-600 bangla-font">চিকেন বিরিয়ানি, বোরহানি, সালাদ, জর্দা</p>
+                    </div>
+                    <div class="menu-item bg-white p-4 rounded-xl shadow border-l-4 border-emerald-500" data-category="picnic">
+                        <h3 class="font-bold text-teal-800 bangla-font">গ্রীষ্মের পিকনিক</h3>
+                        <p class="text-sm text-gray-600 bangla-font">চিংড়ি পোলাও, মোরগ পোলাও, দই বড়া</p>
+                    </div>
+                    
+                    <!-- Religious Menu Items -->
+                    <div class="menu-item bg-white p-4 rounded-xl shadow border-l-4 border-orange-500" data-category="religious">
+                        <h3 class="font-bold text-teal-800 bangla-font">অন্নপ্রাশনের থালি</h3>
+                        <p class="text-sm text-gray-600 bangla-font">পাঁচ রকমের ভর্তা, মুগ ডাল, ইলিশ মাছ</p>
+                    </div>
+                    <div class="menu-item bg-white p-4 rounded-xl shadow border-l-4 border-orange-500" data-category="religious">
+                        <h3 class="font-bold text-teal-800 bangla-font">ধর্মীয় আয়োজন</h3>
+                        <p class="text-sm text-gray-600 bangla-font">হালিম, সমুচা, জিলাপি, দুধ-মুড়ি</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 9: Budget Calculator (Khoroch Thik Kore Din) -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-teal-800 mb-4 bangla-font">খরচ ঠিক করে দিন <i class="fas fa-calculator text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">আপনার বাজেট বলে দিন, আমরা ম্যানেজ করে দিই</p>
+                
+                <div class="max-w-2xl mx-auto bg-amber-50 p-8 rounded-3xl shadow-xl">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-teal-800 font-bold mb-2 bangla-font">ইভেন্টের ধরণ</label>
+                            <select id="eventType" class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-teal-600 outline-none bangla-font">
+                                <option value="wedding">বিয়ে</option>
+                                <option value="picnic">পিকনিক</option>
+                                <option value="annaprashon">অন্নপ্রাশন</option>
+                                <option value="khatna">খাতনা</option>
+                                <option value="boishakhi">বৈশাখী অনুষ্ঠান</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-teal-800 font-bold mb-2 bangla-font">কতজন অতিথি?</label>
+                            <input type="number" id="guestCount" value="100" min="10" max="1000" class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-teal-600 outline-none">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-teal-800 font-bold mb-2 bangla-font">ক্যাটারিং কোয়ালিটি</label>
+                            <select id="cateringQuality" class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-teal-600 outline-none bangla-font">
+                                <option value="standard">স্ট্যান্ডার্ড</option>
+                                <option value="premium">প্রিমিয়াম</option>
+                                <option value="luxury">লাক্সারি</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-teal-800 font-bold mb-2 bangla-font">ডেকোরেশন</label>
+                            <select id="decorationType" class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-teal-600 outline-none bangla-font">
+                                <option value="simple">সিম্পল</option>
+                                <option value="moderate">মডারেট</option>
+                                <option value="premium">প্রিমিয়াম</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-teal-800 font-bold mb-2 bangla-font">ফটোগ্রাফি</label>
+                            <select id="photographyType" class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-teal-600 outline-none bangla-font">
+                                <option value="basic">বেসিক</option>
+                                <option value="standard">স্ট্যান্ডার্ড</option>
+                                <option value="cinematic">সিনেমাটিক</option>
+                            </select>
+                        </div>
+                        
+                        <button onclick="calculateBudget()" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-4 px-6 rounded-xl text-xl transition-all transform hover:scale-105 bangla-font">
+                            খরচ গণনা করুন <i class="fas fa-calculator ml-2"></i>
+                        </button>
+                        
+                        <div id="budgetResult" class="mt-6 p-6 bg-teal-600/10 rounded-xl text-center hidden">
+                            <h3 class="text-2xl font-bold text-teal-800 mb-2 bangla-font">আনুমানিক খরচ</h3>
+                            <p id="totalBudget" class="text-4xl font-bold text-amber-600 bangla-font">০ টাকা</p>
+                            <p class="text-sm text-gray-600 mt-2 bangla-font">* ভ্যাট ও অন্যান্য চার্জ পৃথক</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 10: Upcoming Boi Mela (Event Calendar) -->
+        <section class="py-16 bg-amber-50/50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-teal-800 mb-4 bangla-font">আসছে বয় মেলা <i class="fas fa-calendar-alt text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">আগামী দিনের আয়োজন</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border-2 border-amber-200">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center">
+                                <span class="text-2xl font-bold text-teal-800">১৫</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-teal-800 bangla-font">জুন ২০২৪</h3>
+                                <p class="text-sm text-gray-600 bangla-font">বিয়ের মৌসুম শুরু</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 bangla-font">আগস্ট পর্যন্ত বিয়ের বুকিং চলছে। দ্রুত যোগাযোগ করুন।</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border-2 border-amber-200">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center">
+                                <span class="text-2xl font-bold text-amber-800">২০</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-teal-800 bangla-font">জুলাই ২০২৪</h3>
+                                <p class="text-sm text-gray-600 bangla-font">কর্পোরেট পিকনিক</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 bangla-font">বিভিন্ন কর্পোরেট হাউজের জন্য বিশেষ পিকনিক প্যাকেজ।</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border-2 border-amber-200">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center">
+                                <span class="text-2xl font-bold text-red-800">১৪</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-teal-800 bangla-font">এপ্রিল ২০২৫</h3>
+                                <p class="text-sm text-gray-600 bangla-font">বৈশাখী মেলা</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 bangla-font">পহেলা বৈশাখের বিশেষ আয়োজন। এখনই বুকিং দিন।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 11: Bichar (Reviews/Ratings) -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-teal-800 mb-4 bangla-font">বিচার-বুদ্ধি <i class="fas fa-star text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">গ্রাহকদের রেটিং ও রিভিউ</p>
+                
+                <div class="flex flex-col md:flex-row gap-8 items-center justify-center">
+                    <div class="text-center">
+                        <div class="text-6xl font-bold text-teal-800 bangla-font">4.8</div>
+                        <div class="flex justify-center my-2">
+                            <i class="fas fa-star text-amber-500"></i>
+                            <i class="fas fa-star text-amber-500"></i>
+                            <i class="fas fa-star text-amber-500"></i>
+                            <i class="fas fa-star text-amber-500"></i>
+                            <i class="fas fa-star-half-alt text-amber-500"></i>
+                        </div>
+                        <p class="text-gray-600 bangla-font">৫০০+ রিভিউ</p>
+                    </div>
+                    
+                    <div class="flex-1 max-w-md">
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-12 bangla-font">৫ ★</span>
+                                <div class="flex-1 h-4 bg-gray-200 rounded-full overflow-hidden">
+                                    <div class="h-full bg-teal-600" style="width: 85%"></div>
+                                </div>
+                                <span class="w-12 text-right bangla-font">৮৫%</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-12 bangla-font">৪ ★</span>
+                                <div class="flex-1 h-4 bg-gray-200 rounded-full overflow-hidden">
+                                    <div class="h-full bg-teal-600" style="width: 12%"></div>
+                                </div>
+                                <span class="w-12 text-right bangla-font">১২%</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-12 bangla-font">৩ ★</span>
+                                <div class="flex-1 h-4 bg-gray-200 rounded-full overflow-hidden">
+                                    <div class="h-full bg-teal-600" style="width: 2%"></div>
+                                </div>
+                                <span class="w-12 text-right bangla-font">২%</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-12 bangla-font">২ ★</span>
+                                <div class="flex-1 h-4 bg-gray-200 rounded-full overflow-hidden">
+                                    <div class="h-full bg-teal-600" style="width: 0.5%"></div>
+                                </div>
+                                <span class="w-12 text-right bangla-font">০.৫%</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-12 bangla-font">১ ★</span>
+                                <div class="flex-1 h-4 bg-gray-200 rounded-full overflow-hidden">
+                                    <div class="h-full bg-teal-600" style="width: 0.5%"></div>
+                                </div>
+                                <span class="w-12 text-right bangla-font">০.৫%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 12: Chai-Ta (Quick Contact) -->
+        <section class="py-16 bg-amber-50/50">
+            <div class="container mx-auto px-4">
+                <div class="max-w-3xl mx-auto bg-white p-8 rounded-3xl shadow-2xl border-4 border-amber-600/20">
+                    <h2 class="text-3xl md:text-4xl font-bold text-center text-teal-800 mb-2 bangla-font">চা-টা খেয়ে যান</h2>
+                    <p class="text-center text-gray-600 mb-8 bangla-font">আপনার আয়োজনের জন্য এক কাপ চা-এর আমন্ত্রণ</p>
+                    
+                    <form id="quickContactForm" onsubmit="handleQuickContact(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <input type="text" id="name" placeholder="আপনার নাম" required class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-teal-600 outline-none bangla-font">
+                            <input type="tel" id="phone" placeholder="মোবাইল নম্বর" required class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-teal-600 outline-none bangla-font">
+                        </div>
+                        <input type="email" id="email" placeholder="ইমেইল (ঐচ্ছিক)" class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-teal-600 outline-none">
+                        <select id="quickEventType" required class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-teal-600 outline-none bangla-font">
+                            <option value="">কী আয়োজন করবেন?</option>
+                            <option value="wedding">বিয়ে</option>
+                            <option value="picnic">পিকনিক</option>
+                            <option value="annaprashon">অন্নপ্রাশন</option>
+                            <option value="khatna">খাতনা</option>
+                            <option value="boishakhi">বৈশাখী অনুষ্ঠান</option>
+                            <option value="other">অন্যান্য</option>
+                        </select>
+                        <textarea id="message" rows="3" placeholder="বিস্তারিত জানান..." class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-teal-600 outline-none bangla-font"></textarea>
+                        
+                        <div class="flex gap-4">
+                            <button type="submit" class="flex-1 bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-6 rounded-full transition-all transform hover:scale-105 bangla-font">
+                                <i class="fas fa-paper-plane mr-2"></i>পাঠিয়ে দিন
+                            </button>
+                            <button type="button" onclick="saveDraft()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-6 rounded-full transition-all bangla-font">
+                                <i class="fas fa-save mr-2"></i>ড্রাফট
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div id="formMessage" class="mt-4 hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 13: Gamcha Surprise (Hidden Discount) - Appears on scroll -->
+        <div id="gamchaSurprise" class="fixed bottom-24 right-4 bg-red-600 text-white p-4 rounded-2xl shadow-2xl hidden z-40 animate-bounce">
+            <div class="text-center">
+                <i class="fas fa-gift text-3xl mb-2"></i>
+                <p class="font-bold bangla-font">গামছা উপহার!</p>
+                <p class="text-sm bangla-font">আজই বুকিং দিন, ১০% ছাড়</p>
+                <button onclick="closeGamcha()" class="mt-2 text-xs underline">বন্ধ করুন</button>
+            </div>
+        </div>
+
+        <!-- Footer (Pata) with Gamcha pattern -->
+        <footer class="bg-teal-900 text-white relative overflow-hidden">
+            <div class="absolute inset-0 gamcha-bg opacity-10"></div>
+            <div class="container mx-auto px-4 py-12 relative z-10">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 bangla-font">আনন্দ উৎসব</h3>
+                        <p class="text-teal-200 mb-4 bangla-font">বাংলাদেশের নিজস্ব আয়োজক। আপনার আনন্দকে আমরা দেই নতুন মাত্রা।</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-teal-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-all"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="w-10 h-10 bg-teal-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-all"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="w-10 h-10 bg-teal-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-all"><i class="fab fa-youtube"></i></a>
+                            <a href="#" class="w-10 h-10 bg-teal-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-all"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-4 bangla-font">দ্রুত লিংক</h4>
+                        <ul class="space-y-2">
+                            <li><a href="index.html" class="text-teal-200 hover:text-white transition-colors bangla-font">বাড়ি</a></li>
+                            <li><a href="biye.html" class="text-teal-200 hover:text-white transition-colors bangla-font">বিয়ে</a></li>
+                            <li><a href="picnic.html" class="text-teal-200 hover:text-white transition-colors bangla-font">পিকনিক</a></li>
+                            <li><a href="khatna-annaprashon.html" class="text-teal-200 hover:text-white transition-colors bangla-font">ধর্মীয় অনুষ্ঠান</a></li>
+                            <li><a href="boishakhi.html" class="text-teal-200 hover:text-white transition-colors bangla-font">বৈশাখী আয়োজন</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-4 bangla-font">সেবাসমূহ</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">ইভেন্ট প্ল্যানিং</a></li>
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">ক্যাটারিং</a></li>
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">ডেকোরেশন</a></li>
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">ফটোগ্রাফি</a></li>
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">মিউজিক ও এন্টারটেইনমেন্ট</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-4 bangla-font">যোগাযোগ</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-start gap-2"><i class="fas fa-map-marker-alt mt-1 text-amber-400"></i> <span class="text-teal-200 bangla-font">বসুন্ধরা, ঢাকা - ১২২৯</span></li>
+                            <li class="flex items-start gap-2"><i class="fas fa-phone mt-1 text-amber-400"></i> <span class="text-teal-200 bangla-font">০১৭১২-৩৪৫৬৭৮</span></li>
+                            <li class="flex items-start gap-2"><i class="fas fa-envelope mt-1 text-amber-400"></i> <span class="text-teal-200">info@anandautsab.com</span></li>
+                        </ul>
+                        
+                        <!-- Newsletter -->
+                        <div class="mt-6">
+                            <h5 class="font-bold mb-2 bangla-font">আপডেট পান</h5>
+                            <form onsubmit="handleNewsletter(event)" class="flex">
+                                <input type="email" placeholder="ইমেইল" class="flex-1 p-2 rounded-l-lg text-gray-800 outline-none">
+                                <button type="submit" class="bg-amber-600 px-4 rounded-r-lg hover:bg-amber-700 transition-colors">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="border-t border-teal-800 mt-8 pt-8 text-center text-teal-300">
+                    <p class="bangla-font">© ২০২৪ আনন্দ উৎসব - সমস্ত অধিকার সংরক্ষিত | বাংলাদেশের নিজস্ব আয়োজক</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // ==================== GLOBAL VARIABLES ====================
+        let currentSlide = 0;
+        const carousel = document.getElementById('carousel');
+        const dots = document.querySelectorAll('.carousel-dot');
+        let lalonAudio = document.getElementById('lalonAudio');
+        
+        // Initialize audio
+        if(lalonAudio) {
+            lalonAudio.volume = 0.5;
+        }
+        
+        // ==================== SECTION 1: LALON'S VOICE ====================
+        function playLalonsVoice() {
+            if(lalonAudio.paused) {
+                lalonAudio.play();
+                event.target.innerHTML = '<i class="fas fa-stop mr-2"></i>গান বন্ধ করুন';
+            } else {
+                lalonAudio.pause();
+                event.target.innerHTML = '<i class="fas fa-music mr-2"></i>লালনের গান শুনুন';
+            }
+        }
+        
+        // ==================== SECTION 3: CAROUSEL ====================
+        function slideCarousel(direction) {
+            const slides = document.querySelectorAll('#carousel > div');
+            const totalSlides = slides.length;
+            const visibleSlides = window.innerWidth >= 768 ? 3 : 1;
+            const maxSlide = totalSlides - visibleSlides;
+            
+            currentSlide += direction;
+            
+            if(currentSlide < 0) currentSlide = 0;
+            if(currentSlide > maxSlide) currentSlide = maxSlide;
+            
+            carousel.style.transform = `translateX(-${currentSlide * (100 / visibleSlides)}%)`;
+            
+            // Update dots
+            dots.forEach((dot, index) => {
+                if(index === Math.floor(currentSlide / visibleSlides)) {
+                    dot.classList.add('bg-teal-600');
+                    dot.classList.remove('bg-gray-300');
+                } else {
+                    dot.classList.remove('bg-teal-600');
+                    dot.classList.add('bg-gray-300');
+                }
+            });
+        }
+        
+        // Initialize carousel dots click
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                const visibleSlides = window.innerWidth >= 768 ? 3 : 1;
+                currentSlide = index * visibleSlides;
+                slideCarousel(0);
+            });
+        });
+        
+        // Auto slide every 5 seconds
+        setInterval(() => {
+            const slides = document.querySelectorAll('#carousel > div');
+            const totalSlides = slides.length;
+            const visibleSlides = window.innerWidth >= 768 ? 3 : 1;
+            const maxSlide = totalSlides - visibleSlides;
+            
+            currentSlide++;
+            if(currentSlide > maxSlide) currentSlide = 0;
+            
+            carousel.style.transform = `translateX(-${currentSlide * (100 / visibleSlides)}%)`;
+            
+            // Update dots
+            dots.forEach((dot, index) => {
+                if(index === Math.floor(currentSlide / visibleSlides)) {
+                    dot.classList.add('bg-teal-600');
+                    dot.classList.remove('bg-gray-300');
+                } else {
+                    dot.classList.remove('bg-teal-600');
+                    dot.classList.add('bg-gray-300');
+                }
+            });
+        }, 5000);
+        
+        // ==================== SECTION 5: VENDOR MODAL ====================
+        function showVendorDetails(vendorType) {
+            const modal = document.getElementById('vendorModal');
+            const title = document.getElementById('vendorModalTitle');
+            const content = document.getElementById('vendorModalContent');
+            
+            title.textContent = vendorType;
+            
+            const vendorData = {
+                'ক্যাটারিং': 'আমাদের ১৫+ ক্যাটারিং সার্ভিস পার্টনার আছে। প্রত্যেকেই ফুড সেফটি সার্টিফাইড এবং বিয়ে, পিকনিক, অন্নপ্রাশন সহ সব ধরনের ইভেন্টের অভিজ্ঞতা সম্পন্ন।',
+                'ফটোগ্রাফি': '১২+ পেশাদার ফটোগ্রাফার দল। সিনেমাটিক ভিডিওগ্রাফি, ড্রোন শট, অ্যালবাম ডিজাইন সবই আমরা করি। প্রতিটি মুহূর্ত ক্যামেরাবন্দী করা হয়।',
+                'ডেকোরেশন': '২০+ ডেকোরেশন টিম। থিম ভিত্তিক ডেকোরেশন থেকে শুরু করে ঐতিহ্যবাহী বাঙালি সাজ - সবই আমরা করি। ফুল, আলো, কাপড়ের সমন্বয়ে অসাধারণ ডিজাইন।',
+                'মিউজিক': '১০+ মিউজিক ব্যান্ড ও ডিজে। লাইভ ব্যান্ড, ডিজে, ক্লাসিক্যাল মিউজিশিয়ান - আপনার পছন্দমতো সবই আমরা এনে দিই।'
+            };
+            
+            content.textContent = vendorData[vendorType] || 'এই ক্যাটাগরিতে বিস্তারিত তথ্য পরে দেওয়া হবে।';
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        function closeVendorModal() {
+            document.getElementById('vendorModal').classList.add('hidden');
+        }
+        
+        // Close modal on outside click
+        document.getElementById('vendorModal')?.addEventListener('click', function(e) {
+            if(e.target === this) {
+                closeVendorModal();
+            }
+        });
+        
+        // ==================== SECTION 8: MENU FILTER ====================
+        function filterMenu(category) {
+            const items = document.querySelectorAll('.menu-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            // Update active button
+            buttons.forEach(btn => {
+                if(btn.getAttribute('data-filter') === category) {
+                    btn.classList.add('bg-teal-600', 'text-white');
+                    btn.classList.remove('bg-gray-200', 'hover:bg-gray-300');
+                } else {
+                    btn.classList.remove('bg-teal-600', 'text-white');
+                    btn.classList.add('bg-gray-200', 'hover:bg-gray-300');
+                }
+            });
+            
+            // Filter items
+            items.forEach(item => {
+                if(category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+        
+        // ==================== SECTION 9: BUDGET CALCULATOR ====================
+        function calculateBudget() {
+            const eventType = document.getElementById('eventType').value;
+            const guestCount = parseInt(document.getElementById('guestCount').value) || 100;
+            const cateringQuality = document.getElementById('cateringQuality').value;
+            const decorationType = document.getElementById('decorationType').value;
+            const photographyType = document.getElementById('photographyType').value;
+            
+            // Base rates (in BDT)
+            let baseRate = 0;
+            
+            switch(eventType) {
+                case 'wedding': baseRate = 1500; break;
+                case 'picnic': baseRate = 800; break;
+                case 'annaprashon': baseRate = 600; break;
+                case 'khatna': baseRate = 500; break;
+                case 'boishakhi': baseRate = 700; break;
+                default: baseRate = 1000;
+            }
+            
+            // Catering multiplier
+            let cateringMultiplier = 1;
+            switch(cateringQuality) {
+                case 'standard': cateringMultiplier = 1; break;
+                case 'premium': cateringMultiplier = 1.5; break;
+                case 'luxury': cateringMultiplier = 2; break;
+            }
+            
+            // Decoration multiplier
+            let decorationMultiplier = 1;
+            switch(decorationType) {
+                case 'simple': decorationMultiplier = 0.8; break;
+                case 'moderate': decorationMultiplier = 1; break;
+                case 'premium': decorationMultiplier = 1.6; break;
+            }
+            
+            // Photography multiplier
+            let photographyMultiplier = 1;
+            switch(photographyType) {
+                case 'basic': photographyMultiplier = 0.7; break;
+                case 'standard': photographyMultiplier = 1; break;
+                case 'cinematic': photographyMultiplier = 1.8; break;
+            }
+            
+            // Calculate total
+            const cateringCost = baseRate * guestCount * cateringMultiplier;
+            const decorationCost = baseRate * 0.3 * guestCount * decorationMultiplier;
+            const photographyCost = baseRate * 0.2 * guestCount * photographyMultiplier;
+            const venueCost = baseRate * 0.4 * guestCount;
+            const miscCost = baseRate * 0.1 * guestCount;
+            
+            const total = cateringCost + decorationCost + photographyCost + venueCost + miscCost;
+            
+            // Format as BDT
+            const formattedTotal = total.toLocaleString('bn-BD', { style: 'currency', currency: 'BDT' });
+            
+            document.getElementById('totalBudget').textContent = formattedTotal;
+            document.getElementById('budgetResult').classList.remove('hidden');
+        }
+        
+        // ==================== SECTION 12: QUICK CONTACT ====================
+        function handleQuickContact(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const eventType = document.getElementById('quickEventType').value;
+            const message = document.getElementById('message').value;
+            
+            // Simple validation
+            if(!name || !phone || !eventType) {
+                showFormMessage('দয়া করে প্রয়োজনীয় তথ্য দিন', 'error');
+                return;
+            }
+            
+            // Phone validation (Bangladeshi)
+            if(!/^(01[3-9]\d{8})$/.test(phone)) {
+                showFormMessage('সঠিক মোবাইল নম্বর দিন (০১*********)', 'error');
+                return;
+            }
+            
+            // Success message
+            showFormMessage('আপনার তথ্য পাঠানো হয়েছে। খুব শীঘ্রই আমরা যোগাযোগ করব।', 'success');
+            
+            // Clear form
+            document.getElementById('quickContactForm').reset();
+            
+            // Clear draft from localStorage
+            localStorage.removeItem('contactDraft');
+        }
+        
+        function showFormMessage(msg, type) {
+            const msgDiv = document.getElementById('formMessage');
+            msgDiv.textContent = msg;
+            msgDiv.className = `mt-4 p-3 rounded-lg text-center ${type === 'error' ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'}`;
+            msgDiv.classList.remove('hidden');
+            
+            setTimeout(() => {
+                msgDiv.classList.add('hidden');
+            }, 5000);
+        }
+        
+        function saveDraft() {
+            const draft = {
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                eventType: document.getElementById('quickEventType').value,
+                message: document.getElementById('message').value
+            };
+            
+            localStorage.setItem('contactDraft', JSON.stringify(draft));
+            showFormMessage('ড্রাফট সেভ করা হয়েছে', 'success');
+        }
+        
+        // Load draft on page load
+        window.addEventListener('load', function() {
+            const saved = localStorage.getItem('contactDraft');
+            if(saved) {
+                const draft = JSON.parse(saved);
+                document.getElementById('name').value = draft.name || '';
+                document.getElementById('phone').value = draft.phone || '';
+                document.getElementById('email').value = draft.email || '';
+                document.getElementById('quickEventType').value = draft.eventType || '';
+                document.getElementById('message').value = draft.message || '';
+            }
+        });
+        
+        // ==================== SECTION 13: GAMCHA SURPRISE (On Scroll) ====================
+        window.addEventListener('scroll', function() {
+            const surprise = document.getElementById('gamchaSurprise');
+            if(window.scrollY > 500 && surprise.classList.contains('hidden')) {
+                surprise.classList.remove('hidden');
+            }
+        });
+        
+        function closeGamcha() {
+            document.getElementById('gamchaSurprise').classList.add('hidden');
+        }
+        
+        // ==================== NEWSLETTER ====================
+        function handleNewsletter(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            if(email) {
+                alert('আপডেটের জন্য ধন্যবাদ! আমরা খুব শীঘ্রই যোগাযোগ করব।');
+                event.target.reset();
+            }
+        }
+        
+        // ==================== COUNTER ANIMATION ====================
+        function animateCounter(elementId, target, duration = 2000) {
+            const element = document.getElementById(elementId);
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if(current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current) + '+';
+            }, 16);
+        }
+        
+        // Start counters when they come into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    animateCounter('eventCounter', 500);
+                    animateCounter('clientCounter', 1000);
+                    animateCounter('yearCounter', 10);
+                    observer.disconnect();
+                }
+            });
+        });
+        
+        observer.observe(document.getElementById('eventCounter'));
+        
+        // ==================== RESPONSIVE CAROUSEL UPDATE ====================
+        window.addEventListener('resize', function() {
+            // Reset carousel position on resize
+            currentSlide = 0;
+            if(carousel) {
+                carousel.style.transform = 'translateX(0)';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ধর্মীয় অনুষ্ঠান - আনন্দ উৎসব | অন্নপ্রাশন, খাতনা, আকিকা</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom Styles -->
+    <style>
+        * {
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+        }
+        .bangla-font {
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .english-font {
+            font-family: 'Poppins', sans-serif;
+        }
+        .spiritual-pattern {
+            background-image: repeating-linear-gradient(45deg, #b45309 0px, #b45309 2px, transparent 2px, transparent 8px);
+        }
+        .pitha-pattern {
+            background-color: #fef3c7;
+            background-image: radial-gradient(circle at 5px 5px, #92400e 1px, transparent 1px);
+            background-size: 15px 15px;
+        }
+        .floating-diya {
+            animation: floatDiya 3s ease-in-out infinite;
+        }
+        @keyframes floatDiya {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+        .holy-bg {
+            background: linear-gradient(135deg, #854d0e 0%, #b45309 50%, #92400e 100%);
+        }
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-amber-50/30">
+
+    <!-- Floating Boi Mela Navigation (Same as Homepage) -->
+    <nav class="fixed top-1/2 -translate-y-1/2 left-4 z-50 hidden lg:block">
+        <div class="bg-white/90 backdrop-blur-sm rounded-2xl chatai-shadow p-3 border-2 border-amber-600/30">
+            <ul class="space-y-4">
+                <li><a href="index.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center" title="বাড়ি"><i class="fas fa-home text-teal-600 text-xl"></i></a></li>
+                <li><a href="biye.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center" title="বিয়ে"><i class="fas fa-heart text-rose-600 text-xl"></i></a></li>
+                <li><a href="picnic.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center" title="পিকনিক"><i class="fas fa-tree text-emerald-600 text-xl"></i></a></li>
+                <li><a href="khatna-annaprashon.html" class="block p-3 bg-orange-600 text-white rounded-xl hover:bg-orange-700 transition-all text-center" title="ধর্মীয়"><i class="fas fa-child text-xl"></i></a></li>
+                <li><a href="boishakhi.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center group" title="বৈশাখী"><i class="fas fa-drum text-red-600 group-hover:text-red-700 text-xl"></i></a></li>
+                <li><a href="gallery.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center group" title="গ্যালারি"><i class="fas fa-camera text-purple-600 group-hover:text-purple-700 text-xl"></i></a></li>
+                <li><a href="contact.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center group" title="যোগাযোগ"><i class="fas fa-phone text-blue-600 group-hover:text-blue-700 text-xl"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-t-4 border-orange-600 chatai-shadow">
+        <div class="flex justify-around items-center p-2">
+            <a href="index.html" class="flex flex-col items-center p-2 text-teal-600"><i class="fas fa-home text-xl"></i><span class="text-xs">বাড়ি</span></a>
+            <a href="biye.html" class="flex flex-col items-center p-2 text-rose-600"><i class="fas fa-heart text-xl"></i><span class="text-xs">বিয়ে</span></a>
+            <a href="picnic.html" class="flex flex-col items-center p-2 text-emerald-600"><i class="fas fa-tree text-xl"></i><span class="text-xs">পিকনিক</span></a>
+            <a href="khatna-annaprashon.html" class="flex flex-col items-center p-2 text-orange-600"><i class="fas fa-child text-xl"></i><span class="text-xs">ধর্মীয়</span></a>
+            <a href="boishakhi.html" class="flex flex-col items-center p-2 text-red-600"><i class="fas fa-drum text-xl"></i><span class="text-xs">বৈশাখী</span></a>
+            <a href="gallery.html" class="flex flex-col items-center p-2 text-purple-600"><i class="fas fa-camera text-xl"></i><span class="text-xs">গ্যালারি</span></a>
+            <a href="contact.html" class="flex flex-col items-center p-2 text-blue-600"><i class="fas fa-phone text-xl"></i><span class="text-xs">যোগাযোগ</span></a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="pb-20 lg:pb-0">
+
+        <!-- Section 1: Religious Gateway (Hero) -->
+        <header class="relative min-h-screen flex items-center justify-center overflow-hidden holy-bg">
+            <!-- Floating Diyas -->
+            <div class="absolute top-20 left-10 floating-diya">
+                <i class="fas fa-lightbulb text-7xl text-amber-300/40"></i>
+            </div>
+            <div class="absolute bottom-20 right-10 floating-diya" style="animation-delay: 1s;">
+                <i class="fas fa-lightbulb text-7xl text-amber-300/40"></i>
+            </div>
+            <div class="absolute top-40 right-1/4 floating-diya" style="animation-delay: 2s;">
+                <i class="fas fa-lightbulb text-6xl text-amber-300/40"></i>
+            </div>
+            
+            <!-- Islamic/Hindu Symbols -->
+            <div class="absolute left-20 bottom-20 opacity-20">
+                <i class="fas fa-star-and-crescent text-8xl text-white"></i>
+            </div>
+            <div class="absolute right-20 top-20 opacity-20">
+                <i class="fas fa-om text-8xl text-white"></i>
+            </div>
+            
+            <div class="container mx-auto px-4 text-center relative z-10">
+                <div class="bg-white/20 backdrop-blur-md p-8 md:p-12 rounded-3xl border-4 border-white/50 max-w-4xl mx-auto">
+                    <div class="mb-4">
+                        <i class="fas fa-child text-amber-200 text-5xl animate-pulse"></i>
+                        <i class="fas fa-hands-praying text-amber-200 text-5xl animate-pulse ml-2"></i>
+                        <i class="fas fa-utensils text-amber-200 text-5xl animate-pulse ml-2"></i>
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-bold text-white mb-4 bangla-font">ধর্মীয় অনুষ্ঠান</h1>
+                    <p class="text-2xl md:text-3xl text-amber-200 mb-6 bangla-font">অন্নপ্রাশন, খাতনা, আকিকা ও ধর্মীয় আয়োজন</p>
+                    <div class="w-24 h-1 bg-amber-300 mx-auto mb-8 spiritual-pattern"></div>
+                    <p class="text-lg md:text-xl text-white/90 mb-8 max-w-2xl mx-auto bangla-font">শিশুর প্রথম ভাত, ধর্মীয় রীতিনীতি, পারিবারিক মিলনমেলা - ঐতিহ্যের ছোঁয়ায় ধর্মীয় অনুষ্ঠান আমরা সাজাই আধুনিক আয়োজনে। ইসলামিক ও হিন্দু উভয় ধর্মের আয়োজনে আমাদের দক্ষতা।</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="#religious-packages" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-4 px-8 rounded-full text-xl transition-all transform hover:scale-105 shadow-lg bangla-font">
+                            <i class="fas fa-gift mr-2"></i>প্যাকেজ দেখুন
+                        </a>
+                        <a href="contact.html" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-4 px-8 rounded-full text-xl transition-all transform hover:scale-105 shadow-lg bangla-font">
+                            <i class="fas fa-phone-alt mr-2"></i>আয়োজন বুক করুন
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <i class="fas fa-chevron-down text-3xl text-white"></i>
+            </div>
+        </header>
+
+        <!-- Section 2: Ceremony Types -->
+        <section class="py-16 bg-gradient-to-b from-amber-100 to-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-orange-800 mb-4 bangla-font">আমাদের ধর্মীয় আয়োজন <i class="fas fa-hands-praying text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-12 bangla-font">ইসলামিক ও হিন্দু - উভয় ধর্মের অনুষ্ঠানে আমাদের অভিজ্ঞতা</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Annaprashon -->
+                    <div class="group bg-white p-6 rounded-3xl shadow-xl hover:shadow-2xl transition-all cursor-pointer border-2 border-transparent hover:border-orange-400" onclick="showCeremonyDetails('annaprashon')">
+                        <div class="w-24 h-24 mx-auto bg-amber-100 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-child text-5xl text-orange-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-center text-orange-700 mb-2 bangla-font">অন্নপ্রাশন</h3>
+                        <p class="text-sm text-center text-gray-600 bangla-font">শিশুর প্রথম ভাত খাওয়ার অনুষ্ঠান</p>
+                        <div class="mt-3 text-center text-amber-600">বিস্তারিত →</div>
+                    </div>
+                    
+                    <!-- Khatna / Circumcision -->
+                    <div class="group bg-white p-6 rounded-3xl shadow-xl hover:shadow-2xl transition-all cursor-pointer border-2 border-transparent hover:border-orange-400" onclick="showCeremonyDetails('khatna')">
+                        <div class="w-24 h-24 mx-auto bg-amber-100 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-star-and-crescent text-5xl text-orange-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-center text-orange-700 mb-2 bangla-font">খাতনা / আকিকা</h3>
+                        <p class="text-sm text-center text-gray-600 bangla-font">ইসলামিক রীতি, শিশুর জন্য পবিত্র আয়োজন</p>
+                        <div class="mt-3 text-center text-amber-600">বিস্তারিত →</div>
+                    </div>
+                    
+                    <!-- Akika (Alternative) -->
+                    <div class="group bg-white p-6 rounded-3xl shadow-xl hover:shadow-2xl transition-all cursor-pointer border-2 border-transparent hover:border-orange-400" onclick="showCeremonyDetails('akika')">
+                        <div class="w-24 h-24 mx-auto bg-amber-100 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-dove text-5xl text-orange-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-center text-orange-700 mb-2 bangla-font">আকিকা</h3>
+                        <p class="text-sm text-center text-gray-600 bangla-font">নবজাতকের জন্য পশু কোরবানি ও ভোজ</p>
+                        <div class="mt-3 text-center text-amber-600">বিস্তারিত →</div>
+                    </div>
+                    
+                    <!-- Hindu Ceremonies -->
+                    <div class="group bg-white p-6 rounded-3xl shadow-xl hover:shadow-2xl transition-all cursor-pointer border-2 border-transparent hover:border-orange-400" onclick="showCeremonyDetails('hindu')">
+                        <div class="w-24 h-24 mx-auto bg-amber-100 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-om text-5xl text-orange-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-center text-orange-700 mb-2 bangla-font">হিন্দু অনুষ্ঠান</h3>
+                        <p class="text-sm text-center text-gray-600 bangla-font">অন্নপ্রাশন, প্রথম ভাত, নামকরণ</p>
+                        <div class="mt-3 text-center text-amber-600">বিস্তারিত →</div>
+                    </div>
+                </div>
+                
+                <!-- Ceremony Details Modal -->
+                <div id="ceremonyModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+                    <div class="bg-white p-8 rounded-2xl max-w-md">
+                        <h3 id="ceremonyTitle" class="text-2xl font-bold text-orange-800 mb-4 bangla-font"></h3>
+                        <p id="ceremonyContent" class="text-gray-700 mb-6 bangla-font"></p>
+                        <button onclick="closeCeremonyModal()" class="bg-orange-600 text-white px-6 py-2 rounded-full bangla-font">বন্ধ করুন</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Annaprashon Special (অন্নপ্রাশনের বিশেষ আয়োজন) -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="md:w-1/2">
+                        <img src="https://images.unsplash.com/photo-1591085686350-798c0f9faa7f?q=80&w=1000" alt="Annaprashon" class="rounded-3xl shadow-2xl border-4 border-orange-600/30">
+                    </div>
+                    <div class="md:w-1/2">
+                        <h2 class="text-3xl md:text-4xl font-bold text-orange-800 mb-4 bangla-font">অন্নপ্রাশন উৎসব <i class="fas fa-utensils text-amber-600"></i></h2>
+                        <p class="text-gray-700 mb-6 bangla-font">শিশুর জীবনের প্রথম মাইলফলক। প্রথম ভাত খাওয়ার এই অনুষ্ঠান বাঙালি পরিবারের সবচেয়ে আনন্দের দিনগুলোর একটি। আমরা সাজিয়ে দিই ঐতিহ্যবাহী রীতিতে, আধুনিক আয়োজনে।</p>
+                        
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-amber-50 p-4 rounded-xl">
+                                <i class="fas fa-calendar-alt text-orange-600 text-xl mb-2"></i>
+                                <h4 class="font-bold bangla-font">শুভ সময়</h4>
+                                <p class="text-sm text-gray-600 bangla-font">পঞ্চম/সপ্তম মাসে</p>
+                            </div>
+                            <div class="bg-amber-50 p-4 rounded-xl">
+                                <i class="fas fa-utensils text-orange-600 text-xl mb-2"></i>
+                                <h4 class="font-bold bangla-font">বিশেষ মেনু</h4>
+                                <p class="text-sm text-gray-600 bangla-font">পাঁচ রকম ভর্তা, পায়েস</p>
+                            </div>
+                        </div>
+                        
+                        <button onclick="scrollToAnnaprashonPackages()" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-8 rounded-full transition-all bangla-font">
+                            অন্নপ্রাশন প্যাকেজ দেখুন
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Religious Packages -->
+        <section id="religious-packages" class="py-16 bg-amber-50/50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-orange-800 mb-4 bangla-font">ধর্মীয় আয়োজনের প্যাকেজ <i class="fas fa-box-open text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-12 bangla-font">অন্নপ্রাশন, খাতনা ও আকিকার জন্য বিশেষ প্যাকেজ</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Basic Package -->
+                    <div class="bg-white p-6 rounded-3xl shadow-xl border-2 border-amber-200 hover:border-orange-400 transition-all">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 mx-auto bg-amber-100 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-home text-3xl text-amber-700"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-amber-700 bangla-font">বেসিক</h3>
+                            <div class="text-3xl font-bold text-orange-600 mt-2 bangla-font">২৫,০০০ <span class="text-base">টাকা</span></div>
+                            <p class="text-sm text-gray-500 bangla-font">ছোট পরিসরের অনুষ্ঠান</p>
+                        </div>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">বাড়িতে আয়োজন</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">৫০ জনের ক্যাটারিং</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">সাধারণ ডেকোরেশন</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">ধর্মীয় রীতি অনুযায়ী আয়োজন</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">মৌলিক সাউন্ড সিস্টেম</span></li>
+                        </ul>
+                        <button onclick="selectReligiousPackage('basic')" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-6 rounded-full transition-all bangla-font">
+                            প্যাকেজ সিলেক্ট করুন
+                        </button>
+                    </div>
+                    
+                    <!-- Standard Package (Most Popular) -->
+                    <div class="bg-white p-6 rounded-3xl shadow-2xl border-4 border-orange-400 hover:border-orange-600 transition-all transform scale-105 relative">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-orange-600 text-white px-6 py-2 rounded-full text-sm bangla-font">সর্বাধিক জনপ্রিয়</div>
+                        <div class="text-center mb-6 mt-4">
+                            <div class="w-20 h-20 mx-auto bg-orange-100 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-star-and-crescent text-3xl text-orange-700"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-orange-700 bangla-font">স্ট্যান্ডার্ড</h3>
+                            <div class="text-3xl font-bold text-orange-600 mt-2 bangla-font">৫০,০০০ <span class="text-base">টাকা</span></div>
+                            <p class="text-sm text-gray-500 bangla-font">মাঝারি পরিসরের অনুষ্ঠান</p>
+                        </div>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">কমিউনিটি সেন্টার/বাড়ি</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">১০০ জনের ক্যাটারিং (৫ আইটেম)</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">থিম ভিত্তিক ডেকোরেশন</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">ধর্মীয় রীতি + ইমাম/পুরোহিত</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">প্রফেশনাল সাউন্ড সিস্টেম</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">ফটোগ্রাফি (স্ট্যান্ডার্ড)</span></li>
+                        </ul>
+                        <button onclick="selectReligiousPackage('standard')" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-6 rounded-full transition-all bangla-font">
+                            প্যাকেজ সিলেক্ট করুন
+                        </button>
+                    </div>
+                    
+                    <!-- Premium Package -->
+                    <div class="bg-white p-6 rounded-3xl shadow-xl border-2 border-amber-200 hover:border-orange-400 transition-all">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 mx-auto bg-amber-100 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-crown text-3xl text-amber-700"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-amber-700 bangla-font">প্রিমিয়াম</h3>
+                            <div class="text-3xl font-bold text-orange-600 mt-2 bangla-font">১,০০,০০০ <span class="text-base">টাকা</span></div>
+                            <p class="text-sm text-gray-500 bangla-font">বড় পরিসরের অনুষ্ঠান</p>
+                        </div>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">কনভেনশন হল/বাড়ি</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">২০০+ জনের ক্যাটারিং (৭ আইটেম)</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">রাজকীয় ডেকোরেশন (ফুল+লাইট)</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">ধর্মীয় রীতি + বিশেষ অতিথি</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">প্রফেশনাল সাউন্ড + এলইডি স্ক্রিন</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">সিনেমাটিক ফটোগ্রাফি + ড্রোন</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">বেবি কর্নার + গিফট ব্যাগ</span></li>
+                        </ul>
+                        <button onclick="selectReligiousPackage('premium')" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-6 rounded-full transition-all bangla-font">
+                            প্যাকেজ সিলেক্ট করুন
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Package Selection Message -->
+                <div id="religiousPackageMessage" class="mt-8 text-center hidden"></div>
+            </div>
+        </section>
+
+        <!-- Section 5: Annaprashon Rituals & Menu -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-orange-800 mb-4 bangla-font">অন্নপ্রাশনের রীতি ও মেনু <i class="fas fa-utensils text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">ঐতিহ্যবাহী রীতিতে শিশুর প্রথম ভাত খাওয়া</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <div class="bg-amber-50 p-6 rounded-2xl">
+                        <h3 class="text-xl font-bold text-orange-700 mb-4 bangla-font">রীতিনীতি</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-3"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">শিশুকে স্নান করিয়ে নতুন কাপড় পরানো</span></li>
+                            <li class="flex items-center gap-3"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">পঞ্চামৃত দিয়ে অভিষেক (দুধ, দই, মধু, ঘি, চিনি)</span></li>
+                            <li class="flex items-center gap-3"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">মা/ঠাকুমা প্রথম ভাত খাওয়ান</span></li>
+                            <li class="flex items-center gap-3"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">স্বর্ণের চামচ দিয়ে ভাত খাওয়ানোর রীতি</span></li>
+                            <li class="flex items-center gap-3"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">আত্মীয়-স্বজনদের উপহার দেওয়া</span></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-amber-50 p-6 rounded-2xl">
+                        <h3 class="text-xl font-bold text-orange-700 mb-4 bangla-font">ঐতিহ্যবাহী মেনু</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-3"><i class="fas fa-utensils text-orange-500"></i> <span class="bangla-font">পাঁচ রকম ভর্তা (শুটকি, শিম, বেগুন, আলু, ঢ্যাঁড়শ)</span></li>
+                            <li class="flex items-center gap-3"><i class="fas fa-utensils text-orange-500"></i> <span class="bangla-font">মাছ ভাজি (ইলিশ/পাবদা/চিংড়ি)</span></li>
+                            <li class="flex items-center gap-3"><i class="fas fa-utensils text-orange-500"></i> <span class="bangla-font">মুগ ডাল (ঘি দিয়ে)</span></li>
+                            <li class="flex items-center gap-3"><i class="fas fa-utensils text-orange-500"></i> <span class="bangla-font">পায়েস (দুধ দিয়ে তৈরি)</span></li>
+                            <li class="flex items-center gap-3"><i class="fas fa-utensils text-orange-500"></i> <span class="bangla-font">মিষ্টি (রসগোল্লা, সন্দেশ)</span></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Ritual Checklist -->
+                <div class="mt-8 max-w-2xl mx-auto bg-white p-6 rounded-2xl shadow-lg border border-amber-200">
+                    <h3 class="text-xl font-bold text-orange-700 mb-4 bangla-font text-center">আপনার প্রস্তুতি চেকলিস্ট</h3>
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" id="ritual1" class="ritual-checkbox w-5 h-5 accent-orange-600">
+                            <label for="ritual1" class="bangla-font">শিশুর নতুন পোশাক</label>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" id="ritual2" class="ritual-checkbox w-5 h-5 accent-orange-600">
+                            <label for="ritual2" class="bangla-font">স্বর্ণের চামচ/থালা</label>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" id="ritual3" class="ritual-checkbox w-5 h-5 accent-orange-600">
+                            <label for="ritual3" class="bangla-font">পঞ্চামৃতের উপকরণ</label>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" id="ritual4" class="ritual-checkbox w-5 h-5 accent-orange-600">
+                            <label for="ritual4" class="bangla-font">মেনুর তালিকা</label>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" id="ritual5" class="ritual-checkbox w-5 h-5 accent-orange-600">
+                            <label for="ritual5" class="bangla-font">আত্মীয়-স্বজনদের তালিকা</label>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" id="ritual6" class="ritual-checkbox w-5 h-5 accent-orange-600">
+                            <label for="ritual6" class="bangla-font">পুরোহিত/ইমামের সময় নিশ্চিতকরণ</label>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 p-3 bg-orange-50 rounded-xl">
+                        <div class="flex justify-between">
+                            <span class="bangla-font">আপনার প্রস্তুতি:</span>
+                            <span id="ritualProgress" class="font-bold text-orange-600">০/৬</span>
+                        </div>
+                        <div class="w-full h-2 bg-gray-200 rounded-full mt-2 overflow-hidden">
+                            <div id="ritualBar" class="h-full bg-orange-600 transition-all" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Khatna/Akika Special -->
+        <section class="py-16 bg-amber-50/50">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row-reverse items-center gap-8">
+                    <div class="md:w-1/2">
+                        <img src="https://images.unsplash.com/photo-1635129204420-6d52c7b8d5a9?q=80&w=1000" alt="Khatna Ceremony" class="rounded-3xl shadow-2xl border-4 border-orange-600/30">
+                    </div>
+                    <div class="md:w-1/2">
+                        <h2 class="text-3xl md:text-4xl font-bold text-orange-800 mb-4 bangla-font">খাতনা ও আকিকা <i class="fas fa-star-and-crescent text-amber-600"></i></h2>
+                        <p class="text-gray-700 mb-6 bangla-font">ইসলামিক রীতি অনুযায়ী শিশুর খাতনা ও আকিকার আয়োজন। পশু কোরবানি, দোয়া মাহফিল, আত্মীয়-স্বজনদের দাওয়াত - সবকিছু আমরা সুন্দরভাবে আয়োজন করি।</p>
+                        
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-white p-4 rounded-xl">
+                                <i class="fas fa-calendar-alt text-orange-600 text-xl mb-2"></i>
+                                <h4 class="font-bold bangla-font">উপযুক্ত সময়</h4>
+                                <p class="text-sm text-gray-600 bangla-font">জন্মের ৭ম দিন/শৈশব</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl">
+                                <i class="fas fa-dove text-orange-600 text-xl mb-2"></i>
+                                <h4 class="font-bold bangla-font">আকিকার নিয়ম</h4>
+                                <p class="text-sm text-gray-600 bangla-font">ছেলে সন্তানের জন্য ২টি পশু</p>
+                            </div>
+                        </div>
+                        
+                        <button onclick="scrollToKhatnaPackages()" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-8 rounded-full transition-all bangla-font">
+                            খাতনা প্যাকেজ দেখুন
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Qurbani/Akika Meat Distribution Calculator -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-orange-800 mb-4 bangla-font">গোশত বিতরণ ক্যালকুলেটর <i class="fas fa-calculator text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">আকিকা/কোরবানির গোশত ভাগ করার সহজ উপায়</p>
+                
+                <div class="max-w-md mx-auto bg-amber-50 p-8 rounded-3xl shadow-xl">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-orange-700 font-bold mb-2 bangla-font">কতটি পশু কোরবানি করছেন?</label>
+                            <input type="number" id="animalCount" value="1" min="1" max="10" class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-orange-600 outline-none">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-orange-700 font-bold mb-2 bangla-font">প্রতি পশুর গোশত (কেজিতে)</label>
+                            <input type="number" id="meatPerAnimal" value="50" min="10" max="200" class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-orange-600 outline-none">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-orange-700 font-bold mb-2 bangla-font">আত্মীয়-স্বজন (পরিবার)</label>
+                            <input type="number" id="familyCount" value="5" min="1" class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-orange-600 outline-none">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-orange-700 font-bold mb-2 bangla-font">প্রতিবেশী/বন্ধু</label>
+                            <input type="number" id="neighborCount" value="10" min="0" class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-orange-600 outline-none">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-orange-700 font-bold mb-2 bangla-font">গরিব/মিসকিন</label>
+                            <input type="number" id="poorCount" value="5" min="0" class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-orange-600 outline-none">
+                        </div>
+                        
+                        <button onclick="calculateMeatDistribution()" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-4 px-6 rounded-xl text-xl transition-all bangla-font">
+                            হিসাব করুন
+                        </button>
+                        
+                        <div id="meatResult" class="mt-6 p-6 bg-white rounded-xl text-center hidden">
+                            <h3 class="text-2xl font-bold text-orange-800 mb-2 bangla-font">গোশত বিতরণ</h3>
+                            <div class="space-y-2">
+                                <p><span class="font-bold bangla-font">মোট গোশত:</span> <span id="totalMeat" class="text-orange-600">০ কেজি</span></p>
+                                <p><span class="font-bold bangla-font">পরিবার:</span> <span id="familyMeat">০ কেজি</span> (প্রতি জন <span id="perFamilyMeat">০</span> কেজি)</p>
+                                <p><span class="font-bold bangla-font">প্রতিবেশী/বন্ধু:</span> <span id="neighborMeat">০ কেজি</span> (প্রতি জন <span id="perNeighborMeat">০</span> কেজি)</p>
+                                <p><span class="font-bold bangla-font">গরিব/মিসকিন:</span> <span id="poorMeat">০ কেজি</span> (প্রতি জন <span id="perPoorMeat">০</span> কেজি)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Islamic Ceremony Checklist -->
+        <section class="py-16 bg-amber-50/50">
+            <div class="container mx-auto px-4">
+                <div class="max-w-2xl mx-auto bg-white p-8 rounded-3xl shadow-xl">
+                    <h2 class="text-3xl md:text-4xl font-bold text-center text-orange-800 mb-4 bangla-font">খাতনা/আকিকার চেকলিস্ট <i class="fas fa-clipboard-list text-amber-600"></i></h2>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3 p-3 hover:bg-amber-50 rounded-lg">
+                            <input type="checkbox" id="khatna1" class="khatna-checkbox w-5 h-5 accent-orange-600">
+                            <label for="khatna1" class="flex-1 bangla-font">পশু ক্রয় (ছাগল/গরু/দুম্বা)</label>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 hover:bg-amber-50 rounded-lg">
+                            <input type="checkbox" id="khatna2" class="khatna-checkbox w-5 h-5 accent-orange-600">
+                            <label for="khatna2" class="flex-1 bangla-font">কসাই নিয়োগ</label>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 hover:bg-amber-50 rounded-lg">
+                            <input type="checkbox" id="khatna3" class="khatna-checkbox w-5 h-5 accent-orange-600">
+                            <label for="khatna3" class="flex-1 bangla-font">ডাক্তার/নার্স (খাতনার জন্য)</label>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 hover:bg-amber-50 rounded-lg">
+                            <input type="checkbox" id="khatna4" class="khatna-checkbox w-5 h-5 accent-orange-600">
+                            <label for="khatna4" class="flex-1 bangla-font">দোয়া মাহফিলের ব্যবস্থা</label>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 hover:bg-amber-50 rounded-lg">
+                            <input type="checkbox" id="khatna5" class="khatna-checkbox w-5 h-5 accent-orange-600">
+                            <label for="khatna5" class="flex-1 bangla-font">অতিথিদের দাওয়াত</label>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 hover:bg-amber-50 rounded-lg">
+                            <input type="checkbox" id="khatna6" class="khatna-checkbox w-5 h-5 accent-orange-600">
+                            <label for="khatna6" class="flex-1 bangla-font">খাবারের ব্যবস্থা (ক্যাটারিং)</label>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 p-4 bg-orange-50 rounded-xl">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-orange-800 bangla-font">আপনার প্রস্তুতি:</span>
+                            <span id="khatnaProgress" class="text-xl font-bold text-orange-600">০/৬</span>
+                        </div>
+                        <div class="w-full h-4 bg-gray-200 rounded-full mt-2 overflow-hidden">
+                            <div id="khatnaBar" class="h-full bg-orange-600 transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 9: Hindu Ceremony Special -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-orange-800 mb-4 bangla-font">হিন্দু ধর্মীয় অনুষ্ঠান <i class="fas fa-om text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">অন্নপ্রাশন, প্রথম ভাত, নামকরণ</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+                    <div class="bg-amber-50 p-6 rounded-2xl">
+                        <h3 class="text-xl font-bold text-orange-700 mb-3 bangla-font">হিন্দু অন্নপ্রাশন</h3>
+                        <p class="text-gray-700 bangla-font">শিশুর ৬ষ্ঠ মাসে অন্নপ্রাশন। পুরোহিতের মন্ত্রপাঠ, স্বর্ণের চামচ দিয়ে ভাত খাওয়ানো, আত্মীয়-স্বজনের আশীর্বাদ।</p>
+                    </div>
+                    <div class="bg-amber-50 p-6 rounded-2xl">
+                        <h3 class="text-xl font-bold text-orange-700 mb-3 bangla-font">নামকরণ</h3>
+                        <p class="text-gray-700 bangla-font">শিশুর নামকরণ অনুষ্ঠান। জন্মের ১১তম বা ২১তম দিনে আয়োজন। ঠাকুরের সামনে নাম রাখার রীতি।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 10: Venues for Religious Ceremonies -->
+        <section class="py-16 bg-amber-50/50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-orange-800 mb-4 bangla-font">অনুষ্ঠানের ভেন্যু <i class="fas fa-map-marker-alt text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">বাড়িতে বা কমিউনিটি সেন্টারে - আপনার পছন্দ মতো</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-4 rounded-2xl shadow-lg text-center hover:shadow-xl transition-all">
+                        <i class="fas fa-home text-4xl text-orange-600 mb-3"></i>
+                        <h3 class="font-bold bangla-font">বাসায় আয়োজন</h3>
+                        <p class="text-sm text-gray-600 bangla-font">৫০-১০০ জনের জন্য উপযুক্ত। ডেকোরেশন ও ক্যাটারিং সহ।</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl shadow-lg text-center hover:shadow-xl transition-all">
+                        <i class="fas fa-building text-4xl text-orange-600 mb-3"></i>
+                        <h3 class="font-bold bangla-font">কমিউনিটি সেন্টার</h3>
+                        <p class="text-sm text-gray-600 bangla-font">১০০-৩০০ জনের জন্য। পার্কিং ও বড় জায়গা।</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl shadow-lg text-center hover:shadow-xl transition-all">
+                        <i class="fas fa-mosque text-4xl text-orange-600 mb-3"></i>
+                        <h3 class="font-bold bangla-font">মসজিদ/মন্দির প্রাঙ্গণ</h3>
+                        <p class="text-sm text-gray-600 bangla-font">ধর্মীয় অনুষ্ঠানের জন্য পবিত্র স্থান।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 11: Gift Ideas (উপহারের আইডিয়া) -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-orange-800 mb-4 bangla-font">উপহারের আইডিয়া <i class="fas fa-gift text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">শিশুর জন্য কী দেবেন?</p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+                    <div class="bg-amber-50 p-4 rounded-xl text-center">
+                        <i class="fas fa-crown text-2xl text-orange-600 mb-2"></i>
+                        <span class="block bangla-font">সোনার গয়না</span>
+                    </div>
+                    <div class="bg-amber-50 p-4 rounded-xl text-center">
+                        <i class="fas fa-tshirt text-2xl text-orange-600 mb-2"></i>
+                        <span class="block bangla-font">বেবি ড্রেস</span>
+                    </div>
+                    <div class="bg-amber-50 p-4 rounded-xl text-center">
+                        <i class="fas fa-book text-2xl text-orange-600 mb-2"></i>
+                        <span class="block bangla-font">ছোট্ট কুরআন/গীতা</span>
+                    </div>
+                    <div class="bg-amber-50 p-4 rounded-xl text-center">
+                        <i class="fas fa-piggy-bank text-2xl text-orange-600 mb-2"></i>
+                        <span class="block bangla-font">ব্যাংক অ্যাকাউন্ট</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 12: Photo Gallery -->
+        <section class="py-16 bg-amber-50/50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-orange-800 mb-4 bangla-font">আমাদের আয়োজনের ছবি <i class="fas fa-camera text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">অন্নপ্রাশন, খাতনা ও ধর্মীয় অনুষ্ঠানের মুহূর্ত</p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <img src="https://images.unsplash.com/photo-1591085686350-798c0f9faa7f?q=80&w=1000" alt="Annaprashon" class="w-full h-48 object-cover rounded-2xl shadow-lg hover:scale-105 transition-transform duration-500">
+                    <img src="https://images.unsplash.com/photo-1635129204420-6d52c7b8d5a9?q=80&w=1000" alt="Khatna" class="w-full h-48 object-cover rounded-2xl shadow-lg hover:scale-105 transition-transform duration-500">
+                    <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=1000" alt="Religious" class="w-full h-48 object-cover rounded-2xl shadow-lg hover:scale-105 transition-transform duration-500">
+                    <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=1000" alt="Baby" class="w-full h-48 object-cover rounded-2xl shadow-lg hover:scale-105 transition-transform duration-500">
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 13: Testimonials -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-orange-800 mb-4 bangla-font">অভিভাবকদের মতামত <i class="fas fa-heart text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-12 bangla-font">যারা আমাদের ওপর আস্থা রেখেছেন</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <div class="bg-amber-50 p-6 rounded-2xl shadow-lg">
+                        <div class="flex items-center gap-4 mb-4">
+                            <img src="https://randomuser.me/api/portraits/women/79.jpg" alt="Parent" class="w-16 h-16 rounded-full border-4 border-orange-600">
+                            <div>
+                                <h3 class="font-bold text-orange-800 bangla-font">তানিয়া আক্তার</h3>
+                                <p class="text-sm text-gray-600 bangla-font">অন্নপ্রাশন, মে ২০২৪</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 bangla-font">"আমার মেয়ের অন্নপ্রাশন অনুষ্ঠানটা অসাধারণ হয়েছে। তারা সব রীতি-নীতি মেনে আয়োজন করেছে। খাবার ও ডেকোরেশন ছিল দারুণ। সব অতিথি মুগ্ধ।"</p>
+                    </div>
+                    
+                    <div class="bg-amber-50 p-6 rounded-2xl shadow-lg">
+                        <div class="flex items-center gap-4 mb-4">
+                            <img src="https://randomuser.me/api/portraits/men/52.jpg" alt="Parent" class="w-16 h-16 rounded-full border-4 border-orange-600">
+                            <div>
+                                <h3 class="font-bold text-orange-800 bangla-font">মোস্তফা কামাল</h3>
+                                <p class="text-sm text-gray-600 bangla-font">খাতনা ও আকিকা, জুন ২০২৪</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 bangla-font">"ছেলের খাতনা ও আকিকা একসঙ্গে আয়োজন করেছি। পশু কোরবানি থেকে শুরু করে দোয়া মাহফিল পর্যন্ত সবকিছু খুব সুন্দর হয়েছে। ডাক্তারি ব্যবস্থাও ছিল।"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 14: Booking Form -->
+        <section class="py-16 bg-amber-50/50">
+            <div class="container mx-auto px-4">
+                <div class="max-w-2xl mx-auto bg-gradient-to-r from-orange-600 to-amber-600 p-1 rounded-3xl">
+                    <div class="bg-white p-8 rounded-3xl">
+                        <h2 class="text-3xl md:text-4xl font-bold text-center text-orange-800 mb-2 bangla-font">ধর্মীয় অনুষ্ঠান বুক করুন</h2>
+                        <p class="text-center text-gray-600 mb-8 bangla-font">আপনার অনুষ্ঠানের তারিখ জানিয়ে দিন</p>
+                        
+                        <form id="religiousBookingForm" onsubmit="handleReligiousBooking(event)">
+                            <div class="space-y-4">
+                                <input type="text" id="religiousName" placeholder="আপনার নাম" required class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-orange-600 outline-none bangla-font">
+                                <input type="tel" id="religiousPhone" placeholder="মোবাইল নম্বর" required class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-orange-600 outline-none bangla-font">
+                                <input type="email" id="religiousEmail" placeholder="ইমেইল (ঐচ্ছিক)" class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-orange-600 outline-none">
+                                
+                                <select id="religiousType" required class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-orange-600 outline-none bangla-font">
+                                    <option value="">অনুষ্ঠানের ধরণ নির্বাচন করুন</option>
+                                    <option value="annaprashon">অন্নপ্রাশন (হিন্দু/মুসলিম)</option>
+                                    <option value="khatna">খাতনা (ইসলামিক)</option>
+                                    <option value="akika">আকিকা (ইসলামিক)</option>
+                                    <option value="naming">নামকরণ/নাম রাখা</option>
+                                    <option value="other">অন্যান্য ধর্মীয় অনুষ্ঠান</option>
+                                </select>
+                                
+                                <div class="grid grid-cols-2 gap-4">
+                                    <input type="date" id="religiousDate" required class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-orange-600 outline-none">
+                                    <input type="number" id="religiousGuests" placeholder="অতিথি সংখ্যা" min="10" required class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-orange-600 outline-none">
+                                </div>
+                                
+                                <textarea id="religiousMessage" rows="3" placeholder="বিশেষ অনুরোধ বা ধর্মীয় রীতি সম্পর্কে জানান..." class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-orange-600 outline-none bangla-font"></textarea>
+                                
+                                <button type="submit" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-4 px-6 rounded-xl text-xl transition-all bangla-font">
+                                    <i class="fas fa-paper-plane mr-2"></i>অনুষ্ঠান বুক করুন
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <div id="religiousFormMessage" class="mt-4 hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer (Same as Homepage) -->
+        <footer class="bg-teal-900 text-white relative overflow-hidden">
+            <div class="absolute inset-0 gamcha-bg opacity-10"></div>
+            <div class="container mx-auto px-4 py-12 relative z-10">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 bangla-font">আনন্দ উৎসব</h3>
+                        <p class="text-teal-200 mb-4 bangla-font">বাংলাদেশের নিজস্ব আয়োজক। আপনার আনন্দকে আমরা দেই নতুন মাত্রা।</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-teal-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-all"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="w-10 h-10 bg-teal-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-all"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="w-10 h-10 bg-teal-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-all"><i class="fab fa-youtube"></i></a>
+                            <a href="#" class="w-10 h-10 bg-teal-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-all"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-4 bangla-font">দ্রুত লিংক</h4>
+                        <ul class="space-y-2">
+                            <li><a href="index.html" class="text-teal-200 hover:text-white transition-colors bangla-font">বাড়ি</a></li>
+                            <li><a href="biye.html" class="text-teal-200 hover:text-white transition-colors bangla-font">বিয়ে</a></li>
+                            <li><a href="picnic.html" class="text-teal-200 hover:text-white transition-colors bangla-font">পিকনিক</a></li>
+                            <li><a href="khatna-annaprashon.html" class="text-teal-200 hover:text-white transition-colors bangla-font">ধর্মীয় অনুষ্ঠান</a></li>
+                            <li><a href="boishakhi.html" class="text-teal-200 hover:text-white transition-colors bangla-font">বৈশাখী আয়োজন</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-4 bangla-font">সেবাসমূহ</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">ইভেন্ট প্ল্যানিং</a></li>
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">ক্যাটারিং</a></li>
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">ডেকোরেশন</a></li>
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">ফটোগ্রাফি</a></li>
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">মিউজিক ও এন্টারটেইনমেন্ট</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-4 bangla-font">যোগাযোগ</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-start gap-2"><i class="fas fa-map-marker-alt mt-1 text-amber-400"></i> <span class="text-teal-200 bangla-font">বসুন্ধরা, ঢাকা - ১২২৯</span></li>
+                            <li class="flex items-start gap-2"><i class="fas fa-phone mt-1 text-amber-400"></i> <span class="text-teal-200 bangla-font">০১৭১২-৩৪৫৬৭৮</span></li>
+                            <li class="flex items-start gap-2"><i class="fas fa-envelope mt-1 text-amber-400"></i> <span class="text-teal-200">info@anandautsab.com</span></li>
+                        </ul>
+                        
+                        <!-- Newsletter -->
+                        <div class="mt-6">
+                            <h5 class="font-bold mb-2 bangla-font">আপডেট পান</h5>
+                            <form onsubmit="handleNewsletter(event)" class="flex">
+                                <input type="email" placeholder="ইমেইল" class="flex-1 p-2 rounded-l-lg text-gray-800 outline-none">
+                                <button type="submit" class="bg-amber-600 px-4 rounded-r-lg hover:bg-amber-700 transition-colors">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="border-t border-teal-800 mt-8 pt-8 text-center text-teal-300">
+                    <p class="bangla-font">© ২০২৪ আনন্দ উৎসব - সমস্ত অধিকার সংরক্ষিত | বাংলাদেশের নিজস্ব আয়োজক</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // ==================== RELIGIOUS PAGE SPECIFIC FUNCTIONS ====================
+        
+        // Ceremony Details Modal
+        function showCeremonyDetails(type) {
+            const modal = document.getElementById('ceremonyModal');
+            const title = document.getElementById('ceremonyTitle');
+            const content = document.getElementById('ceremonyContent');
+            
+            const ceremonyData = {
+                'annaprashon': {
+                    title: 'অন্নপ্রাশন',
+                    desc: 'শিশুর প্রথম ভাত খাওয়ার অনুষ্ঠান। সাধারণত ৬ষ্ঠ মাসে হয়। পঞ্চামৃত দিয়ে শিশুকে স্নান করানো, স্বর্ণের চামচ দিয়ে ভাত খাওয়ানো, আত্মীয়-স্বজনের আশীর্বাদ - এই রীতিগুলো পালন করা হয়। মুসলিম ও হিন্দু উভয় সম্প্রদায়েই এই অনুষ্ঠান হয়।'
+                },
+                'khatna': {
+                    title: 'খাতনা (সুন্নতে খাতনা)',
+                    desc: 'ইসলামিক রীতি অনুযায়ী ছেলে শিশুর খাতনা করানো হয়। সাধারণত ৭ম দিন থেকে ৭ বছর বয়সের মধ্যে করা হয়। ডাক্তারি ব্যবস্থাসহ আমরা এই আয়োজন করি। দোয়া মাহফিল ও খাবার ব্যবস্থাও থাকে।'
+                },
+                'akika': {
+                    title: 'আকিকা',
+                    desc: 'নবজাতকের জন্য পশু কোরবানি করার ইসলামিক রীতি। ছেলে সন্তানের জন্য ২টি এবং মেয়ে সন্তানের জন্য ১টি পশু কোরবানি করা হয়। গোশত আত্মীয়-স্বজন, প্রতিবেশী ও গরিবদের মাঝে বিতরণ করা হয়।'
+                },
+                'hindu': {
+                    title: 'হিন্দু ধর্মীয় অনুষ্ঠান',
+                    desc: 'হিন্দু সম্প্রদায়ের অন্নপ্রাশন, নামকরণ, প্রথম ভাত ইত্যাদি অনুষ্ঠান। পুরোহিতের মন্ত্রপাঠ, স্বর্ণের চামচ ব্যবহার, বিশেষ খাবারের আয়োজন - সবকিছু আমরা করি।'
+                }
+            };
+            
+            title.textContent = ceremonyData[type].title;
+            content.textContent = ceremonyData[type].desc;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        function closeCeremonyModal() {
+            document.getElementById('ceremonyModal').classList.add('hidden');
+        }
+        
+        // Package Selection
+        function selectReligiousPackage(packageType) {
+            const packageNames = {
+                'basic': 'বেসিক',
+                'standard': 'স্ট্যান্ডার্ড',
+                'premium': 'প্রিমিয়াম'
+            };
+            
+            const messageDiv = document.getElementById('religiousPackageMessage');
+            messageDiv.innerHTML = `
+                <div class="bg-green-100 text-green-700 p-4 rounded-xl inline-block">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    আপনি ${packageNames[packageType]} প্যাকেজ সিলেক্ট করেছেন। আমাদের টিম খুব শীঘ্রই যোগাযোগ করবে।
+                </div>
+            `;
+            messageDiv.classList.remove('hidden');
+            
+            setTimeout(() => {
+                messageDiv.classList.add('hidden');
+            }, 5000);
+        }
+        
+        // Annaprashon Ritual Checklist
+        const ritualCheckboxes = document.querySelectorAll('.ritual-checkbox');
+        ritualCheckboxes.forEach((box, index) => {
+            box.addEventListener('change', updateRitualProgress);
+        });
+        
+        function updateRitualProgress() {
+            const total = document.querySelectorAll('.ritual-checkbox').length;
+            let checked = 0;
+            
+            document.querySelectorAll('.ritual-checkbox').forEach(item => {
+                if(item.checked) checked++;
+            });
+            
+            document.getElementById('ritualProgress').textContent = `${checked}/${total}`;
+            document.getElementById('ritualBar').style.width = `${(checked/total)*100}%`;
+        }
+        
+        // Khatna Checklist
+        const khatnaCheckboxes = document.querySelectorAll('.khatna-checkbox');
+        khatnaCheckboxes.forEach(box => {
+            box.addEventListener('change', updateKhatnaProgress);
+        });
+        
+        function updateKhatnaProgress() {
+            const total = document.querySelectorAll('.khatna-checkbox').length;
+            let checked = 0;
+            
+            document.querySelectorAll('.khatna-checkbox').forEach(item => {
+                if(item.checked) checked++;
+            });
+            
+            document.getElementById('khatnaProgress').textContent = `${checked}/${total}`;
+            document.getElementById('khatnaBar').style.width = `${(checked/total)*100}%`;
+        }
+        
+        // Meat Distribution Calculator
+        function calculateMeatDistribution() {
+            const animals = parseInt(document.getElementById('animalCount').value) || 1;
+            const meatPerAnimal = parseInt(document.getElementById('meatPerAnimal').value) || 50;
+            const family = parseInt(document.getElementById('familyCount').value) || 5;
+            const neighbor = parseInt(document.getElementById('neighborCount').value) || 10;
+            const poor = parseInt(document.getElementById('poorCount').value) || 5;
+            
+            const totalMeat = animals * meatPerAnimal;
+            
+            // Islamic distribution: 3 parts - family, relatives/neighbors, poor
+            const partSize = totalMeat / 3;
+            
+            const familyTotal = Math.floor(partSize);
+            const neighborTotal = Math.floor(partSize);
+            const poorTotal = totalMeat - (familyTotal + neighborTotal); // Remaining
+            
+            const perFamily = Math.floor(familyTotal / family) || 0;
+            const perNeighbor = Math.floor(neighborTotal / neighbor) || 0;
+            const perPoor = Math.floor(poorTotal / poor) || 0;
+            
+            document.getElementById('totalMeat').textContent = totalMeat + ' কেজি';
+            document.getElementById('familyMeat').textContent = familyTotal + ' কেজি';
+            document.getElementById('neighborMeat').textContent = neighborTotal + ' কেজি';
+            document.getElementById('poorMeat').textContent = poorTotal + ' কেজি';
+            
+            document.getElementById('perFamilyMeat').textContent = perFamily + ' কেজি';
+            document.getElementById('perNeighborMeat').textContent = perNeighbor + ' কেজি';
+            document.getElementById('perPoorMeat').textContent = perPoor + ' কেজি';
+            
+            document.getElementById('meatResult').classList.remove('hidden');
+        }
+        
+        // Scroll Functions
+        function scrollToAnnaprashonPackages() {
+            document.getElementById('religious-packages').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function scrollToKhatnaPackages() {
+            document.getElementById('religious-packages').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Booking Form
+        function handleReligiousBooking(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('religiousName').value;
+            const phone = document.getElementById('religiousPhone').value;
+            const type = document.getElementById('religiousType').value;
+            
+            if(!/^(01[3-9]\d{8})$/.test(phone)) {
+                showReligiousFormMessage('সঠিক মোবাইল নম্বর দিন (০১*********)', 'error');
+                return;
+            }
+            
+            showReligiousFormMessage('আপনার অনুষ্ঠানের অনুরোধ পাঠানো হয়েছে। আমরা খুব শীঘ্রই যোগাযোগ করব।', 'success');
+            document.getElementById('religiousBookingForm').reset();
+        }
+        
+        function showReligiousFormMessage(msg, type) {
+            const msgDiv = document.getElementById('religiousFormMessage');
+            msgDiv.textContent = msg;
+            msgDiv.className = `mt-4 p-3 rounded-lg text-center ${type === 'error' ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'}`;
+            msgDiv.classList.remove('hidden');
+            
+            setTimeout(() => {
+                msgDiv.classList.add('hidden');
+            }, 5000);
+        }
+        
+        // Newsletter
+        window.handleNewsletter = function(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            if(email) {
+                alert('আপডেটের জন্য ধন্যবাদ! আমরা খুব শীঘ্রই যোগাযোগ করব।');
+                event.target.reset();
+            }
+        };
+        
+        // Close modal on outside click
+        document.getElementById('ceremonyModal')?.addEventListener('click', function(e) {
+            if(e.target === this) {
+                closeCeremonyModal();
+            }
+        });
+    </script>
+</body>
+</html>

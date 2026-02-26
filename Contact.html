@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>যোগাযোগ - আনন্দ উৎসব | জিজ্ঞাসা ও মতামত</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcdn.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Leaflet CSS for Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Custom Styles -->
+    <style>
+        * {
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+        }
+        .bangla-font {
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .english-font {
+            font-family: 'Poppins', sans-serif;
+        }
+        .adda-pattern {
+            background-image: repeating-linear-gradient(45deg, #2563eb 0px, #2563eb 2px, transparent 2px, transparent 8px);
+        }
+        .chat-bubble {
+            background: #f3f4f6;
+            border-radius: 30px 30px 30px 5px;
+            padding: 15px;
+            position: relative;
+            animation: popIn 0.3s ease-out;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .chat-bubble-right {
+            background: #2563eb;
+            color: white;
+            border-radius: 30px 30px 5px 30px;
+        }
+        .floating-tea {
+            animation: floatTea 3s ease-in-out infinite;
+        }
+        @keyframes floatTea {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+        .contact-bg {
+            background: linear-gradient(135deg, #dbeafe 0%, #fff7ed 50%, #fce7f3 100%);
+        }
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+        .map-container {
+            height: 400px;
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-blue-50/30">
+
+    <!-- Floating Boi Mela Navigation (Same as Homepage) -->
+    <nav class="fixed top-1/2 -translate-y-1/2 left-4 z-50 hidden lg:block">
+        <div class="bg-white/90 backdrop-blur-sm rounded-2xl chatai-shadow p-3 border-2 border-amber-600/30">
+            <ul class="space-y-4">
+                <li><a href="index.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center" title="বাড়ি"><i class="fas fa-home text-teal-600 text-xl"></i></a></li>
+                <li><a href="biye.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center" title="বিয়ে"><i class="fas fa-heart text-rose-600 text-xl"></i></a></li>
+                <li><a href="picnic.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center" title="পিকনিক"><i class="fas fa-tree text-emerald-600 text-xl"></i></a></li>
+                <li><a href="khatna-annaprashon.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center" title="ধর্মীয়"><i class="fas fa-child text-orange-600 text-xl"></i></a></li>
+                <li><a href="boishakhi.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center" title="বৈশাখী"><i class="fas fa-drum text-red-600 text-xl"></i></a></li>
+                <li><a href="gallery.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center" title="গ্যালারি"><i class="fas fa-camera text-purple-600 text-xl"></i></a></li>
+                <li><a href="contact.html" class="block p-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-all text-center" title="যোগাযোগ"><i class="fas fa-phone text-xl"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-t-4 border-blue-600 chatai-shadow">
+        <div class="flex justify-around items-center p-2">
+            <a href="index.html" class="flex flex-col items-center p-2 text-teal-600"><i class="fas fa-home text-xl"></i><span class="text-xs">বাড়ি</span></a>
+            <a href="biye.html" class="flex flex-col items-center p-2 text-rose-600"><i class="fas fa-heart text-xl"></i><span class="text-xs">বিয়ে</span></a>
+            <a href="picnic.html" class="flex flex-col items-center p-2 text-emerald-600"><i class="fas fa-tree text-xl"></i><span class="text-xs">পিকনিক</span></a>
+            <a href="khatna-annaprashon.html" class="flex flex-col items-center p-2 text-orange-600"><i class="fas fa-child text-xl"></i><span class="text-xs">ধর্মীয়</span></a>
+            <a href="boishakhi.html" class="flex flex-col items-center p-2 text-red-600"><i class="fas fa-drum text-xl"></i><span class="text-xs">বৈশাখী</span></a>
+            <a href="gallery.html" class="flex flex-col items-center p-2 text-purple-600"><i class="fas fa-camera text-xl"></i><span class="text-xs">গ্যালারি</span></a>
+            <a href="contact.html" class="flex flex-col items-center p-2 text-blue-600"><i class="fas fa-phone text-xl"></i><span class="text-xs">যোগাযোগ</span></a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="pb-20 lg:pb-0">
+
+        <!-- Section 1: Contact Gateway (Hero) -->
+        <header class="relative min-h-[50vh] flex items-center justify-center overflow-hidden contact-bg">
+            <!-- Floating Tea/Coffee Elements -->
+            <div class="absolute top-20 left-10 floating-tea">
+                <i class="fas fa-mug-hot text-7xl text-amber-600/20"></i>
+            </div>
+            <div class="absolute bottom-20 right-10 floating-tea" style="animation-delay: 1s;">
+                <i class="fas fa-tea text-7xl text-amber-600/20"></i>
+            </div>
+            <div class="absolute top-40 right-1/4 floating-tea" style="animation-delay: 2s;">
+                <i class="fas fa-phone-alt text-6xl text-blue-600/20"></i>
+            </div>
+            
+            <div class="container mx-auto px-4 text-center relative z-10">
+                <div class="bg-white/80 backdrop-blur-md p-8 md:p-12 rounded-3xl border-4 border-white/70 max-w-3xl mx-auto">
+                    <h1 class="text-5xl md:text-7xl font-bold text-blue-800 mb-4 bangla-font">যোগাযোগ</h1>
+                    <p class="text-2xl md:text-3xl text-amber-700 mb-6 bangla-font">জিজ্ঞাসা ও মতামত</p>
+                    <div class="w-24 h-1 bg-blue-600 mx-auto mb-8 adda-pattern"></div>
+                    <p class="text-lg md:text-xl text-gray-700 mb-8 max-w-2xl mx-auto bangla-font">এক কাপ চা-এর আমন্ত্রণ। আপনার আয়োজন নিয়ে কথা বলুন, আমরা পৌঁছে যাই আপনার পাশে।</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Section 2: Quick Contact Cards -->
+        <section class="py-12 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                    <!-- Phone Card -->
+                    <div class="bg-gradient-to-br from-blue-50 to-white p-6 rounded-3xl shadow-lg text-center hover:shadow-xl transition-all">
+                        <div class="w-20 h-20 mx-auto bg-blue-100 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-phone-alt text-3xl text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-blue-800 mb-2 bangla-font">ফোন করুন</h3>
+                        <p class="text-2xl font-bold text-amber-600">০১৭১২-৩৪৫৬৭৮</p>
+                        <p class="text-sm text-gray-600 mt-2 bangla-font">সকাল ৯টা - রাত ৯টা (সপ্তাহের ৭ দিন)</p>
+                        <button onclick="makeCall()" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-full transition-all w-full bangla-font">
+                            <i class="fas fa-phone mr-2"></i>এখনই কল করুন
+                        </button>
+                    </div>
+                    
+                    <!-- Email Card -->
+                    <div class="bg-gradient-to-br from-amber-50 to-white p-6 rounded-3xl shadow-lg text-center hover:shadow-xl transition-all">
+                        <div class="w-20 h-20 mx-auto bg-amber-100 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-envelope text-3xl text-amber-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-amber-800 mb-2 bangla-font">ইমেইল</h3>
+                        <p class="text-lg font-bold text-blue-600">info@anandautsab.com</p>
+                        <p class="text-sm text-gray-600 mt-2 bangla-font">২৪ ঘন্টার মধ্যে উত্তর</p>
+                        <button onclick="sendEmail()" class="mt-4 bg-amber-600 hover:bg-amber-700 text-white px-6 py-2 rounded-full transition-all w-full bangla-font">
+                            <i class="fas fa-envelope mr-2"></i>ইমেইল পাঠান
+                        </button>
+                    </div>
+                    
+                    <!-- Visit Card -->
+                    <div class="bg-gradient-to-br from-green-50 to-white p-6 rounded-3xl shadow-lg text-center hover:shadow-xl transition-all">
+                        <div class="w-20 h-20 mx-auto bg-green-100 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-map-marker-alt text-3xl text-green-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-green-800 mb-2 bangla-font">অফিসে আসুন</h3>
+                        <p class="text-sm font-bold text-gray-700 bangla-font">বসুন্ধরা, ঢাকা - ১২২৯</p>
+                        <p class="text-xs text-gray-600 mt-2 bangla-font">সকাল ১০টা - সন্ধ্যা ৭টা</p>
+                        <button onclick="openMap()" class="mt-4 bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-full transition-all w-full bangla-font">
+                            <i class="fas fa-directions mr-2"></i>দিকনির্দেশনা
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Live Chat Support (Interactive) -->
+        <section class="py-12 bg-blue-50/50">
+            <div class="container mx-auto px-4">
+                <div class="max-w-3xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-600 to-amber-600 p-4 text-white">
+                        <h3 class="text-2xl font-bold bangla-font"><i class="fas fa-comments mr-2"></i>লাইভ চ্যাট সাপোর্ট</h3>
+                        <p class="text-sm opacity-90 bangla-font">আমাদের এক্সিকিউটিভের সাথে কথা বলুন</p>
+                    </div>
+                    
+                    <div id="chatMessages" class="h-96 overflow-y-auto p-6 space-y-4 bg-gray-50">
+                        <!-- Welcome Message -->
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white flex-shrink-0">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <div class="chat-bubble max-w-[80%]">
+                                <p class="bangla-font">স্বাগতম! আমি রিমা, আপনার সহায়ক। জানতে চান কিছু?</p>
+                                <span class="text-xs text-gray-500 mt-1 block">সাপোর্ট টিম</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4 border-t">
+                        <form id="chatForm" onsubmit="sendChatMessage(event)" class="flex gap-2">
+                            <input type="text" id="chatInput" placeholder="আপনার বার্তা লিখুন..." class="flex-1 p-3 rounded-xl border-2 border-gray-200 focus:border-blue-600 outline-none bangla-font">
+                            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl transition-all">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                        <p class="text-xs text-gray-500 mt-2 bangla-font">* আমাদের টিম সাধারণত ১ মিনিটের মধ্যে উত্তর দেয়</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Contact Form (Main Inquiry) -->
+        <section class="py-12 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-bold text-center text-blue-800 mb-4 bangla-font">আপনার বার্তা পাঠান</h2>
+                    <p class="text-center text-gray-600 mb-8 bangla-font">আয়োজন নিয়ে জিজ্ঞাসা থাকলে জানান</p>
+                    
+                    <div class="bg-gradient-to-r from-blue-600 to-amber-600 p-1 rounded-3xl">
+                        <div class="bg-white p-8 rounded-3xl">
+                            <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-gray-700 font-bold mb-2 bangla-font">আপনার নাম <span class="text-red-500">*</span></label>
+                                        <input type="text" id="contactName" required class="w-full p-3 rounded-xl border-2 border-gray-200 focus:border-blue-600 outline-none bangla-font">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-700 font-bold mb-2 bangla-font">মোবাইল নম্বর <span class="text-red-500">*</span></label>
+                                        <input type="tel" id="contactPhone" required class="w-full p-3 rounded-xl border-2 border-gray-200 focus:border-blue-600 outline-none bangla-font">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-700 font-bold mb-2 bangla-font">ইমেইল</label>
+                                        <input type="email" id="contactEmail" class="w-full p-3 rounded-xl border-2 border-gray-200 focus:border-blue-600 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-700 font-bold mb-2 bangla-font">আয়োজনের ধরণ</label>
+                                        <select id="contactEventType" class="w-full p-3 rounded-xl border-2 border-gray-200 focus:border-blue-600 outline-none bangla-font">
+                                            <option value="">নির্বাচন করুন</option>
+                                            <option value="wedding">বিয়ে</option>
+                                            <option value="picnic">পিকনিক</option>
+                                            <option value="religious">ধর্মীয় অনুষ্ঠান</option>
+                                            <option value="festival">বৈশাখী/উৎসব</option>
+                                            <option value="other">অন্যান্য</option>
+                                        </select>
+                                    </div>
+                                    <div class="md:col-span-2">
+                                        <label class="block text-gray-700 font-bold mb-2 bangla-font">আপনার বার্তা <span class="text-red-500">*</span></label>
+                                        <textarea id="contactMessage" rows="5" required class="w-full p-3 rounded-xl border-2 border-gray-200 focus:border-blue-600 outline-none bangla-font"></textarea>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-6 flex flex-col md:flex-row gap-4">
+                                    <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-8 rounded-xl text-xl transition-all bangla-font">
+                                        <i class="fas fa-paper-plane mr-2"></i>বার্তা পাঠান
+                                    </button>
+                                    <button type="button" onclick="saveDraft()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold py-4 px-8 rounded-xl text-xl transition-all bangla-font">
+                                        <i class="fas fa-save mr-2"></i>ড্রাফট সেভ
+                                    </button>
+                                </div>
+                            </form>
+                            
+                            <div id="contactFormMessage" class="mt-4 hidden"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Map Location -->
+        <section class="py-12 bg-blue-50/50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-blue-800 mb-4 bangla-font">আমাদের অবস্থান</h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">চলে আসুন আমাদের আড্ডায়</p>
+                
+                <div class="max-w-4xl mx-auto">
+                    <div id="map" class="map-container"></div>
+                    
+                    <!-- Address Details -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                        <div class="bg-white p-4 rounded-xl flex items-center gap-3">
+                            <i class="fas fa-map-pin text-2xl text-blue-600"></i>
+                            <div>
+                                <h4 class="font-bold bangla-font">ঠিকানা</h4>
+                                <p class="text-sm text-gray-600 bangla-font">বসুন্ধরা, ঢাকা - ১২২৯</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl flex items-center gap-3">
+                            <i class="fas fa-clock text-2xl text-amber-600"></i>
+                            <div>
+                                <h4 class="font-bold bangla-font">অফিস সময়</h4>
+                                <p class="text-sm text-gray-600 bangla-font">সকাল ১০টা - সন্ধ্যা ৭টা</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl flex items-center gap-3">
+                            <i class="fas fa-car text-2xl text-green-600"></i>
+                            <div>
+                                <h4 class="font-bold bangla-font">পার্কিং</h4>
+                                <p class="text-sm text-gray-600 bangla-font">ফ্রি পার্কিং আছে</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Social Media Connect -->
+        <section class="py-12 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-blue-800 mb-4 bangla-font">সোশ্যাল মিডিয়ায় আমাদের সাথে</h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">আমাদের আয়োজনের আপডেট পান</p>
+                
+                <div class="flex flex-wrap justify-center gap-6">
+                    <a href="#" class="group w-20 h-20 bg-blue-600 rounded-full flex items-center justify-center text-white text-3xl hover:scale-110 transition-all shadow-lg">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="group w-20 h-20 bg-pink-600 rounded-full flex items-center justify-center text-white text-3xl hover:scale-110 transition-all shadow-lg">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="group w-20 h-20 bg-green-600 rounded-full flex items-center justify-center text-white text-3xl hover:scale-110 transition-all shadow-lg">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="#" class="group w-20 h-20 bg-red-600 rounded-full flex items-center justify-center text-white text-3xl hover:scale-110 transition-all shadow-lg">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="#" class="group w-20 h-20 bg-black rounded-full flex items-center justify-center text-white text-3xl hover:scale-110 transition-all shadow-lg">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+                
+                <!-- Social Feed Preview (Mock) -->
+                <div class="mt-8 max-w-2xl mx-auto bg-gradient-to-r from-blue-50 to-amber-50 p-6 rounded-3xl">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white">
+                            <i class="fab fa-facebook-f"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold bangla-font">আনন্দ উৎসব</h4>
+                            <p class="text-sm text-gray-600">৫ মিনিট আগে</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 bangla-font">আজকে সাজেক ভ্যালিতে আমাদের কর্পোরেট পিকনিক! মজা করছে সবাই। পান্তা-ইলিশও ছিল।</p>
+                    <div class="flex gap-4 mt-4 text-gray-600">
+                        <span><i class="far fa-heart"></i> ২৩৪</span>
+                        <span><i class="far fa-comment"></i> ৪৫</span>
+                        <span><i class="far fa-share-square"></i> ১২</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: FAQ Accordion -->
+        <section class="py-12 bg-blue-50/50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-blue-800 mb-4 bangla-font">জিজ্ঞাসা ও উত্তর</h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">আপনার মনে কিছু প্রশ্ন থাকলে দেখে নিন</p>
+                
+                <div class="max-w-2xl mx-auto space-y-4">
+                    <!-- FAQ 1 -->
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <button onclick="toggleFAQ(1)" class="w-full text-left p-6 flex justify-between items-center hover:bg-gray-50 transition-all">
+                            <span class="font-bold text-blue-800 bangla-font">আমরা কীভাবে বুকিং করব?</span>
+                            <i id="faq1-icon" class="fas fa-chevron-down text-blue-600"></i>
+                        </button>
+                        <div id="faq1" class="px-6 pb-6 hidden">
+                            <p class="text-gray-700 bangla-font">আপনি আমাদের ওয়েবসাইটের যোগাযোগ ফর্ম ব্যবহার করে, ফোন করে (০১৭১২-৩৪৫৬৭৮) অথবা সরাসরি অফিসে এসে বুকিং করতে পারেন। আমাদের টিম ২৪ ঘন্টার মধ্যে যোগাযোগ করবে।</p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 2 -->
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <button onclick="toggleFAQ(2)" class="w-full text-left p-6 flex justify-between items-center hover:bg-gray-50 transition-all">
+                            <span class="font-bold text-blue-800 bangla-font">পেমেন্টের উপায় কী কী?</span>
+                            <i id="faq2-icon" class="fas fa-chevron-down text-blue-600"></i>
+                        </button>
+                        <div id="faq2" class="px-6 pb-6 hidden">
+                            <p class="text-gray-700 bangla-font">আমরা নগদ, বিকাশ, রকেট, ব্যাংক ট্রান্সফার এবং ক্রেডিট কার্ড গ্রহণ করি। অগ্রিম ৫০% দিয়ে বুকিং নিশ্চিত করুন।</p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 3 -->
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <button onclick="toggleFAQ(3)" class="w-full text-left p-6 flex justify-between items-center hover:bg-gray-50 transition-all">
+                            <span class="font-bold text-blue-800 bangla-font">কত দিন আগে বুকিং করা উচিত?</span>
+                            <i id="faq3-icon" class="fas fa-chevron-down text-blue-600"></i>
+                        </button>
+                        <div id="faq3" class="px-6 pb-6 hidden">
+                            <p class="text-gray-700 bangla-font">বিয়ের জন্য অন্তত ৩-৪ মাস আগে, পিকনিকের জন্য ১-২ মাস আগে, এবং অন্যান্য অনুষ্ঠানের জন্য ২-৩ সপ্তাহ আগে বুকিং করলে ভালো হয়।</p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 4 -->
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <button onclick="toggleFAQ(4)" class="w-full text-left p-6 flex justify-between items-center hover:bg-gray-50 transition-all">
+                            <span class="font-bold text-blue-800 bangla-font">কাস্টমাইজড প্যাকেজ পাওয়া যায়?</span>
+                            <i id="faq4-icon" class="fas fa-chevron-down text-blue-600"></i>
+                        </button>
+                        <div id="faq4" class="px-6 pb-6 hidden">
+                            <p class="text-gray-700 bangla-font">অবশ্যই! আপনার বাজেট ও চাহিদা অনুযায়ী আমরা কাস্টমাইজড প্যাকেজ তৈরি করে দিই। আমাদের সাথে কথা বলে জানান।</p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 5 -->
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <button onclick="toggleFAQ(5)" class="w-full text-left p-6 flex justify-between items-center hover:bg-gray-50 transition-all">
+                            <span class="font-bold text-blue-800 bangla-font">ক্যাটারিং কি নিজের আনা যাবে?</span>
+                            <i id="faq5-icon" class="fas fa-chevron-down text-blue-600"></i>
+                        </button>
+                        <div id="faq5" class="px-6 pb-6 hidden">
+                            <p class="text-gray-700 bangla-font">হ্যাঁ, আপনি নিজের ক্যাটারিং আনতে পারেন। তবে সেক্ষেত্রে আমাদের ভেন্যু ও অন্যান্য সার্ভিসের চার্জ প্রযোজ্য হবে।</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Business Hours -->
+        <section class="py-12 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="max-w-3xl mx-auto bg-gradient-to-r from-blue-600 to-amber-600 p-1 rounded-3xl">
+                    <div class="bg-white p-8 rounded-3xl">
+                        <h2 class="text-2xl md:text-3xl font-bold text-center text-blue-800 mb-6 bangla-font">অফিস সময়সূচি</h2>
+                        
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center p-3 border-b">
+                                <span class="font-bold bangla-font">শনিবার - বুধবার</span>
+                                <span class="text-gray-700 bangla-font">সকাল ১০:০০ - সন্ধ্যা ৭:০০</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 border-b">
+                                <span class="font-bold bangla-font">বৃহস্পতিবার</span>
+                                <span class="text-gray-700 bangla-font">সকাল ১০:০০ - বিকাল ৩:০০</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 border-b">
+                                <span class="font-bold bangla-font">শুক্রবার</span>
+                                <span class="text-gray-700 bangla-font">বন্ধ</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3">
+                                <span class="font-bold bangla-font">জরুরি প্রয়োজনে</span>
+                                <span class="text-blue-600 font-bold bangla-font">২৪/৭ ফোনে পাওয়া যাবে</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Holiday Notice -->
+                        <div class="mt-6 p-4 bg-amber-50 rounded-xl text-center">
+                            <i class="fas fa-calendar-alt text-amber-600 mr-2"></i>
+                            <span class="bangla-font">আগামী ২৬শে মার্চ (স্বাধীনতা দিবস) অফিস বন্ধ থাকবে।</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 9: Meet the Team -->
+        <section class="py-12 bg-blue-50/50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-blue-800 mb-4 bangla-font">আমাদের টিম</h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">আপনার আয়োজনে যারা কাজ করেন</p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+                    <div class="text-center">
+                        <div class="w-24 h-24 mx-auto bg-blue-200 rounded-full flex items-center justify-center mb-3">
+                            <i class="fas fa-user-tie text-4xl text-blue-700"></i>
+                        </div>
+                        <h3 class="font-bold text-blue-800 bangla-font">রফিকুল ইসলাম</h3>
+                        <p class="text-sm text-gray-600 bangla-font">ইভেন্ট ম্যানেজার</p>
+                        <p class="text-xs text-blue-600">০১৭১২-৩৪৫৬৭৮</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-24 h-24 mx-auto bg-amber-200 rounded-full flex items-center justify-center mb-3">
+                            <i class="fas fa-user-tie text-4xl text-amber-700"></i>
+                        </div>
+                        <h3 class="font-bold text-amber-800 bangla-font">নাজমা আক্তার</h3>
+                        <p class="text-sm text-gray-600 bangla-font">ক্লায়েন্ট কো-অর্ডিনেটর</p>
+                        <p class="text-xs text-amber-600">০১৭১২-৩৪৫৬৭৯</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-24 h-24 mx-auto bg-green-200 rounded-full flex items-center justify-center mb-3">
+                            <i class="fas fa-user-tie text-4xl text-green-700"></i>
+                        </div>
+                        <h3 class="font-bold text-green-800 bangla-font">সুমন চৌধুরী</h3>
+                        <p class="text-sm text-gray-600 bangla-font">ক্যাটারিং হেড</p>
+                        <p class="text-xs text-green-600">০১৭১২-৩৪৫৬৮০</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-24 h-24 mx-auto bg-purple-200 rounded-full flex items-center justify-center mb-3">
+                            <i class="fas fa-user-tie text-4xl text-purple-700"></i>
+                        </div>
+                        <h3 class="font-bold text-purple-800 bangla-font">তানিয়া সুলতানা</h3>
+                        <p class="text-sm text-gray-600 bangla-font">ডেকোরেশন হেড</p>
+                        <p class="text-xs text-purple-600">০১৭১২-৩৪৫৬৮১</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 10: Appointment Booking -->
+        <section class="py-12 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-blue-800 mb-4 bangla-font">অ্যাপয়েন্টমেন্ট নিন</h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">অফিসে এসে কথা বলার সময় নিন</p>
+                
+                <div class="max-w-md mx-auto bg-gradient-to-r from-blue-600 to-amber-600 p-1 rounded-3xl">
+                    <div class="bg-white p-6 rounded-3xl">
+                        <form id="appointmentForm" onsubmit="handleAppointment(event)">
+                            <div class="space-y-4">
+                                <input type="text" id="appName" placeholder="আপনার নাম" required class="w-full p-3 rounded-xl border-2 border-gray-200 focus:border-blue-600 outline-none bangla-font">
+                                <input type="tel" id="appPhone" placeholder="মোবাইল নম্বর" required class="w-full p-3 rounded-xl border-2 border-gray-200 focus:border-blue-600 outline-none bangla-font">
+                                <input type="email" id="appEmail" placeholder="ইমেইল" class="w-full p-3 rounded-xl border-2 border-gray-200 focus:border-blue-600 outline-none">
+                                
+                                <div class="grid grid-cols-2 gap-4">
+                                    <input type="date" id="appDate" required class="w-full p-3 rounded-xl border-2 border-gray-200 focus:border-blue-600 outline-none">
+                                    <select id="appTime" required class="w-full p-3 rounded-xl border-2 border-gray-200 focus:border-blue-600 outline-none">
+                                        <option value="">সময়</option>
+                                        <option value="10:00">সকাল ১০:০০</option>
+                                        <option value="11:00">সকাল ১১:০০</option>
+                                        <option value="12:00">দুপুর ১২:০০</option>
+                                        <option value="14:00">বিকাল ২:০০</option>
+                                        <option value="15:00">বিকাল ৩:০০</option>
+                                        <option value="16:00">বিকাল ৪:০০</option>
+                                    </select>
+                                </div>
+                                
+                                <select id="appPurpose" required class="w-full p-3 rounded-xl border-2 border-gray-200 focus:border-blue-600 outline-none bangla-font">
+                                    <option value="">কী নিয়ে কথা বলবেন?</option>
+                                    <option value="wedding">বিয়ের আয়োজন</option>
+                                    <option value="picnic">পিকনিক/ট্যুর</option>
+                                    <option value="religious">ধর্মীয় অনুষ্ঠান</option>
+                                    <option value="festival">উৎসব আয়োজন</option>
+                                    <option value="other">অন্যান্য</option>
+                                </select>
+                                
+                                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-6 rounded-xl transition-all bangla-font">
+                                    <i class="fas fa-calendar-check mr-2"></i>অ্যাপয়েন্টমেন্ট নিন
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <div id="appointmentMessage" class="mt-4 hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 11: Newsletter Signup -->
+        <section class="py-12 bg-blue-50/50">
+            <div class="container mx-auto px-4">
+                <div class="max-w-2xl mx-auto bg-white p-8 rounded-3xl shadow-xl text-center">
+                    <i class="fas fa-envelope-open-text text-5xl text-blue-600 mb-4"></i>
+                    <h2 class="text-2xl md:text-3xl font-bold text-blue-800 mb-2 bangla-font">আপডেট পেতে সাবস্ক্রাইব করুন</h2>
+                    <p class="text-gray-600 mb-6 bangla-font">আমাদের নতুন প্যাকেজ ও অফার প্রথম জানতে পারেন</p>
+                    
+                    <form id="newsletterForm" onsubmit="handleNewsletter(event)" class="flex flex-col md:flex-row gap-4 max-w-md mx-auto">
+                        <input type="email" id="newsletterEmail" placeholder="আপনার ইমেইল" required class="flex-1 p-3 rounded-xl border-2 border-gray-200 focus:border-blue-600 outline-none">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl transition-all bangla-font">
+                            সাবস্ক্রাইব
+                        </button>
+                    </form>
+                    
+                    <p class="text-xs text-gray-500 mt-4 bangla-font">আমরা স্প্যাম করি না। মাসে ১-২ টি ইমেইল দিই।</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 12: Emergency Contact -->
+        <section class="py-12 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="max-w-3xl mx-auto bg-red-50 p-6 rounded-3xl border-2 border-red-200">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center text-white text-2xl">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-red-800 bangla-font">জরুরি প্রয়োজনে</h3>
+                            <p class="text-gray-700 bangla-font">ইভেন্টের দিন কোনো জরুরি প্রয়োজন হলে ২৪/৭ এই নম্বরে কল করুন</p>
+                            <p class="text-2xl font-bold text-red-600 mt-2">০১৭১২-৩৪৫৬৮২</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 13: Feedback Form -->
+        <section class="py-12 bg-blue-50/50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-blue-800 mb-4 bangla-font">আপনার মতামত দিন</h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">আমাদের সেবা নিয়ে আপনার অভিজ্ঞতা জানান</p>
+                
+                <div class="max-w-md mx-auto bg-white p-6 rounded-3xl shadow-xl">
+                    <form id="feedbackForm" onsubmit="handleFeedback(event)">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-gray-700 font-bold mb-2 bangla-font">আপনার নাম</label>
+                                <input type="text" id="feedbackName" required class="w-full p-3 rounded-xl border-2 border-gray-200 focus:border-blue-600 outline-none bangla-font">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 font-bold mb-2 bangla-font">ইভেন্টের ধরণ</label>
+                                <select id="feedbackEvent" class="w-full p-3 rounded-xl border-2 border-gray-200 focus:border-blue-600 outline-none bangla-font">
+                                    <option value="wedding">বিয়ে</option>
+                                    <option value="picnic">পিকনিক</option>
+                                    <option value="religious">ধর্মীয় অনুষ্ঠান</option>
+                                    <option value="festival">উৎসব</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 font-bold mb-2 bangla-font">রেটিং দিন</label>
+                                <div class="flex justify-center gap-2 text-3xl text-gray-300">
+                                    <i class="fas fa-star cursor-pointer hover:text-yellow-400" onclick="rateStar(1)"></i>
+                                    <i class="fas fa-star cursor-pointer hover:text-yellow-400" onclick="rateStar(2)"></i>
+                                    <i class="fas fa-star cursor-pointer hover:text-yellow-400" onclick="rateStar(3)"></i>
+                                    <i class="fas fa-star cursor-pointer hover:text-yellow-400" onclick="rateStar(4)"></i>
+                                    <i class="fas fa-star cursor-pointer hover:text-yellow-400" onclick="rateStar(5)"></i>
+                                </div>
+                                <input type="hidden" id="rating" value="0">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 font-bold mb-2 bangla-font">আপনার মতামত</label>
+                                <textarea id="feedbackText" rows="4" required class="w-full p-3 rounded-xl border-2 border-gray-200 focus:border-blue-600 outline-none bangla-font"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-6 rounded-xl transition-all bangla-font">
+                                <i class="fas fa-paper-plane mr-2"></i>মতামত দিন
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div id="feedbackMessage" class="mt-4 hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 14: Call to Action -->
+        <section class="py-16 bg-gradient-to-r from-blue-600 to-amber-600">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4 bangla-font">আপনার আয়োজনের জন্য প্রস্তুত?</h2>
+                <p class="text-xl text-white/90 mb-8 bangla-font">আজই যোগাযোগ করুন, আমরা পৌঁছে যাই আপনার পাশে</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="tel:01712345678" class="bg-white text-blue-600 hover:bg-gray-100 font-bold py-4 px-8 rounded-full text-xl transition-all bangla-font">
+                        <i class="fas fa-phone mr-2"></i>কল করুন
+                    </a>
+                    <a href="#contactForm" class="bg-amber-600 hover:bg-amber-700 text-white font-bold py-4 px-8 rounded-full text-xl transition-all bangla-font">
+                        <i class="fas fa-envelope mr-2"></i>মেসেজ পাঠান
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer (Same as Homepage) -->
+        <footer class="bg-teal-900 text-white relative overflow-hidden">
+            <div class="absolute inset-0 gamcha-bg opacity-10"></div>
+            <div class="container mx-auto px-4 py-12 relative z-10">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 bangla-font">আনন্দ উৎসব</h3>
+                        <p class="text-teal-200 mb-4 bangla-font">বাংলাদেশের নিজস্ব আয়োজক। আপনার আনন্দকে আমরা দেই নতুন মাত্রা।</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-teal-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-all"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="w-10 h-10 bg-teal-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-all"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="w-10 h-10 bg-teal-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-all"><i class="fab fa-youtube"></i></a>
+                            <a href="#" class="w-10 h-10 bg-teal-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-all"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-4 bangla-font">দ্রুত লিংক</h4>
+                        <ul class="space-y-2">
+                            <li><a href="index.html" class="text-teal-200 hover:text-white transition-colors bangla-font">বাড়ি</a></li>
+                            <li><a href="biye.html" class="text-teal-200 hover:text-white transition-colors bangla-font">বিয়ে</a></li>
+                            <li><a href="picnic.html" class="text-teal-200 hover:text-white transition-colors bangla-font">পিকনিক</a></li>
+                            <li><a href="khatna-annaprashon.html" class="text-teal-200 hover:text-white transition-colors bangla-font">ধর্মীয় অনুষ্ঠান</a></li>
+                            <li><a href="boishakhi.html" class="text-teal-200 hover:text-white transition-colors bangla-font">বৈশাখী আয়োজন</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-4 bangla-font">সেবাসমূহ</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">ইভেন্ট প্ল্যানিং</a></li>
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">ক্যাটারিং</a></li>
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">ডেকোরেশন</a></li>
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">ফটোগ্রাফি</a></li>
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">মিউজিক ও এন্টারটেইনমেন্ট</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-4 bangla-font">যোগাযোগ</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-start gap-2"><i class="fas fa-map-marker-alt mt-1 text-amber-400"></i> <span class="text-teal-200 bangla-font">বসুন্ধরা, ঢাকা - ১২২৯</span></li>
+                            <li class="flex items-start gap-2"><i class="fas fa-phone mt-1 text-amber-400"></i> <span class="text-teal-200 bangla-font">০১৭১২-৩৪৫৬৭৮</span></li>
+                            <li class="flex items-start gap-2"><i class="fas fa-envelope mt-1 text-amber-400"></i> <span class="text-teal-200">info@anandautsab.com</span></li>
+                        </ul>
+                        
+                        <!-- Newsletter -->
+                        <div class="mt-6">
+                            <h5 class="font-bold mb-2 bangla-font">আপডেট পান</h5>
+                            <form onsubmit="handleFooterNewsletter(event)" class="flex">
+                                <input type="email" placeholder="ইমেইল" class="flex-1 p-2 rounded-l-lg text-gray-800 outline-none">
+                                <button type="submit" class="bg-amber-600 px-4 rounded-r-lg hover:bg-amber-700 transition-colors">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="border-t border-teal-800 mt-8 pt-8 text-center text-teal-300">
+                    <p class="bangla-font">© ২০২৪ আনন্দ উৎসব - সমস্ত অধিকার সংরক্ষিত | বাংলাদেশের নিজস্ব আয়োজক</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script>
+        // ==================== CONTACT PAGE SPECIFIC FUNCTIONS ====================
+        
+        // Initialize Map
+        window.addEventListener('load', function() {
+            const map = L.map('map').setView([23.8103, 90.4125], 13); // Bashundhara, Dhaka
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+            
+            L.marker([23.8103, 90.4125]).addTo(map)
+                .bindPopup('আনন্দ উৎসব<br>বসুন্ধরা, ঢাকা')
+                .openPopup();
+        });
+        
+        // Quick Contact Functions
+        function makeCall() {
+            window.location.href = 'tel:01712345678';
+        }
+        
+        function sendEmail() {
+            window.location.href = 'mailto:info@anandautsab.com';
+        }
+        
+        function openMap() {
+            window.open('https://maps.google.com/?q=Bashundhara,Dhaka', '_blank');
+        }
+        
+        // Live Chat
+        function sendChatMessage(event) {
+            event.preventDefault();
+            
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if(!message) return;
+            
+            const chatMessages = document.getElementById('chatMessages');
+            
+            // User message
+            const userDiv = document.createElement('div');
+            userDiv.className = 'flex items-start gap-3 justify-end';
+            userDiv.innerHTML = `
+                <div class="chat-bubble chat-bubble-right bg-blue-600 text-white max-w-[80%]">
+                    <p class="bangla-font">${message}</p>
+                    <span class="text-xs text-blue-200 mt-1 block">আপনি</span>
+                </div>
+                <div class="w-10 h-10 bg-amber-600 rounded-full flex items-center justify-center text-white flex-shrink-0">
+                    <i class="fas fa-user"></i>
+                </div>
+            `;
+            chatMessages.appendChild(userDiv);
+            
+            // Auto reply
+            setTimeout(() => {
+                const replyDiv = document.createElement('div');
+                replyDiv.className = 'flex items-start gap-3';
+                replyDiv.innerHTML = `
+                    <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white flex-shrink-0">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div class="chat-bubble max-w-[80%]">
+                        <p class="bangla-font">ধন্যবাদ আপনার বার্তার জন্য। আমাদের একজন এক্সিকিউটিভ খুব শীঘ্রই উত্তর দেবেন।</p>
+                        <span class="text-xs text-gray-500 mt-1 block">সাপোর্ট টিম</span>
+                    </div>
+                `;
+                chatMessages.appendChild(replyDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1000);
+            
+            input.value = '';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        // Contact Form
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('contactName').value;
+            const phone = document.getElementById('contactPhone').value;
+            const message = document.getElementById('contactMessage').value;
+            
+            if(!/^(01[3-9]\d{8})$/.test(phone)) {
+                showContactMessage('সঠিক মোবাইল নম্বর দিন (০১*********)', 'error');
+                return;
+            }
+            
+            showContactMessage('আপনার বার্তা পাঠানো হয়েছে। আমরা খুব শীঘ্রই যোগাযোগ করব।', 'success');
+            document.getElementById('contactForm').reset();
+        }
+        
+        function showContactMessage(msg, type) {
+            const msgDiv = document.getElementById('contactFormMessage');
+            msgDiv.textContent = msg;
+            msgDiv.className = `mt-4 p-3 rounded-lg text-center ${type === 'error' ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'}`;
+            msgDiv.classList.remove('hidden');
+            
+            setTimeout(() => {
+                msgDiv.classList.add('hidden');
+            }, 5000);
+        }
+        
+        // Save Draft
+        function saveDraft() {
+            const draft = {
+                name: document.getElementById('contactName').value,
+                phone: document.getElementById('contactPhone').value,
+                email: document.getElementById('contactEmail').value,
+                eventType: document.getElementById('contactEventType').value,
+                message: document.getElementById('contactMessage').value
+            };
+            
+            localStorage.setItem('contactDraft', JSON.stringify(draft));
+            showContactMessage('ড্রাফট সেভ করা হয়েছে', 'success');
+        }
+        
+        // Load Draft on page load
+        window.addEventListener('load', function() {
+            const saved = localStorage.getItem('contactDraft');
+            if(saved) {
+                const draft = JSON.parse(saved);
+                document.getElementById('contactName').value = draft.name || '';
+                document.getElementById('contactPhone').value = draft.phone || '';
+                document.getElementById('contactEmail').value = draft.email || '';
+                document.getElementById('contactEventType').value = draft.eventType || '';
+                document.getElementById('contactMessage').value = draft.message || '';
+            }
+        });
+        
+        // FAQ Toggle
+        function toggleFAQ(id) {
+            const faq = document.getElementById(`faq${id}`);
+            const icon = document.getElementById(`faq${id}-icon`);
+            
+            if(faq.classList.contains('hidden')) {
+                faq.classList.remove('hidden');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            } else {
+                faq.classList.add('hidden');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            }
+        }
+        
+        // Appointment Form
+        function handleAppointment(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('appName').value;
+            const phone = document.getElementById('appPhone').value;
+            
+            if(!/^(01[3-9]\d{8})$/.test(phone)) {
+                showAppointmentMessage('সঠিক মোবাইল নম্বর দিন', 'error');
+                return;
+            }
+            
+            showAppointmentMessage('আপনার অ্যাপয়েন্টমেন্ট নেওয়া হয়েছে। আমরা কনফার্মেশন এসএমএস দেব।', 'success');
+            document.getElementById('appointmentForm').reset();
+        }
+        
+        function showAppointmentMessage(msg, type) {
+            const msgDiv = document.getElementById('appointmentMessage');
+            msgDiv.textContent = msg;
+            msgDiv.className = `mt-4 p-3 rounded-lg text-center ${type === 'error' ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'}`;
+            msgDiv.classList.remove('hidden');
+            
+            setTimeout(() => {
+                msgDiv.classList.add('hidden');
+            }, 5000);
+        }
+        
+        // Rating Stars
+        let currentRating = 0;
+        
+        function rateStar(rating) {
+            currentRating = rating;
+            document.getElementById('rating').value = rating;
+            
+            const stars = document.querySelectorAll('.fa-star');
+            stars.forEach((star, index) => {
+                if(index < rating) {
+                    star.classList.add('text-yellow-400');
+                    star.classList.remove('text-gray-300');
+                } else {
+                    star.classList.remove('text-yellow-400');
+                    star.classList.add('text-gray-300');
+                }
+            });
+        }
+        
+        // Feedback Form
+        function handleFeedback(event) {
+            event.preventDefault();
+            
+            if(currentRating === 0) {
+                alert('অনুগ্রহ করে রেটিং দিন');
+                return;
+            }
+            
+            showFeedbackMessage('আপনার মতামতের জন্য ধন্যবাদ!', 'success');
+            document.getElementById('feedbackForm').reset();
+            
+            // Reset stars
+            currentRating = 0;
+            document.querySelectorAll('.fa-star').forEach(star => {
+                star.classList.remove('text-yellow-400');
+                star.classList.add('text-gray-300');
+            });
+        }
+        
+        function showFeedbackMessage(msg, type) {
+            const msgDiv = document.getElementById('feedbackMessage');
+            msgDiv.textContent = msg;
+            msgDiv.className = `mt-4 p-3 rounded-lg text-center ${type === 'error' ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'}`;
+            msgDiv.classList.remove('hidden');
+            
+            setTimeout(() => {
+                msgDiv.classList.add('hidden');
+            }, 3000);
+        }
+        
+        // Newsletter
+        function handleNewsletter(event) {
+            event.preventDefault();
+            const email = document.getElementById('newsletterEmail').value;
+            
+            if(email) {
+                alert('সাবস্ক্রিপশনের জন্য ধন্যবাদ!');
+                document.getElementById('newsletterForm').reset();
+            }
+        }
+        
+        function handleFooterNewsletter(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            if(email) {
+                alert('আপডেটের জন্য ধন্যবাদ!');
+                event.target.reset();
+            }
+        }
+    </script>
+</body>
+</html>

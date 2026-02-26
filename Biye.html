@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>বিয়ের পালা - আনন্দ উৎসব | বাঙালি বিয়ের আয়োজন</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom Styles -->
+    <style>
+        * {
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+        }
+        .bangla-font {
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .english-font {
+            font-family: 'Poppins', sans-serif;
+        }
+        .nakshi-border {
+            background-image: repeating-linear-gradient(45deg, #dc2626 0px, #dc2626 2px, transparent 2px, transparent 8px);
+        }
+        .pan-pattern {
+            background-color: #fef2f2;
+            background-image: radial-gradient(circle at 10px 10px, #b91c1c 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .golap-pattern {
+            background: linear-gradient(45deg, #fecaca 25%, transparent 25%) -10px 0,
+                        linear-gradient(-45deg, #fecaca 25%, transparent 25%) -10px 0;
+            background-size: 20px 20px;
+            background-color: #fff5f5;
+        }
+        .floating-golap {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+        .mehendi-bg {
+            background: linear-gradient(135deg, #7c2d12 0%, #b45309 100%);
+        }
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-rose-50/30">
+
+    <!-- Floating Boi Mela Navigation (Same as Homepage) -->
+    <nav class="fixed top-1/2 -translate-y-1/2 left-4 z-50 hidden lg:block">
+        <div class="bg-white/90 backdrop-blur-sm rounded-2xl chatai-shadow p-3 border-2 border-amber-600/30">
+            <ul class="space-y-4">
+                <li><a href="index.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center" title="বাড়ি"><i class="fas fa-home text-teal-600 text-xl"></i></a></li>
+                <li><a href="biye.html" class="block p-3 bg-rose-600 text-white rounded-xl hover:bg-rose-700 transition-all text-center" title="বিয়ে"><i class="fas fa-heart text-xl"></i></a></li>
+                <li><a href="picnic.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center group" title="পিকনিক"><i class="fas fa-tree text-emerald-600 group-hover:text-emerald-700 text-xl"></i></a></li>
+                <li><a href="khatna-annaprashon.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center group" title="খাতনা ও অন্নপ্রাশন"><i class="fas fa-child text-orange-600 group-hover:text-orange-700 text-xl"></i></a></li>
+                <li><a href="boishakhi.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center group" title="বৈশাখী"><i class="fas fa-drum text-red-600 group-hover:text-red-700 text-xl"></i></a></li>
+                <li><a href="gallery.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center group" title="গ্যালারি"><i class="fas fa-camera text-purple-600 group-hover:text-purple-700 text-xl"></i></a></li>
+                <li><a href="contact.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center group" title="যোগাযোগ"><i class="fas fa-phone text-blue-600 group-hover:text-blue-700 text-xl"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile Bottom Navigation (Same as Homepage) -->
+    <div class="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-t-4 border-rose-600 chatai-shadow">
+        <div class="flex justify-around items-center p-2">
+            <a href="index.html" class="flex flex-col items-center p-2 text-teal-600"><i class="fas fa-home text-xl"></i><span class="text-xs">বাড়ি</span></a>
+            <a href="biye.html" class="flex flex-col items-center p-2 text-rose-600"><i class="fas fa-heart text-xl"></i><span class="text-xs">বিয়ে</span></a>
+            <a href="picnic.html" class="flex flex-col items-center p-2 text-emerald-600"><i class="fas fa-tree text-xl"></i><span class="text-xs">পিকনিক</span></a>
+            <a href="khatna-annaprashon.html" class="flex flex-col items-center p-2 text-orange-600"><i class="fas fa-child text-xl"></i><span class="text-xs">ধর্মীয়</span></a>
+            <a href="boishakhi.html" class="flex flex-col items-center p-2 text-red-600"><i class="fas fa-drum text-xl"></i><span class="text-xs">বৈশাখী</span></a>
+            <a href="gallery.html" class="flex flex-col items-center p-2 text-purple-600"><i class="fas fa-camera text-xl"></i><span class="text-xs">গ্যালারি</span></a>
+            <a href="contact.html" class="flex flex-col items-center p-2 text-blue-600"><i class="fas fa-phone text-xl"></i><span class="text-xs">যোগাযোগ</span></a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="pb-20 lg:pb-0">
+
+        <!-- Section 1: Wedding Gateway (Hero) -->
+        <header class="relative min-h-screen flex items-center justify-center overflow-hidden">
+            <!-- Background Pattern -->
+            <div class="absolute inset-0 pan-pattern opacity-20"></div>
+            <!-- Floating Roses -->
+            <div class="absolute top-20 left-10 floating-golap">
+                <i class="fas fa-fan text-7xl text-rose-300 opacity-30"></i>
+            </div>
+            <div class="absolute bottom-20 right-10 floating-golap" style="animation-delay: 1s;">
+                <i class="fas fa-feather text-7xl text-rose-400 opacity-30"></i>
+            </div>
+            <div class="absolute top-40 right-20 floating-golap" style="animation-delay: 2s;">
+                <i class="fas fa-ring text-7xl text-rose-500 opacity-30"></i>
+            </div>
+            
+            <div class="container mx-auto px-4 text-center relative z-10">
+                <div class="bg-white/90 backdrop-blur-sm p-8 md:p-12 rounded-3xl border-4 border-rose-600/30 max-w-4xl mx-auto">
+                    <div class="mb-4">
+                        <i class="fas fa-heart text-rose-600 text-5xl animate-pulse"></i>
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-bold text-rose-800 mb-4 bangla-font">বিয়ের পালা</h1>
+                    <p class="text-2xl md:text-3xl text-amber-700 mb-6 bangla-font">স্বপ্নের বাঙালি বিয়ে</p>
+                    <div class="w-24 h-1 bg-rose-600 mx-auto mb-8 nakshi-border"></div>
+                    <p class="text-lg md:text-xl text-gray-700 mb-8 max-w-2xl mx-auto bangla-font">গায়ে হলুদ থেকে বউভাত, ঐতিহ্যের ছোঁয়ায় আপনার স্বপ্নের বিয়ে সাজিয়ে দিই আমরা। বাঙালি রীতিনীতি মেনে আধুনিক আয়োজন।</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="#wedding-packages" class="bg-rose-600 hover:bg-rose-700 text-white font-bold py-4 px-8 rounded-full text-xl transition-all transform hover:scale-105 shadow-lg bangla-font">
+                            <i class="fas fa-gift mr-2"></i>প্যাকেজ দেখুন
+                        </a>
+                        <a href="contact.html" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-4 px-8 rounded-full text-xl transition-all transform hover:scale-105 shadow-lg bangla-font">
+                            <i class="fas fa-phone-alt mr-2"></i>মুহূর্ত বুক করুন
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <i class="fas fa-chevron-down text-3xl text-rose-600"></i>
+            </div>
+        </header>
+
+        <!-- Section 2: Bengali Wedding Rituals (গায়ে হলুদ, বিয়ে, বউভাত) -->
+        <section class="py-16 bg-gradient-to-b from-rose-100 to-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-rose-800 mb-4 bangla-font">বাঙালি বিয়ের ধারা <i class="fas fa-leaf text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-12 bangla-font">আমাদের ঐতিহ্যের তিনটি প্রধান অধ্যায়</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Gaye Holud -->
+                    <div class="bg-white p-6 rounded-3xl shadow-xl border-2 border-amber-200 hover:border-rose-400 transition-all transform hover:scale-105">
+                        <div class="w-24 h-24 mx-auto bg-amber-100 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-leaf text-4xl text-amber-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-center text-rose-700 mb-3 bangla-font">গায়ে হলুদ</h3>
+                        <p class="text-gray-600 text-center bangla-font">হলুদের রঙে রাঙিয়ে ওঠা, পানের পিড়া সাজানো, মেয়েদের গীত - সব মিলিয়ে ঐতিহ্যের প্রথম অধ্যায়। আমরা আয়োজন করি খোলামেলা পরিবেশে বা বাড়িতে।</p>
+                    </div>
+                    
+                    <!-- Biye -->
+                    <div class="bg-white p-6 rounded-3xl shadow-xl border-2 border-rose-400 hover:border-rose-600 transition-all transform hover:scale-105 relative">
+                        <div class="absolute -top-4 -right-4 bg-rose-600 text-white px-4 py-2 rounded-full text-sm bangla-font">মূল আয়োজন</div>
+                        <div class="w-24 h-24 mx-auto bg-rose-100 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-heart text-4xl text-rose-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-center text-rose-700 mb-3 bangla-font">বিয়ে</h3>
+                        <p class="text-gray-600 text-center bangla-font">মন্ডপ সাজানো, ফুলের তোরণ, সন্ধ্যার আয়োজন, কাজী সাহেবের আগমন - মূল বিয়ের প্রতিটি মুহূর্ত আমরা সাজাই স্মরণীয় করে।</p>
+                    </div>
+                    
+                    <!-- Bou Bhat -->
+                    <div class="bg-white p-6 rounded-3xl shadow-xl border-2 border-amber-200 hover:border-rose-400 transition-all transform hover:scale-105">
+                        <div class="w-24 h-24 mx-auto bg-amber-100 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-utensils text-4xl text-amber-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-center text-rose-700 mb-3 bangla-font">বউভাত</h3>
+                        <p class="text-gray-600 text-center bangla-font">নববধূর হাতে প্রথম ভাত, আত্মীয়-স্বজনদের মিলনমেলা, পিঠা-পুলির আয়োজন - বউভাতের আনন্দ আমরা দ্বিগুণ করি।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Wedding Packages (প্যাকেজ সমূহ) -->
+        <section id="wedding-packages" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-rose-800 mb-4 bangla-font">বিয়ের প্যাকেজ <i class="fas fa-box-open text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-12 bangla-font">আপনার বাজেট ও চাহিদা অনুযায়ী প্যাকেজ</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Silver Package -->
+                    <div class="bg-gradient-to-b from-gray-50 to-white p-6 rounded-3xl shadow-xl border-2 border-gray-200 hover:border-rose-400 transition-all">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 mx-auto bg-gray-200 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-star text-3xl text-gray-600"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-700 bangla-font">সিলভার</h3>
+                            <div class="text-3xl font-bold text-rose-600 mt-2 bangla-font">১.৫ লক্ষ <span class="text-sm text-gray-500">+</span></div>
+                            <p class="text-sm text-gray-500 bangla-font">উপযুক্ত: ছোট পরিসরের বিয়ে</p>
+                        </div>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">১০০-১৫০ অতিথি</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">বেসিক ডেকোরেশন</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">স্ট্যান্ডার্ড ক্যাটারিং</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">ফটোগ্রাফি (বেসিক)</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">সাউন্ড সিস্টেম</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-times-circle text-red-400"></i> <span class="bangla-font text-gray-400">লাইটিং ডেকোরেশন</span></li>
+                        </ul>
+                        <button onclick="selectPackage('silver')" class="w-full bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-full transition-all bangla-font">
+                            প্যাকেজ সিলেক্ট করুন
+                        </button>
+                    </div>
+                    
+                    <!-- Gold Package -->
+                    <div class="bg-gradient-to-b from-amber-50 to-white p-6 rounded-3xl shadow-2xl border-4 border-amber-400 hover:border-rose-400 transition-all transform scale-105 relative">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-amber-600 text-white px-6 py-2 rounded-full text-sm bangla-font">সর্বাধিক জনপ্রিয়</div>
+                        <div class="text-center mb-6 mt-4">
+                            <div class="w-20 h-20 mx-auto bg-amber-200 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-crown text-3xl text-amber-700"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-amber-800 bangla-font">গোল্ড</h3>
+                            <div class="text-3xl font-bold text-rose-600 mt-2 bangla-font">৩.৫ লক্ষ <span class="text-sm text-gray-500">+</span></div>
+                            <p class="text-sm text-gray-500 bangla-font">উপযুক্ত: মাঝারি পরিসরের বিয়ে</p>
+                        </div>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">২০০-২৫০ অতিথি</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">থিম ভিত্তিক ডেকোরেশন</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">প্রিমিয়াম ক্যাটারিং (৫ আইটেম)</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">ফটোগ্রাফি + ড্রোন শট</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">প্রফেশনাল সাউন্ড & লাইট</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">মেকআপ আর্টিস্ট</span></li>
+                        </ul>
+                        <button onclick="selectPackage('gold')" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-6 rounded-full transition-all bangla-font">
+                            প্যাকেজ সিলেক্ট করুন
+                        </button>
+                    </div>
+                    
+                    <!-- Platinum Package -->
+                    <div class="bg-gradient-to-b from-purple-50 to-white p-6 rounded-3xl shadow-xl border-2 border-purple-200 hover:border-rose-400 transition-all">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 mx-auto bg-purple-200 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-gem text-3xl text-purple-700"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-purple-800 bangla-font">প্লাটিনাম</h3>
+                            <div class="text-3xl font-bold text-rose-600 mt-2 bangla-font">৬.০ লক্ষ <span class="text-sm text-gray-500">+</span></div>
+                            <p class="text-sm text-gray-500 bangla-font">উপযুক্ত: বড় পরিসরের রাজকীয় বিয়ে</p>
+                        </div>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">৪০০+ অতিথি</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">রাজকীয় ডেকোরেশন (লাইটিং+ফুল)</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">লাক্সারি ক্যাটারিং (৭+ আইটেম)</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">সিনেমাটিক ভিডিওগ্রাফি</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">লাইভ ব্যান্ড/ডিজে</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">ওয়েলকাম ড্রিংকস + ককটেল</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">ফুল বর-কনে সাজানো</span></li>
+                        </ul>
+                        <button onclick="selectPackage('platinum')" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-full transition-all bangla-font">
+                            প্যাকেজ সিলেক্ট করুন
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Package Selection Message -->
+                <div id="packageMessage" class="mt-8 text-center hidden"></div>
+            </div>
+        </section>
+
+        <!-- Section 4: Wedding Venues (বিয়ের ভেন্যু) -->
+        <section class="py-16 bg-rose-50/50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-rose-800 mb-4 bangla-font">বিয়ের ভেন্যু <i class="fas fa-map-marker-alt text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-12 bangla-font">ঢাকা ও এর আশেপাশের সেরা ভেন্যু</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all">
+                        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=1000" alt="Venue" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="font-bold text-rose-700 text-lg bangla-font">পান্থকুঞ্জ</h3>
+                            <p class="text-sm text-gray-600 bangla-font">ধানমন্ডি, ঢাকা</p>
+                            <p class="text-xs text-gray-500 mt-2 bangla-font">৫০০ অতিথি ধারণক্ষমতা</p>
+                            <button onclick="showVenueDetails('পান্থকুঞ্জ')" class="mt-3 text-rose-600 hover:text-rose-800 text-sm font-bold bangla-font">বিস্তারিত <i class="fas fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all">
+                        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=1000" alt="Venue" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="font-bold text-rose-700 text-lg bangla-font">ছায়ানট কমিউনিটি সেন্টার</h3>
+                            <p class="text-sm text-gray-600 bangla-font">মিরপুর, ঢাকা</p>
+                            <p class="text-xs text-gray-500 mt-2 bangla-font">৮০০ অতিথি ধারণক্ষমতা</p>
+                            <button onclick="showVenueDetails('ছায়ানট কমিউনিটি সেন্টার')" class="mt-3 text-rose-600 hover:text-rose-800 text-sm font-bold bangla-font">বিস্তারিত <i class="fas fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all">
+                        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=1000" alt="Venue" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="font-bold text-rose-700 text-lg bangla-font">রূপসী বাংলা কনভেনশন</h3>
+                            <p class="text-sm text-gray-600 bangla-font">উত্তরা, ঢাকা</p>
+                            <p class="text-xs text-gray-500 mt-2 bangla-font">১০০০ অতিথি ধারণক্ষমতা</p>
+                            <button onclick="showVenueDetails('রূপসী বাংলা কনভেনশন')" class="mt-3 text-rose-600 hover:text-rose-800 text-sm font-bold bangla-font">বিস্তারিত <i class="fas fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all">
+                        <img src="https://images.unsplash.com/photo-1507120878965-54b2d3939100?q=80&w=1000" alt="Venue" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="font-bold text-rose-700 text-lg bangla-font">গ্রামীণ রিসোর্ট</h3>
+                            <p class="text-sm text-gray-600 bangla-font">গাজীপুর</p>
+                            <p class="text-xs text-gray-500 mt-2 bangla-font">৩০০ অতিথি (ওপেন এয়ার)</p>
+                            <button onclick="showVenueDetails('গ্রামীণ রিসোর্ট')" class="mt-3 text-rose-600 hover:text-rose-800 text-sm font-bold bangla-font">বিস্তারিত <i class="fas fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Wedding Card Generator (কার্ড জেনারেটর) -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-rose-800 mb-4 bangla-font">বিয়ের কার্ড বানান <i class="fas fa-envelope-open-text text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">নিজের বিয়ের আমন্ত্রণপত্র তৈরি করুন</p>
+                
+                <div class="max-w-3xl mx-auto bg-rose-50 p-8 rounded-3xl shadow-xl">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-rose-700 font-bold mb-2 bangla-font">বর/কনের নাম</label>
+                            <input type="text" id="brideName" placeholder="যেমন: সুমাইয়া" class="w-full p-3 rounded-xl border-2 border-rose-200 focus:border-rose-600 outline-none bangla-font">
+                        </div>
+                        <div>
+                            <label class="block text-rose-700 font-bold mb-2 bangla-font">বর/কনের নাম</label>
+                            <input type="text" id="groomName" placeholder="যেমন: রাফি" class="w-full p-3 rounded-xl border-2 border-rose-200 focus:border-rose-600 outline-none bangla-font">
+                        </div>
+                        <div>
+                            <label class="block text-rose-700 font-bold mb-2 bangla-font">বাবার নাম</label>
+                            <input type="text" id="fatherName" placeholder="যেমন: আবদুল করিম" class="w-full p-3 rounded-xl border-2 border-rose-200 focus:border-rose-600 outline-none bangla-font">
+                        </div>
+                        <div>
+                            <label class="block text-rose-700 font-bold mb-2 bangla-font">মায়ের নাম</label>
+                            <input type="text" id="motherName" placeholder="যেমন: সালমা বেগম" class="w-full p-3 rounded-xl border-2 border-rose-200 focus:border-rose-600 outline-none bangla-font">
+                        </div>
+                        <div>
+                            <label class="block text-rose-700 font-bold mb-2 bangla-font">তারিখ</label>
+                            <input type="date" id="weddingDate" class="w-full p-3 rounded-xl border-2 border-rose-200 focus:border-rose-600 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-rose-700 font-bold mb-2 bangla-font">সময়</label>
+                            <input type="time" id="weddingTime" class="w-full p-3 rounded-xl border-2 border-rose-200 focus:border-rose-600 outline-none">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-rose-700 font-bold mb-2 bangla-font">ভেন্যু</label>
+                            <input type="text" id="venueAddress" placeholder="যেমন: পান্থকুঞ্জ, ধানমন্ডি" class="w-full p-3 rounded-xl border-2 border-rose-200 focus:border-rose-600 outline-none bangla-font">
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 flex gap-4">
+                        <button onclick="generateWeddingCard()" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 px-6 rounded-full transition-all bangla-font">
+                            <i class="fas fa-magic mr-2"></i>কার্ড জেনারেট করুন
+                        </button>
+                        <button onclick="downloadWeddingCard()" id="downloadCardBtn" disabled class="bg-gray-400 text-white font-bold py-3 px-6 rounded-full transition-all bangla-font cursor-not-allowed">
+                            <i class="fas fa-download mr-2"></i>ডাউনলোড
+                        </button>
+                    </div>
+                    
+                    <!-- Generated Card Preview -->
+                    <div id="cardPreview" class="mt-8 hidden">
+                        <div class="bg-gradient-to-br from-rose-100 to-amber-100 p-8 rounded-2xl border-4 border-rose-600 text-center relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-32 h-32 bg-rose-200 rounded-full -translate-x-16 -translate-y-16 opacity-50"></div>
+                            <div class="absolute bottom-0 right-0 w-32 h-32 bg-amber-200 rounded-full translate-x-16 translate-y-16 opacity-50"></div>
+                            
+                            <i class="fas fa-heart text-rose-600 text-4xl mb-4"></i>
+                            <h3 class="text-3xl font-bold text-rose-800 mb-2 bangla-font" id="cardBrideGroom"></h3>
+                            <p class="text-lg text-gray-700 mb-4 bangla-font" id="cardParents"></p>
+                            <div class="w-16 h-1 bg-rose-600 mx-auto my-4"></div>
+                            <p class="text-xl text-rose-700 mb-2 bangla-font" id="cardDateTime"></p>
+                            <p class="text-lg text-gray-700 mb-6 bangla-font" id="cardVenue"></p>
+                            <p class="text-sm text-rose-600 bangla-font">আপনার উপস্থিতি আমাদের আনন্দকে দ্বিগুণ করবে</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Wedding Checklist (চেকলিস্ট) -->
+        <section class="py-16 bg-rose-50/50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-rose-800 mb-4 bangla-font">বিয়ের চেকলিস্ট <i class="fas fa-clipboard-list text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">কিছু ভুলে গেলে চলবে না!</p>
+                
+                <div class="max-w-2xl mx-auto bg-white p-8 rounded-3xl shadow-xl">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3 p-3 hover:bg-rose-50 rounded-lg transition-all">
+                            <input type="checkbox" id="item1" class="w-5 h-5 accent-rose-600">
+                            <label for="item1" class="flex-1 bangla-font cursor-pointer">ভেন্যু বুকিং (কমপক্ষে ৬ মাস আগে)</label>
+                            <span class="text-sm text-gray-500 bangla-font">অবশ্যই</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 hover:bg-rose-50 rounded-lg transition-all">
+                            <input type="checkbox" id="item2" class="w-5 h-5 accent-rose-600">
+                            <label for="item2" class="flex-1 bangla-font cursor-pointer">ক্যাটারিং (অতিথি সংখ্যা অনুযায়ী)</label>
+                            <span class="text-sm text-gray-500 bangla-font">অবশ্যই</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 hover:bg-rose-50 rounded-lg transition-all">
+                            <input type="checkbox" id="item3" class="w-5 h-5 accent-rose-600">
+                            <label for="item3" class="flex-1 bangla-font cursor-pointer">ডেকোরেশন (থিম নির্বাচন)</label>
+                            <span class="text-sm text-gray-500 bangla-font">অবশ্যই</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 hover:bg-rose-50 rounded-lg transition-all">
+                            <input type="checkbox" id="item4" class="w-5 h-5 accent-rose-600">
+                            <label for="item4" class="flex-1 bangla-font cursor-pointer">ফটোগ্রাফার ও ভিডিওগ্রাফার</label>
+                            <span class="text-sm text-gray-500 bangla-font">অবশ্যই</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 hover:bg-rose-50 rounded-lg transition-all">
+                            <input type="checkbox" id="item5" class="w-5 h-5 accent-rose-600">
+                            <label for="item5" class="flex-1 bangla-font cursor-pointer">মেকআপ আর্টিস্ট (বর-কনে)</label>
+                            <span class="text-sm text-gray-500 bangla-font">অবশ্যই</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 hover:bg-rose-50 rounded-lg transition-all">
+                            <input type="checkbox" id="item6" class="w-5 h-5 accent-rose-600">
+                            <label for="item6" class="flex-1 bangla-font cursor-pointer">সাউন্ড সিস্টেম ও লাইটিং</label>
+                            <span class="text-sm text-gray-500 bangla-font">অবশ্যই</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 hover:bg-rose-50 rounded-lg transition-all">
+                            <input type="checkbox" id="item7" class="w-5 h-5 accent-rose-600">
+                            <label for="item7" class="flex-1 bangla-font cursor-pointer">বিয়ের কার্ড (অন্তত ১ মাস আগে)</label>
+                            <span class="text-sm text-gray-500 bangla-font">অবশ্যই</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 hover:bg-rose-50 rounded-lg transition-all">
+                            <input type="checkbox" id="item8" class="w-5 h-5 accent-rose-600">
+                            <label for="item8" class="flex-1 bangla-font cursor-pointer">গায়ে হলুদের আয়োজন</label>
+                            <span class="text-sm text-gray-500 bangla-font">ঐচ্ছিক</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 p-4 bg-amber-50 rounded-xl">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-rose-800 bangla-font">আপনার প্রস্তুতি:</span>
+                            <span id="checklistProgress" class="text-xl font-bold text-rose-600">০/৮</span>
+                        </div>
+                        <div class="w-full h-4 bg-gray-200 rounded-full mt-2 overflow-hidden">
+                            <div id="checklistBar" class="h-full bg-rose-600 transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: RSVP Counter (আশবেন?) -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="max-w-2xl mx-auto bg-gradient-to-r from-rose-600 to-amber-600 p-1 rounded-3xl">
+                    <div class="bg-white p-8 rounded-3xl">
+                        <h2 class="text-3xl md:text-4xl font-bold text-center text-rose-800 mb-4 bangla-font">আশবেন? <i class="fas fa-smile-wink text-amber-600"></i></h2>
+                        <p class="text-center text-gray-600 mb-8 bangla-font">বিয়ের আমন্ত্রণে সাড়া দিন</p>
+                        
+                        <div class="flex justify-center gap-4 mb-8">
+                            <button onclick="updateRSVP('yes')" class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-full transition-all transform hover:scale-105 bangla-font">
+                                <i class="fas fa-check-circle mr-2"></i>আশব
+                            </button>
+                            <button onclick="updateRSVP('no')" class="bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-8 rounded-full transition-all transform hover:scale-105 bangla-font">
+                                <i class="fas fa-times-circle mr-2"></i>আশতে পারব না
+                            </button>
+                            <button onclick="updateRSVP('maybe')" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-8 rounded-full transition-all transform hover:scale-105 bangla-font">
+                                <i class="fas fa-question-circle mr-2"></i>কনফার্ম না
+                            </button>
+                        </div>
+                        
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div class="bg-green-50 p-4 rounded-xl">
+                                <div class="text-3xl font-bold text-green-600" id="rsvpYes">০</div>
+                                <div class="text-sm text-gray-600 bangla-font">আশব</div>
+                            </div>
+                            <div class="bg-red-50 p-4 rounded-xl">
+                                <div class="text-3xl font-bold text-red-600" id="rsvpNo">০</div>
+                                <div class="text-sm text-gray-600 bangla-font">পারব না</div>
+                            </div>
+                            <div class="bg-amber-50 p-4 rounded-xl">
+                                <div class="text-3xl font-bold text-amber-600" id="rsvpMaybe">০</div>
+                                <div class="text-sm text-gray-600 bangla-font">কনফার্ম না</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 text-center text-gray-500 bangla-font">
+                            মোট সাড়া: <span id="rsvpTotal">০</span> জন
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Wedding Vendors (বিয়ের ফেরিওয়ালা) -->
+        <section class="py-16 bg-rose-50/50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-rose-800 mb-4 bangla-font">বিয়ের ফেরিওয়ালা <i class="fas fa-store text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">আমাদের বিশ্বস্ত ভেন্ডররা</p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-white p-4 rounded-xl text-center hover:shadow-xl transition-all cursor-pointer" onclick="showVendorDetails('মেকআপ আর্টিস্ট')">
+                        <i class="fas fa-paint-brush text-4xl text-rose-600 mb-2"></i>
+                        <h3 class="font-bold bangla-font">মেকআপ আর্টিস্ট</h3>
+                        <p class="text-xs text-gray-600 bangla-font">৮+ এক্সপার্ট</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl text-center hover:shadow-xl transition-all cursor-pointer" onclick="showVendorDetails('ফটোগ্রাফার')">
+                        <i class="fas fa-camera text-4xl text-amber-600 mb-2"></i>
+                        <h3 class="font-bold bangla-font">ফটোগ্রাফার</h3>
+                        <p class="text-xs text-gray-600 bangla-font">১২+ টিম</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl text-center hover:shadow-xl transition-all cursor-pointer" onclick="showVendorDetails('ক্যাটারিং')">
+                        <i class="fas fa-utensils text-4xl text-emerald-600 mb-2"></i>
+                        <h3 class="font-bold bangla-font">ক্যাটারিং</h3>
+                        <p class="text-xs text-gray-600 bangla-font">১৫+ সার্ভিস</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl text-center hover:shadow-xl transition-all cursor-pointer" onclick="showVendorDetails('ডেকোরেটর')">
+                        <i class="fas fa-palette text-4xl text-purple-600 mb-2"></i>
+                        <h3 class="font-bold bangla-font">ডেকোরেটর</h3>
+                        <p class="text-xs text-gray-600 bangla-font">১০+ ডিজাইনার</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 9: Gift Registry (উপহার তালিকা) -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-rose-800 mb-4 bangla-font">উপহার তালিকা <i class="fas fa-gift text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">বর-কনের জন্য পছন্দের উপহার</p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+                    <div class="bg-amber-50 p-4 rounded-xl text-center">
+                        <i class="fas fa-ring text-3xl text-amber-600 mb-2"></i>
+                        <span class="block bangla-font">সোনার গহনা</span>
+                    </div>
+                    <div class="bg-rose-50 p-4 rounded-xl text-center">
+                        <i class="fas fa-clock text-3xl text-rose-600 mb-2"></i>
+                        <span class="block bangla-font">দেওয়াল ঘড়ি</span>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded-xl text-center">
+                        <i class="fas fa-utensils text-3xl text-emerald-600 mb-2"></i>
+                        <span class="block bangla-font">ডিনার সেট</span>
+                    </div>
+                    <div class="bg-purple-50 p-4 rounded-xl text-center">
+                        <i class="fas fa-bed text-3xl text-purple-600 mb-2"></i>
+                        <span class="block bangla-font">বেডশিট</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 10: Wedding Countdown (কাউন্টডাউন) -->
+        <section class="py-16 bg-rose-50/50">
+            <div class="container mx-auto px-4">
+                <div class="max-w-2xl mx-auto bg-white p-8 rounded-3xl shadow-xl text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold text-rose-800 mb-4 bangla-font">আপনার বিয়ের দিন গণনা</h2>
+                    
+                    <div class="flex justify-center gap-4 mb-6">
+                        <input type="date" id="targetWeddingDate" class="p-3 rounded-xl border-2 border-rose-200 focus:border-rose-600 outline-none">
+                        <button onclick="startWeddingCountdown()" class="bg-rose-600 hover:bg-rose-700 text-white px-6 py-3 rounded-xl bangla-font">স্টার্ট</button>
+                    </div>
+                    
+                    <div id="countdownDisplay" class="grid grid-cols-4 gap-4 hidden">
+                        <div class="bg-rose-100 p-4 rounded-xl">
+                            <div class="text-3xl font-bold text-rose-700" id="days">00</div>
+                            <div class="text-sm bangla-font">দিন</div>
+                        </div>
+                        <div class="bg-amber-100 p-4 rounded-xl">
+                            <div class="text-3xl font-bold text-amber-700" id="hours">00</div>
+                            <div class="text-sm bangla-font">ঘন্টা</div>
+                        </div>
+                        <div class="bg-emerald-100 p-4 rounded-xl">
+                            <div class="text-3xl font-bold text-emerald-700" id="minutes">00</div>
+                            <div class="text-sm bangla-font">মিনিট</div>
+                        </div>
+                        <div class="bg-purple-100 p-4 rounded-xl">
+                            <div class="text-3xl font-bold text-purple-700" id="seconds">00</div>
+                            <div class="text-sm bangla-font">সেকেন্ড</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 11: Photo Filter Gallery (বিয়ের ছবি) -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-rose-800 mb-4 bangla-font">বিয়ের ছবি <i class="fas fa-camera-retro text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">ফিল্টার করে দেখুন</p>
+                
+                <div class="flex justify-center gap-4 mb-8">
+                    <button onclick="applyFilter('none')" class="filter-btn active bg-rose-600 text-white px-6 py-2 rounded-full bangla-font">অরিজিনাল</button>
+                    <button onclick="applyFilter('sepia')" class="filter-btn bg-gray-200 hover:bg-gray-300 px-6 py-2 rounded-full bangla-font">সেপিয়া</button>
+                    <button onclick="applyFilter('grayscale')" class="filter-btn bg-gray-200 hover:bg-gray-300 px-6 py-2 rounded-full bangla-font">সাদা-কালো</button>
+                    <button onclick="applyFilter('warm')" class="filter-btn bg-gray-200 hover:bg-gray-300 px-6 py-2 rounded-full bangla-font">উষ্ণ</button>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1000" alt="Wedding" class="gallery-img w-full h-48 object-cover rounded-2xl shadow-lg transition-all duration-500" style="filter: none;">
+                    <img src="https://images.unsplash.com/photo-1583939003579-730e1918ee0a?q=80&w=1000" alt="Wedding" class="gallery-img w-full h-48 object-cover rounded-2xl shadow-lg transition-all duration-500" style="filter: none;">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1000" alt="Wedding" class="gallery-img w-full h-48 object-cover rounded-2xl shadow-lg transition-all duration-500" style="filter: none;">
+                    <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?q=80&w=1000" alt="Wedding" class="gallery-img w-full h-48 object-cover rounded-2xl shadow-lg transition-all duration-500" style="filter: none;">
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 12: Contact Form (বিয়ের জন্য যোগাযোগ) -->
+        <section class="py-16 bg-rose-50/50">
+            <div class="container mx-auto px-4">
+                <div class="max-w-2xl mx-auto bg-white p-8 rounded-3xl shadow-2xl">
+                    <h2 class="text-3xl md:text-4xl font-bold text-center text-rose-800 mb-2 bangla-font">বিয়ের জন্য যোগাযোগ</h2>
+                    <p class="text-center text-gray-600 mb-8 bangla-font">আপনার বিয়ের তারিখ জানিয়ে দিন</p>
+                    
+                    <form id="weddingContactForm" onsubmit="handleWeddingContact(event)">
+                        <div class="space-y-4">
+                            <input type="text" id="wedName" placeholder="আপনার নাম" required class="w-full p-3 rounded-xl border-2 border-rose-200 focus:border-rose-600 outline-none bangla-font">
+                            <input type="tel" id="wedPhone" placeholder="মোবাইল নম্বর" required class="w-full p-3 rounded-xl border-2 border-rose-200 focus:border-rose-600 outline-none bangla-font">
+                            <input type="email" id="wedEmail" placeholder="ইমেইল (ঐচ্ছিক)" class="w-full p-3 rounded-xl border-2 border-rose-200 focus:border-rose-600 outline-none">
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <input type="date" id="wedDate" required class="w-full p-3 rounded-xl border-2 border-rose-200 focus:border-rose-600 outline-none">
+                                <select id="wedGuestCount" required class="w-full p-3 rounded-xl border-2 border-rose-200 focus:border-rose-600 outline-none bangla-font">
+                                    <option value="">অতিথি সংখ্যা</option>
+                                    <option value="100">১০০-২০০</option>
+                                    <option value="200">২০০-৩০০</option>
+                                    <option value="300">৩০০-৫০০</option>
+                                    <option value="500">৫০০+</option>
+                                </select>
+                            </div>
+                            
+                            <textarea id="wedMessage" rows="3" placeholder="বিশেষ অনুরোধ থাকলে জানান..." class="w-full p-3 rounded-xl border-2 border-rose-200 focus:border-rose-600 outline-none bangla-font"></textarea>
+                            
+                            <button type="submit" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-4 px-6 rounded-xl text-xl transition-all bangla-font">
+                                <i class="fas fa-paper-plane mr-2"></i>বিয়ের আয়োজন শুরু করুন
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div id="weddingFormMessage" class="mt-4 hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 13: Testimonials (বিয়ের গল্প) -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-rose-800 mb-4 bangla-font">বিয়ের গল্প <i class="fas fa-heart text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-12 bangla-font">আমাদের বর-কনেরা কী বলছেন</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <div class="bg-rose-50 p-6 rounded-2xl shadow-lg">
+                        <div class="flex items-center gap-4 mb-4">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Bride" class="w-16 h-16 rounded-full border-4 border-rose-600">
+                            <div>
+                                <h3 class="font-bold text-rose-800 bangla-font">নিশাত ও রাফসান</h3>
+                                <p class="text-sm text-gray-600 bangla-font">বিয়ে: ১৫ জানুয়ারি, ২০২৪</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 bangla-font">"আনন্দ উৎসব আমাদের স্বপ্নের বিয়ে সাজিয়েছে। গায়ে হলুদ থেকে বউভাত পর্যন্ত প্রতিটি মুহূর্ত ছিল অসাধারণ। সবকিছু এত সুন্দর ছিল যে আমাদের অতিথিরা এখনো তারিফ করে।"</p>
+                    </div>
+                    
+                    <div class="bg-amber-50 p-6 rounded-2xl shadow-lg">
+                        <div class="flex items-center gap-4 mb-4">
+                            <img src="https://randomuser.me/api/portraits/men/46.jpg" alt="Groom" class="w-16 h-16 rounded-full border-4 border-amber-600">
+                            <div>
+                                <h3 class="font-bold text-amber-800 bangla-font">তানভীর ও নওরিন</h3>
+                                <p class="text-sm text-gray-600 bangla-font">বিয়ে: ৫ ফেব্রুয়ারি, ২০২৪</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 bangla-font">"বাসায় বিয়ের আয়োজন নিয়ে টেনশনে ছিলাম। কিন্তু আনন্দ উৎসব টিম সবকিছু এত সুন্দরভাবে ম্যানেজ করেছে যে আমরা নিশ্চিন্তে বিয়ে উপভোগ করতে পেরেছি। ধন্যবাদ।"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 14: Wedding Tips (বিয়ের টিপস) -->
+        <section class="py-16 bg-rose-50/50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-rose-800 mb-4 bangla-font">বিয়ের টিপস <i class="fas fa-lightbulb text-amber-600"></i></h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                    <div class="bg-white p-6 rounded-xl shadow border-b-4 border-rose-600">
+                        <div class="text-4xl mb-3">১</div>
+                        <h3 class="font-bold text-rose-700 mb-2 bangla-font">৬ মাস আগে বুকিং</h3>
+                        <p class="text-gray-600 text-sm bangla-font">ভেন্যু ও ভালো ভেন্ডর পেতে কমপক্ষে ৬ মাস আগে বুকিং দিন। বিশেষ করে শীতকালে বিয়ের সিজনে তো আগেই।</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow border-b-4 border-amber-600">
+                        <div class="text-4xl mb-3">২</div>
+                        <h3 class="font-bold text-amber-700 mb-2 bangla-font">বাজেট ঠিক করুন</h3>
+                        <p class="text-gray-600 text-sm bangla-font">কমপক্ষে ১০-১৫% অতিরিক্ত বাজেট রাখবেন। অপ্রত্যাশিত খরচ সবসময় থাকে। আমাদের ক্যালকুলেটর ব্যবহার করুন।</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow border-b-4 border-emerald-600">
+                        <div class="text-4xl mb-3">৩</div>
+                        <h3 class="font-bold text-emerald-700 mb-2 bangla-font">অতিথি লিস্ট আগে</h3>
+                        <p class="text-gray-600 text-sm bangla-font">অতিথি লিস্ট আগে চূড়ান্ত করুন। ক্যাটারিং, কার্ড, গিফট সবকিছু অতিথি সংখ্যার উপর নির্ভর করে।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer (Same as Homepage) -->
+        <footer class="bg-teal-900 text-white relative overflow-hidden">
+            <div class="absolute inset-0 gamcha-bg opacity-10"></div>
+            <div class="container mx-auto px-4 py-12 relative z-10">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 bangla-font">আনন্দ উৎসব</h3>
+                        <p class="text-teal-200 mb-4 bangla-font">বাংলাদেশের নিজস্ব আয়োজক। আপনার আনন্দকে আমরা দেই নতুন মাত্রা।</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-teal-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-all"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="w-10 h-10 bg-teal-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-all"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="w-10 h-10 bg-teal-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-all"><i class="fab fa-youtube"></i></a>
+                            <a href="#" class="w-10 h-10 bg-teal-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-all"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-4 bangla-font">দ্রুত লিংক</h4>
+                        <ul class="space-y-2">
+                            <li><a href="index.html" class="text-teal-200 hover:text-white transition-colors bangla-font">বাড়ি</a></li>
+                            <li><a href="biye.html" class="text-teal-200 hover:text-white transition-colors bangla-font">বিয়ে</a></li>
+                            <li><a href="picnic.html" class="text-teal-200 hover:text-white transition-colors bangla-font">পিকনিক</a></li>
+                            <li><a href="khatna-annaprashon.html" class="text-teal-200 hover:text-white transition-colors bangla-font">ধর্মীয় অনুষ্ঠান</a></li>
+                            <li><a href="boishakhi.html" class="text-teal-200 hover:text-white transition-colors bangla-font">বৈশাখী আয়োজন</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-4 bangla-font">সেবাসমূহ</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">ইভেন্ট প্ল্যানিং</a></li>
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">ক্যাটারিং</a></li>
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">ডেকোরেশন</a></li>
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">ফটোগ্রাফি</a></li>
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">মিউজিক ও এন্টারটেইনমেন্ট</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-4 bangla-font">যোগাযোগ</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-start gap-2"><i class="fas fa-map-marker-alt mt-1 text-amber-400"></i> <span class="text-teal-200 bangla-font">বসুন্ধরা, ঢাকা - ১২২৯</span></li>
+                            <li class="flex items-start gap-2"><i class="fas fa-phone mt-1 text-amber-400"></i> <span class="text-teal-200 bangla-font">০১৭১২-৩৪৫৬৭৮</span></li>
+                            <li class="flex items-start gap-2"><i class="fas fa-envelope mt-1 text-amber-400"></i> <span class="text-teal-200">info@anandautsab.com</span></li>
+                        </ul>
+                        
+                        <!-- Newsletter -->
+                        <div class="mt-6">
+                            <h5 class="font-bold mb-2 bangla-font">আপডেট পান</h5>
+                            <form onsubmit="handleNewsletter(event)" class="flex">
+                                <input type="email" placeholder="ইমেইল" class="flex-1 p-2 rounded-l-lg text-gray-800 outline-none">
+                                <button type="submit" class="bg-amber-600 px-4 rounded-r-lg hover:bg-amber-700 transition-colors">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="border-t border-teal-800 mt-8 pt-8 text-center text-teal-300">
+                    <p class="bangla-font">© ২০২৪ আনন্দ উৎসব - সমস্ত অধিকার সংরক্ষিত | বাংলাদেশের নিজস্ব আয়োজক</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Vendor Modal (Same as Homepage) -->
+    <div id="vendorModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+        <div class="bg-white p-8 rounded-2xl max-w-md">
+            <h3 id="vendorModalTitle" class="text-2xl font-bold text-rose-800 mb-4 bangla-font"></h3>
+            <p id="vendorModalContent" class="text-gray-700 mb-6 bangla-font"></p>
+            <button onclick="closeVendorModal()" class="bg-rose-600 text-white px-6 py-2 rounded-full bangla-font">বন্ধ করুন</button>
+        </div>
+    </div>
+
+    <script>
+        // ==================== WEDDING PAGE SPECIFIC FUNCTIONS ====================
+        
+        // Package Selection
+        function selectPackage(packageType) {
+            const packageNames = {
+                'silver': 'সিলভার',
+                'gold': 'গোল্ড',
+                'platinum': 'প্লাটিনাম'
+            };
+            
+            const messageDiv = document.getElementById('packageMessage');
+            messageDiv.innerHTML = `
+                <div class="bg-green-100 text-green-700 p-4 rounded-xl inline-block">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    আপনি ${packageNames[packageType]} প্যাকেজ সিলেক্ট করেছেন। আমাদের টিম খুব শীঘ্রই যোগাযোগ করবে।
+                </div>
+            `;
+            messageDiv.classList.remove('hidden');
+            
+            setTimeout(() => {
+                messageDiv.classList.add('hidden');
+            }, 5000);
+        }
+        
+        // Wedding Card Generator
+        let generatedCard = false;
+        
+        function generateWeddingCard() {
+            const bride = document.getElementById('brideName').value;
+            const groom = document.getElementById('groomName').value;
+            const father = document.getElementById('fatherName').value;
+            const mother = document.getElementById('motherName').value;
+            const date = document.getElementById('weddingDate').value;
+            const time = document.getElementById('weddingTime').value;
+            const venue = document.getElementById('venueAddress').value;
+            
+            if(!bride || !groom || !father || !mother || !date || !time || !venue) {
+                alert('দয়া করে সব তথ্য দিন');
+                return;
+            }
+            
+            // Format date
+            const formattedDate = new Date(date).toLocaleDateString('bn-BD', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+            
+            document.getElementById('cardBrideGroom').textContent = `${bride} ও ${groom}`;
+            document.getElementById('cardParents').textContent = `${father} ও ${mother} এর প্রিয় সন্তান`;
+            document.getElementById('cardDateTime').textContent = `${formattedDate}, ${time}`;
+            document.getElementById('cardVenue').textContent = venue;
+            
+            document.getElementById('cardPreview').classList.remove('hidden');
+            document.getElementById('downloadCardBtn').disabled = false;
+            document.getElementById('downloadCardBtn').classList.remove('bg-gray-400', 'cursor-not-allowed');
+            document.getElementById('downloadCardBtn').classList.add('bg-rose-600', 'hover:bg-rose-700');
+            
+            generatedCard = true;
+        }
+        
+        function downloadWeddingCard() {
+            if(!generatedCard) return;
+            
+            // Simple download simulation
+            alert('আপনার কার্ড ডাউনলোড হচ্ছে... (PDF আকারে)');
+            // In real implementation, you'd use html2canvas or similar
+        }
+        
+        // RSVP Counter
+        let rsvp = { yes: 0, no: 0, maybe: 0 };
+        
+        function updateRSVP(response) {
+            rsvp[response]++;
+            
+            document.getElementById('rsvpYes').textContent = rsvp.yes;
+            document.getElementById('rsvpNo').textContent = rsvp.no;
+            document.getElementById('rsvpMaybe').textContent = rsvp.maybe;
+            document.getElementById('rsvpTotal').textContent = rsvp.yes + rsvp.no + rsvp.maybe;
+        }
+        
+        // Wedding Checklist
+        const checklistItems = document.querySelectorAll('#item1, #item2, #item3, #item4, #item5, #item6, #item7, #item8');
+        checklistItems.forEach(item => {
+            item.addEventListener('change', updateChecklist);
+        });
+        
+        function updateChecklist() {
+            const total = checklistItems.length;
+            let checked = 0;
+            
+            checklistItems.forEach(item => {
+                if(item.checked) checked++;
+            });
+            
+            document.getElementById('checklistProgress').textContent = `${checked}/${total}`;
+            document.getElementById('checklistBar').style.width = `${(checked/total)*100}%`;
+        }
+        
+        // Wedding Countdown
+        let countdownInterval;
+        
+        function startWeddingCountdown() {
+            const targetDate = document.getElementById('targetWeddingDate').value;
+            
+            if(!targetDate) {
+                alert('তারিখ সিলেক্ট করুন');
+                return;
+            }
+            
+            const target = new Date(targetDate).getTime();
+            
+            if(countdownInterval) clearInterval(countdownInterval);
+            
+            countdownInterval = setInterval(() => {
+                const now = new Date().getTime();
+                const distance = target - now;
+                
+                if(distance < 0) {
+                    clearInterval(countdownInterval);
+                    document.getElementById('countdownDisplay').innerHTML = '<div class="col-span-4 text-center text-rose-600 font-bold bangla-font">আপনার বিয়ের দিন এসে গেছে! শুভেচ্ছা 🎉</div>';
+                    return;
+                }
+                
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = days.toString().padStart(2, '0');
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+                
+                document.getElementById('countdownDisplay').classList.remove('hidden');
+            }, 1000);
+        }
+        
+        // Photo Filter
+        function applyFilter(filter) {
+            const images = document.querySelectorAll('.gallery-img');
+            
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-rose-600', 'text-white');
+                btn.classList.add('bg-gray-200', 'hover:bg-gray-300');
+            });
+            event.target.classList.add('bg-rose-600', 'text-white');
+            
+            // Apply filter
+            images.forEach(img => {
+                switch(filter) {
+                    case 'none':
+                        img.style.filter = 'none';
+                        break;
+                    case 'sepia':
+                        img.style.filter = 'sepia(80%)';
+                        break;
+                    case 'grayscale':
+                        img.style.filter = 'grayscale(100%)';
+                        break;
+                    case 'warm':
+                        img.style.filter = 'brightness(110%) saturate(120%)';
+                        break;
+                }
+            });
+        }
+        
+        // Venue Details
+        function showVenueDetails(venue) {
+            const modal = document.getElementById('vendorModal');
+            const title = document.getElementById('vendorModalTitle');
+            const content = document.getElementById('vendorModalContent');
+            
+            title.textContent = venue;
+            
+            const venueData = {
+                'পান্থকুঞ্জ': 'ধানমন্ডি ২৭ নম্বরে অবস্থিত। ৫০০ অতিথি ধারণক্ষমতা। পার্কিং সুবিধা আছে। ভাড়া: ৫০,০০০ টাকা থেকে শুরু।',
+                'ছায়ানট কমিউনিটি সেন্টার': 'মিরপুর ১০ নম্বরে অবস্থিত। ৮০০ অতিথি ধারণক্ষমতা। নিজস্ব মসজিদ ও পার্কিং। ভাড়া: ৭৫,০০০ টাকা থেকে শুরু।',
+                'রূপসী বাংলা কনভেনশন': 'উত্তরা সেক্টর ৭ এ অবস্থিত। ১০০০ অতিথি ধারণক্ষমতা। লিফট ও এসি সুবিধা। ভাড়া: ১,০০,০০০ টাকা থেকে শুরু।',
+                'গ্রামীণ রিসোর্ট': 'গাজীপুরের চন্দ্রা এলাকায় অবস্থিত। ওপেন এয়ার ভেন্যু। ৩০০ অতিথি ধারণক্ষমতা। ভাড়া: ৪০,০০০ টাকা থেকে শুরু।'
+            };
+            
+            content.textContent = venueData[venue] || 'এই ভেন্যু সম্পর্কে বিস্তারিত তথ্য পরে দেওয়া হবে।';
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        function closeVendorModal() {
+            document.getElementById('vendorModal').classList.add('hidden');
+        }
+        
+        // Close modal on outside click
+        document.getElementById('vendorModal')?.addEventListener('click', function(e) {
+            if(e.target === this) {
+                closeVendorModal();
+            }
+        });
+        
+        // Wedding Contact Form
+        function handleWeddingContact(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('wedName').value;
+            const phone = document.getElementById('wedPhone').value;
+            const date = document.getElementById('wedDate').value;
+            
+            if(!/^(01[3-9]\d{8})$/.test(phone)) {
+                showWeddingFormMessage('সঠিক মোবাইল নম্বর দিন (০১*********)', 'error');
+                return;
+            }
+            
+            showWeddingFormMessage('আপনার তথ্য পাঠানো হয়েছে। আমরা বিয়ের প্ল্যানিং নিয়ে যোগাযোগ করব।', 'success');
+            document.getElementById('weddingContactForm').reset();
+        }
+        
+        function showWeddingFormMessage(msg, type) {
+            const msgDiv = document.getElementById('weddingFormMessage');
+            msgDiv.textContent = msg;
+            msgDiv.className = `mt-4 p-3 rounded-lg text-center ${type === 'error' ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'}`;
+            msgDiv.classList.remove('hidden');
+            
+            setTimeout(() => {
+                msgDiv.classList.add('hidden');
+            }, 5000);
+        }
+        
+        // Vendor Details (Reused from homepage but with wedding data)
+        window.showVendorDetails = function(vendorType) {
+            const modal = document.getElementById('vendorModal');
+            const title = document.getElementById('vendorModalTitle');
+            const content = document.getElementById('vendorModalContent');
+            
+            title.textContent = vendorType;
+            
+            const vendorData = {
+                'মেকআপ আর্টিস্ট': '৮+ এক্সপার্ট মেকআপ আর্টিস্ট। ব্রাইডাল মেকআপ, ফ্যাশন মেকআপ, ট্রায়াল সেশন সবই দেওয়া হয়। প্রসাধনী ব্র্যান্ড: ম্যাক, এইচডি, মেবেলিন।',
+                'ফটোগ্রাফার': '১২+ পেশাদার ফটোগ্রাফি টিম। প্রি-ওয়েডিং, ওয়েডিং ডে, পোস্ট-ওয়েডিং ফটোশুট। ড্রোন, সিনেমাটিক ক্যামেরা সবই আছে।',
+                'ক্যাটারিং': '১৫+ ক্যাটারিং সার্ভিস। বাঙালি, চাইনিজ, মুঘলাই সব রকমের মেনু। ফুড কোয়ালিটি ১০০% গ্যারান্টি।',
+                'ডেকোরেটর': '১০+ ডেকোরেশন টিম। থিম ভিত্তিক ডেকোরেশন, ফ্লাওয়ার ডেকোরেশন, লাইটিং ডেকোরেশন। ট্রাডিশনাল থেকে মডার্ন সব ডিজাইন।'
+            };
+            
+            content.textContent = vendorData[vendorType] || 'এই ক্যাটাগরিতে বিস্তারিত তথ্য পরে দেওয়া হবে।';
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+        
+        // Newsletter (reused from homepage)
+        window.handleNewsletter = function(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            if(email) {
+                alert('আপডেটের জন্য ধন্যবাদ! আমরা খুব শীঘ্রই যোগাযোগ করব।');
+                event.target.reset();
+            }
+        };
+    </script>
+</body>
+</html>

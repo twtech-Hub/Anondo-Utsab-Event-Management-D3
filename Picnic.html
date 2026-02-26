@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>পিকনিক ও ট্যুর - আনন্দ উৎসব | ঘুরতে যাওয়ার আয়োজন</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom Styles -->
+    <style>
+        * {
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+        }
+        .bangla-font {
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .english-font {
+            font-family: 'Poppins', sans-serif;
+        }
+        .leaf-pattern {
+            background-image: repeating-linear-gradient(45deg, #059669 0px, #059669 2px, transparent 2px, transparent 8px);
+        }
+        .river-pattern {
+            background: linear-gradient(90deg, #0d9488 0%, #2dd4bf 50%, #0d9488 100%);
+            height: 4px;
+        }
+        .floating-cloud {
+            animation: floatCloud 8s ease-in-out infinite;
+        }
+        @keyframes floatCloud {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(20px); }
+        }
+        .mountain-bg {
+            background: linear-gradient(135deg, #166534 0%, #059669 50%, #0d9488 100%);
+        }
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+        .weather-card {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-emerald-50/30">
+
+    <!-- Floating Boi Mela Navigation (Same as Homepage) -->
+    <nav class="fixed top-1/2 -translate-y-1/2 left-4 z-50 hidden lg:block">
+        <div class="bg-white/90 backdrop-blur-sm rounded-2xl chatai-shadow p-3 border-2 border-amber-600/30">
+            <ul class="space-y-4">
+                <li><a href="index.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center" title="বাড়ি"><i class="fas fa-home text-teal-600 text-xl"></i></a></li>
+                <li><a href="biye.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center" title="বিয়ে"><i class="fas fa-heart text-rose-600 text-xl"></i></a></li>
+                <li><a href="picnic.html" class="block p-3 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 transition-all text-center" title="পিকনিক"><i class="fas fa-tree text-xl"></i></a></li>
+                <li><a href="khatna-annaprashon.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center group" title="খাতনা ও অন্নপ্রাশন"><i class="fas fa-child text-orange-600 group-hover:text-orange-700 text-xl"></i></a></li>
+                <li><a href="boishakhi.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center group" title="বৈশাখী"><i class="fas fa-drum text-red-600 group-hover:text-red-700 text-xl"></i></a></li>
+                <li><a href="gallery.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center group" title="গ্যালারি"><i class="fas fa-camera text-purple-600 group-hover:text-purple-700 text-xl"></i></a></li>
+                <li><a href="contact.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center group" title="যোগাযোগ"><i class="fas fa-phone text-blue-600 group-hover:text-blue-700 text-xl"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile Bottom Navigation (Same as Homepage) -->
+    <div class="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-t-4 border-emerald-600 chatai-shadow">
+        <div class="flex justify-around items-center p-2">
+            <a href="index.html" class="flex flex-col items-center p-2 text-teal-600"><i class="fas fa-home text-xl"></i><span class="text-xs">বাড়ি</span></a>
+            <a href="biye.html" class="flex flex-col items-center p-2 text-rose-600"><i class="fas fa-heart text-xl"></i><span class="text-xs">বিয়ে</span></a>
+            <a href="picnic.html" class="flex flex-col items-center p-2 text-emerald-600"><i class="fas fa-tree text-xl"></i><span class="text-xs">পিকনিক</span></a>
+            <a href="khatna-annaprashon.html" class="flex flex-col items-center p-2 text-orange-600"><i class="fas fa-child text-xl"></i><span class="text-xs">ধর্মীয়</span></a>
+            <a href="boishakhi.html" class="flex flex-col items-center p-2 text-red-600"><i class="fas fa-drum text-xl"></i><span class="text-xs">বৈশাখী</span></a>
+            <a href="gallery.html" class="flex flex-col items-center p-2 text-purple-600"><i class="fas fa-camera text-xl"></i><span class="text-xs">গ্যালারি</span></a>
+            <a href="contact.html" class="flex flex-col items-center p-2 text-blue-600"><i class="fas fa-phone text-xl"></i><span class="text-xs">যোগাযোগ</span></a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="pb-20 lg:pb-0">
+
+        <!-- Section 1: Picnic Gateway (Hero) with Weather Effect -->
+        <header class="relative min-h-screen flex items-center justify-center overflow-hidden mountain-bg">
+            <!-- Floating Clouds -->
+            <div class="absolute top-20 left-10 floating-cloud">
+                <i class="fas fa-cloud text-8xl text-white/30"></i>
+            </div>
+            <div class="absolute bottom-20 right-10 floating-cloud" style="animation-delay: 2s;">
+                <i class="fas fa-cloud text-8xl text-white/30"></i>
+            </div>
+            <div class="absolute top-40 right-1/4 floating-cloud" style="animation-delay: 4s;">
+                <i class="fas fa-cloud text-6xl text-white/20"></i>
+            </div>
+            
+            <!-- Live Weather Display -->
+            <div class="absolute top-10 right-10 z-20">
+                <div class="weather-card text-white p-4 rounded-2xl border border-white/30">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-sun text-4xl text-yellow-300"></i>
+                        <div>
+                            <div class="text-2xl font-bold" id="temperature">২৮°C</div>
+                            <div class="text-sm bangla-font" id="weatherLocation">ঢাকা, বাংলাদেশ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="container mx-auto px-4 text-center relative z-10">
+                <div class="bg-white/20 backdrop-blur-md p-8 md:p-12 rounded-3xl border-4 border-white/50 max-w-4xl mx-auto">
+                    <div class="mb-4">
+                        <i class="fas fa-tree text-emerald-200 text-5xl animate-pulse"></i>
+                        <i class="fas fa-mountain text-emerald-200 text-5xl animate-pulse ml-2"></i>
+                        <i class="fas fa-water text-emerald-200 text-5xl animate-pulse ml-2"></i>
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-bold text-white mb-4 bangla-font">পিকনিক ও ট্যুর</h1>
+                    <p class="text-2xl md:text-3xl text-amber-200 mb-6 bangla-font">প্রকৃতির মাঝে আনন্দ</p>
+                    <div class="w-24 h-1 bg-emerald-300 mx-auto mb-8 leaf-pattern"></div>
+                    <p class="text-lg md:text-xl text-white/90 mb-8 max-w-2xl mx-auto bangla-font">কর্পোরেট পিকনিক, স্কুল ট্যুর, ফ্যামিলি আউটিং - বাংলাদেশের সেরা পিকনিক স্পটে আমরা নিয়ে যাই আপনাকে। খাওয়া-দাওয়া, গান-বাজনা, খেলা সবই আমাদের দায়িত্বে।</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="#picnic-packages" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-8 rounded-full text-xl transition-all transform hover:scale-105 shadow-lg bangla-font">
+                            <i class="fas fa-gift mr-2"></i>প্যাকেজ দেখুন
+                        </a>
+                        <a href="contact.html" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-4 px-8 rounded-full text-xl transition-all transform hover:scale-105 shadow-lg bangla-font">
+                            <i class="fas fa-phone-alt mr-2"></i>ট্যুর বুক করুন
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <i class="fas fa-chevron-down text-3xl text-white"></i>
+            </div>
+        </header>
+
+        <!-- Section 2: Popular Picnic Spots in Bangladesh -->
+        <section class="py-16 bg-gradient-to-b from-emerald-100 to-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-emerald-800 mb-4 bangla-font">জনপ্রিয় পিকনিক স্পট <i class="fas fa-map-pin text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-12 bangla-font">বাংলাদেশের সেরা পিকনিক লোকেশন</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Sajek Valley -->
+                    <div class="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all cursor-pointer" onclick="showSpotDetails('sajek')">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1000" alt="Sajek Valley" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute top-2 right-2 bg-emerald-600 text-white px-3 py-1 rounded-full text-sm bangla-font">পাহাড়</div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-emerald-700 text-lg bangla-font">সাজেক ভ্যালি</h3>
+                            <p class="text-sm text-gray-600 bangla-font">রাঙ্গামাটি</p>
+                            <div class="flex items-center mt-2 text-amber-500">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                <span class="text-gray-600 text-sm ml-2">৪.৫ (২১২ রিভিউ)</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Cox's Bazar -->
+                    <div class="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all cursor-pointer" onclick="showSpotDetails('cox')">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1589793907316-f9405b1311b1?q=80&w=1000" alt="Cox's Bazar" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute top-2 right-2 bg-blue-600 text-white px-3 py-1 rounded-full text-sm bangla-font">সমুদ্র</div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-emerald-700 text-lg bangla-font">কক্সবাজার</h3>
+                            <p class="text-sm text-gray-600 bangla-font">চট্টগ্রাম</p>
+                            <div class="flex items-center mt-2 text-amber-500">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <span class="text-gray-600 text-sm ml-2">৫.০ (৪৫০ রিভিউ)</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sylhet Tea Garden -->
+                    <div class="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all cursor-pointer" onclick="showSpotDetails('sylhet')">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1564892419541-0c7ee6c6b2b0?q=80&w=1000" alt="Sylhet Tea Garden" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute top-2 right-2 bg-green-600 text-white px-3 py-1 rounded-full text-sm bangla-font">চা বাগান</div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-emerald-700 text-lg bangla-font">শ্রীমঙ্গল</h3>
+                            <p class="text-sm text-gray-600 bangla-font">সিলেট</p>
+                            <div class="flex items-center mt-2 text-amber-500">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                <span class="text-gray-600 text-sm ml-2">৪.৭ (১৮০ রিভিউ)</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Bandarban -->
+                    <div class="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all cursor-pointer" onclick="showSpotDetails('bandarban')">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1589793900147-1d8c6c9b3f1d?q=80&w=1000" alt="Bandarban" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute top-2 right-2 bg-emerald-600 text-white px-3 py-1 rounded-full text-sm bangla-font">পাহাড়</div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-emerald-700 text-lg bangla-font">বান্দরবান</h3>
+                            <p class="text-sm text-gray-600 bangla-font">বান্দরবান</p>
+                            <div class="flex items-center mt-2 text-amber-500">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <span class="text-gray-600 text-sm ml-2">৫.০ (১৫৬ রিভিউ)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Picnic Packages -->
+        <section id="picnic-packages" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-emerald-800 mb-4 bangla-font">পিকনিক প্যাকেজ <i class="fas fa-box-open text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-12 bangla-font">প্রতিটি প্যাকেজে খাবার, পরিবহন ও বিনোদন অন্তর্ভুক্ত</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Day Long Picnic -->
+                    <div class="bg-gradient-to-b from-emerald-50 to-white p-6 rounded-3xl shadow-xl border-2 border-emerald-200 hover:border-emerald-500 transition-all">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 mx-auto bg-emerald-200 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-sun text-3xl text-emerald-700"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-emerald-700 bangla-font">ডে-লং পিকনিক</h3>
+                            <div class="text-3xl font-bold text-emerald-600 mt-2 bangla-font">৮০০ <span class="text-base">টাকা/জন</span></div>
+                            <p class="text-sm text-gray-500 bangla-font">সকাল ৮টা - সন্ধ্যা ৬টা</p>
+                        </div>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">নাস্তা + দুপুরের খাবার + বিকালের নাস্তা</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">এসি/নন-এসি বাস পরিবহন</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">খেলাধুলার সামগ্রী</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">সাউন্ড সিস্টেম</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">ফটোগ্রাফি</span></li>
+                        </ul>
+                        <button onclick="selectPicnicPackage('daylong')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-full transition-all bangla-font">
+                            প্যাকেজ সিলেক্ট করুন
+                        </button>
+                    </div>
+                    
+                    <!-- Overnight Tour -->
+                    <div class="bg-gradient-to-b from-amber-50 to-white p-6 rounded-3xl shadow-2xl border-4 border-amber-400 hover:border-emerald-500 transition-all transform scale-105 relative">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-amber-600 text-white px-6 py-2 rounded-full text-sm bangla-font">সর্বাধিক জনপ্রিয়</div>
+                        <div class="text-center mb-6 mt-4">
+                            <div class="w-20 h-20 mx-auto bg-amber-200 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-moon text-3xl text-amber-700"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-amber-700 bangla-font">ওভারনাইট ট্যুর</h3>
+                            <div class="text-3xl font-bold text-emerald-600 mt-2 bangla-font">২৫০০ <span class="text-base">টাকা/জন</span></div>
+                            <p class="text-sm text-gray-500 bangla-font">২ দিন ১ রাত</p>
+                        </div>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">সব খাবার (৫ বেলা)</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">হোটেল/রিসোর্টে থাকা</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">এসি মাইক্রো/বাস</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">বনফায়ার + মিউজিক</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">গাইড + ফটোগ্রাফি</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">স্থানীয় ভ্রমণ</span></li>
+                        </ul>
+                        <button onclick="selectPicnicPackage('overnight')" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-6 rounded-full transition-all bangla-font">
+                            প্যাকেজ সিলেক্ট করুন
+                        </button>
+                    </div>
+                    
+                    <!-- Corporate Picnic -->
+                    <div class="bg-gradient-to-b from-blue-50 to-white p-6 rounded-3xl shadow-xl border-2 border-blue-200 hover:border-emerald-500 transition-all">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 mx-auto bg-blue-200 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-building text-3xl text-blue-700"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-blue-700 bangla-font">কর্পোরেট পিকনিক</h3>
+                            <div class="text-3xl font-bold text-emerald-600 mt-2 bangla-font">১২০০ <span class="text-base">টাকা/জন</span></div>
+                            <p class="text-sm text-gray-500 bangla-font">৫০+ জনের জন্য বিশেষ রেট</p>
+                        </div>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">প্রিমিয়াম ক্যাটারিং (৭ আইটেম)</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">টিম বিল্ডিং গেমস</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">প্রফেশনাল ফটোগ্রাফি</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">ডিজে + লাইভ মিউজিক</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">কর্পোরেট ব্র্যান্ডিং</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> <span class="bangla-font">পুরস্কার বিতরণী</span></li>
+                        </ul>
+                        <button onclick="selectPicnicPackage('corporate')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full transition-all bangla-font">
+                            প্যাকেজ সিলেক্ট করুন
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Package Selection Message -->
+                <div id="picnicPackageMessage" class="mt-8 text-center hidden"></div>
+            </div>
+        </section>
+
+        <!-- Section 4: Picnic Food Menu (রান্নাবান্না) -->
+        <section class="py-16 bg-emerald-50/50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-emerald-800 mb-4 bangla-font">পিকনিকের রান্নাবান্না <i class="fas fa-utensils text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">প্রকৃতির মাঝে বাঙালি খাবারের স্বাদ</p>
+                
+                <div class="flex flex-wrap justify-center gap-4 mb-8">
+                    <button onclick="filterPicnicMenu('all')" class="filter-btn active bg-emerald-600 text-white px-6 py-2 rounded-full bangla-font">সবগুলো</button>
+                    <button onclick="filterPicnicMenu('breakfast')" class="filter-btn bg-gray-200 hover:bg-gray-300 px-6 py-2 rounded-full bangla-font">নাস্তা</button>
+                    <button onclick="filterPicnicMenu('lunch')" class="filter-btn bg-gray-200 hover:bg-gray-300 px-6 py-2 rounded-full bangla-font">দুপুরের খাবার</button>
+                    <button onclick="filterPicnicMenu('snacks')" class="filter-btn bg-gray-200 hover:bg-gray-300 px-6 py-2 rounded-full bangla-font">বিকালের নাস্তা</button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 menu-items max-w-4xl mx-auto">
+                    <!-- Breakfast Items -->
+                    <div class="menu-item bg-white p-4 rounded-xl shadow border-l-4 border-amber-500" data-category="breakfast">
+                        <h3 class="font-bold text-emerald-800 bangla-font">পরোটা + ডিম + সবজি</h3>
+                        <p class="text-sm text-gray-600 bangla-font">সকালের নাস্তার জনপ্রিয় আইটেম</p>
+                    </div>
+                    <div class="menu-item bg-white p-4 rounded-xl shadow border-l-4 border-amber-500" data-category="breakfast">
+                        <h3 class="font-bold text-emerald-800 bangla-font">খিচুড়ি + ডিম ভুনা</h3>
+                        <p class="text-sm text-gray-600 bangla-font">ভারী নাস্তার জন্য</p>
+                    </div>
+                    
+                    <!-- Lunch Items -->
+                    <div class="menu-item bg-white p-4 rounded-xl shadow border-l-4 border-emerald-500" data-category="lunch">
+                        <h3 class="font-bold text-emerald-800 bangla-font">চিকেন বিরিয়ানি</h3>
+                        <p class="text-sm text-gray-600 bangla-font">পিকনিকের সবচেয়ে জনপ্রিয়</p>
+                    </div>
+                    <div class="menu-item bg-white p-4 rounded-xl shadow border-l-4 border-emerald-500" data-category="lunch">
+                        <h3 class="font-bold text-emerald-800 bangla-font">পোলাও + গরুর মাংস + চিংড়ি</h3>
+                        <p class="text-sm text-gray-600 bangla-font">স্পেশাল প্যাকেজে পাওয়া যায়</p>
+                    </div>
+                    <div class="menu-item bg-white p-4 rounded-xl shadow border-l-4 border-emerald-500" data-category="lunch">
+                        <h3 class="font-bold text-emerald-800 bangla-font">ইলিশ পোলাও + মাছ ভাজি</h3>
+                        <p class="text-sm text-gray-600 bangla-font">সিলেট/চট্টগ্রাম ট্যুরে</p>
+                    </div>
+                    
+                    <!-- Snacks Items -->
+                    <div class="menu-item bg-white p-4 rounded-xl shadow border-l-4 border-orange-500" data-category="snacks">
+                        <h3 class="font-bold text-emerald-800 bangla-font">ফুচকা/চটপটি</h3>
+                        <p class="text-sm text-gray-600 bangla-font">বিকালের নাস্তায়</p>
+                    </div>
+                    <div class="menu-item bg-white p-4 rounded-xl shadow border-l-4 border-orange-500" data-category="snacks">
+                        <h3 class="font-bold text-emerald-800 bangla-font">জিলাপি + মুড়ি</h3>
+                        <p class="text-sm text-gray-600 bangla-font">চায়ের সাথে</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Panta Iliss Game (Interactive Game) -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="max-w-2xl mx-auto bg-gradient-to-r from-emerald-600 to-amber-600 p-1 rounded-3xl">
+                    <div class="bg-white p-8 rounded-3xl text-center">
+                        <h2 class="text-3xl md:text-4xl font-bold text-emerald-800 mb-4 bangla-font">পান্তা ইলিশ খেলা <i class="fas fa-fish text-amber-600"></i></h2>
+                        <p class="text-gray-600 mb-6 bangla-font">মাছ ধরে দেখুন আপনার ভাগ্য কেমন!</p>
+                        
+                        <div class="relative mb-8">
+                            <div id="fishTank" class="bg-blue-100 h-64 rounded-2xl overflow-hidden relative cursor-pointer" onclick="catchFish()">
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <i id="fish1" class="fas fa-fish text-6xl text-blue-600 floating-fish" style="left: 20%; top: 30%;"></i>
+                                    <i id="fish2" class="fas fa-fish text-5xl text-emerald-600 floating-fish" style="left: 60%; top: 50%; animation-delay: 1s;"></i>
+                                    <i id="fish3" class="fas fa-fish text-7xl text-amber-600 floating-fish" style="left: 40%; top: 70%; animation-delay: 2s;"></i>
+                                    <i id="fish4" class="fas fa-fish text-4xl text-red-600 floating-fish" style="left: 80%; top: 20%; animation-delay: 0.5s;"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="gameMessage" class="text-lg mb-4 bangla-font">মাছ ধরতে ট্যাঙ্কের ওপর ক্লিক করুন!</div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="font-bold bangla-font">আপনার মাছ: <span id="fishCount">০</span></span>
+                            <button onclick="resetGame()" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-full text-sm bangla-font">
+                                <i class="fas fa-redo-alt mr-1"></i>রিসেট
+                            </button>
+                        </div>
+                        
+                        <!-- Special Prize Message -->
+                        <div id="prizeMessage" class="hidden bg-amber-100 p-4 rounded-xl text-amber-800 bangla-font">
+                            🎉 অভিনন্দন! আপনি ১০টি মাছ ধরেছেন। আপনার জন্য বিশেষ ছাড় অপেক্ষা করছে!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Weather-Based Picnic Suggestions -->
+        <section class="py-16 bg-emerald-50/50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-emerald-800 mb-4 bangla-font">আবহাওয়া অনুযায়ী পিকনিক <i class="fas fa-cloud-sun text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">আজকের আবহাওয়ায় কোথায় যাবেন?</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                    <div class="bg-white p-6 rounded-xl shadow-lg text-center">
+                        <i class="fas fa-sun text-5xl text-yellow-500 mb-3"></i>
+                        <h3 class="font-bold text-emerald-700 text-lg bangla-font">রোদেলা দিন</h3>
+                        <p class="text-gray-600 bangla-font">কক্সবাজার, সেন্ট মার্টিন, কুয়াকাটা</p>
+                        <button onclick="suggestDestination('sunny')" class="mt-3 text-emerald-600 hover:text-emerald-800">বিস্তারিত →</button>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-lg text-center">
+                        <i class="fas fa-cloud-rain text-5xl text-blue-500 mb-3"></i>
+                        <h3 class="font-bold text-emerald-700 text-lg bangla-font">বৃষ্টির দিন</h3>
+                        <p class="text-gray-600 bangla-font">সিলেট চা বাগান, জাফলং, বিছানাকান্দি</p>
+                        <button onclick="suggestDestination('rainy')" class="mt-3 text-emerald-600 hover:text-emerald-800">বিস্তারিত →</button>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-lg text-center">
+                        <i class="fas fa-smog text-5xl text-gray-500 mb-3"></i>
+                        <h3 class="font-bold text-emerald-700 text-lg bangla-font">কুয়াশার দিন</h3>
+                        <p class="text-gray-600 bangla-font">বান্দরবান, খাগড়াছড়ি, রাঙ্গামাটি</p>
+                        <button onclick="suggestDestination('foggy')" class="mt-3 text-emerald-600 hover:text-emerald-800">বিস্তারিত →</button>
+                    </div>
+                </div>
+                
+                <!-- Destination Details Modal -->
+                <div id="destinationModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+                    <div class="bg-white p-8 rounded-2xl max-w-md">
+                        <h3 id="destinationTitle" class="text-2xl font-bold text-emerald-800 mb-4 bangla-font"></h3>
+                        <p id="destinationContent" class="text-gray-700 mb-6 bangla-font"></p>
+                        <button onclick="closeDestinationModal()" class="bg-emerald-600 text-white px-6 py-2 rounded-full bangla-font">বন্ধ করুন</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Group Size Calculator -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-emerald-800 mb-4 bangla-font">গ্রুপ সাইজ ক্যালকুলেটর <i class="fas fa-users text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">কতজন যাচ্ছেন? খরচ হিসাব করুন</p>
+                
+                <div class="max-w-md mx-auto bg-emerald-50 p-8 rounded-3xl shadow-xl">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-emerald-700 font-bold mb-2 bangla-font">কতজন যাবেন?</label>
+                            <input type="number" id="peopleCount" value="20" min="5" max="500" class="w-full p-3 rounded-xl border-2 border-emerald-200 focus:border-emerald-600 outline-none">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-emerald-700 font-bold mb-2 bangla-font">পিকনিকের ধরণ</label>
+                            <select id="picnicTypeCalc" class="w-full p-3 rounded-xl border-2 border-emerald-200 focus:border-emerald-600 outline-none bangla-font">
+                                <option value="daylong">ডে-লং পিকনিক</option>
+                                <option value="overnight">ওভারনাইট ট্যুর</option>
+                                <option value="corporate">কর্পোরেট পিকনিক</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-emerald-700 font-bold mb-2 bangla-font">পরিবহন</label>
+                            <select id="transportType" class="w-full p-3 rounded-xl border-2 border-emerald-200 focus:border-emerald-600 outline-none bangla-font">
+                                <option value="nonac">নন-এসি বাস</option>
+                                <option value="ac">এসি বাস</option>
+                                <option value="micro">মাইক্রোবাস</option>
+                                <option value="private">প্রাইভেট কার</option>
+                            </select>
+                        </div>
+                        
+                        <button onclick="calculatePicnicCost()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-6 rounded-xl text-xl transition-all bangla-font">
+                            খরচ গণনা করুন
+                        </button>
+                        
+                        <div id="picnicCostResult" class="mt-6 p-6 bg-white rounded-xl text-center hidden">
+                            <h3 class="text-2xl font-bold text-emerald-800 mb-2 bangla-font">মোট খরচ</h3>
+                            <p id="totalPicnicCost" class="text-4xl font-bold text-amber-600 bangla-font">০ টাকা</p>
+                            <p class="text-sm text-gray-600 mt-2 bangla-font">*প্রতি জনের খরচ সহ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Transportation Options -->
+        <section class="py-16 bg-emerald-50/50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-emerald-800 mb-4 bangla-font">পরিবহন ব্যবস্থা <i class="fas fa-bus text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">আপনার গ্রুপের জন্য উপযুক্ত গাড়ি</p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-white p-4 rounded-xl text-center hover:shadow-xl transition-all">
+                        <i class="fas fa-bus text-4xl text-emerald-600 mb-2"></i>
+                        <h3 class="font-bold bangla-font">নন-এসি বাস</h3>
+                        <p class="text-xs text-gray-600 bangla-font">৪০-৫০ আসন</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl text-center hover:shadow-xl transition-all">
+                        <i class="fas fa-bus-alt text-4xl text-blue-600 mb-2"></i>
+                        <h3 class="font-bold bangla-font">এসি বাস</h3>
+                        <p class="text-xs text-gray-600 bangla-font">৩০-৪০ আসন</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl text-center hover:shadow-xl transition-all">
+                        <i class="fas fa-shuttle-van text-4xl text-amber-600 mb-2"></i>
+                        <h3 class="font-bold bangla-font">মাইক্রোবাস</h3>
+                        <p class="text-xs text-gray-600 bangla-font">১২-১৫ আসন</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl text-center hover:shadow-xl transition-all">
+                        <i class="fas fa-car text-4xl text-red-600 mb-2"></i>
+                        <h3 class="font-bold bangla-font">প্রাইভেট কার</h3>
+                        <p class="text-xs text-gray-600 bangla-font">৪-৫ আসন</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 9: Picnic Games & Activities -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-emerald-800 mb-4 bangla-font">খেলাধুলা ও বিনোদন <i class="fas fa-gamepad text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">পিকনিকে যা যা থাকছে</p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+                    <div class="bg-emerald-50 p-4 rounded-xl text-center">
+                        <i class="fas fa-futbol text-3xl text-emerald-600 mb-2"></i>
+                        <span class="block bangla-font">ফুটবল</span>
+                    </div>
+                    <div class="bg-amber-50 p-4 rounded-xl text-center">
+                        <i class="fas fa-volleyball-ball text-3xl text-amber-600 mb-2"></i>
+                        <span class="block bangla-font">ভলিবল</span>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-xl text-center">
+                        <i class="fas fa-chess text-3xl text-blue-600 mb-2"></i>
+                        <span class="block bangla-font">দাবা/লুডু</span>
+                    </div>
+                    <div class="bg-red-50 p-4 rounded-xl text-center">
+                        <i class="fas fa-music text-3xl text-red-600 mb-2"></i>
+                        <span class="block bangla-font">সাংস্কৃতিক অনুষ্ঠান</span>
+                    </div>
+                </div>
+                
+                <div class="mt-8 text-center">
+                    <button onclick="showGameSchedule()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 rounded-full bangla-font">
+                        খেলার সময়সূচি দেখুন
+                    </button>
+                </div>
+                
+                <!-- Game Schedule Modal -->
+                <div id="gameScheduleModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+                    <div class="bg-white p-8 rounded-2xl max-w-md">
+                        <h3 class="text-2xl font-bold text-emerald-800 mb-4 bangla-font">পিকনিকের সময়সূচি</h3>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex justify-between"><span class="bangla-font">সকাল ৮:৩০</span> <span class="bangla-font">রওনা</span></li>
+                            <li class="flex justify-between"><span class="bangla-font">সকাল ১০:০০</span> <span class="bangla-font">নাস্তা</span></li>
+                            <li class="flex justify-between"><span class="bangla-font">সকাল ১১:০০</span> <span class="bangla-font">খেলাধুলা</span></li>
+                            <li class="flex justify-between"><span class="bangla-font">দুপুর ১:৩০</span> <span class="bangla-font">দুপুরের খাবার</span></li>
+                            <li class="flex justify-between"><span class="bangla-font">বিকাল ৩:০০</span> <span class="bangla-font">সাংস্কৃতিক অনুষ্ঠান</span></li>
+                            <li class="flex justify-between"><span class="bangla-font">বিকাল ৫:০০</span> <span class="bangla-font">বিকালের নাস্তা</span></li>
+                            <li class="flex justify-between"><span class="bangla-font">সন্ধ্যা ৬:০০</span> <span class="bangla-font">ফিরতি যাত্রা</span></li>
+                        </ul>
+                        <button onclick="closeGameSchedule()" class="bg-emerald-600 text-white px-6 py-2 rounded-full bangla-font">বন্ধ করুন</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 10: Recent Picnic Gallery -->
+        <section class="py-16 bg-emerald-50/50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-emerald-800 mb-4 bangla-font">সম্প্রতি পিকনিকের ছবি <i class="fas fa-images text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">আমাদের স্মৃতির মুহূর্ত</p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?q=80&w=1000" alt="Picnic" class="w-full h-48 object-cover rounded-2xl shadow-lg hover:scale-105 transition-transform duration-500">
+                    <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1000" alt="Picnic" class="w-full h-48 object-cover rounded-2xl shadow-lg hover:scale-105 transition-transform duration-500">
+                    <img src="https://images.unsplash.com/photo-1563911892437-1feda0179e1b?q=80&w=1000" alt="Picnic" class="w-full h-48 object-cover rounded-2xl shadow-lg hover:scale-105 transition-transform duration-500">
+                    <img src="https://images.unsplash.com/photo-1589793900147-1d8c6c9b3f1d?q=80&w=1000" alt="Picnic" class="w-full h-48 object-cover rounded-2xl shadow-lg hover:scale-105 transition-transform duration-500">
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 11: Testimonials (পিকনিকের গল্প) -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-emerald-800 mb-4 bangla-font">পিকনিকের গল্প <i class="fas fa-smile text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-12 bangla-font">আমাদের সাথে যারা ঘুরেছেন তারা কী বলছেন</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <div class="bg-emerald-50 p-6 rounded-2xl shadow-lg">
+                        <div class="flex items-center gap-4 mb-4">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client" class="w-16 h-16 rounded-full border-4 border-emerald-600">
+                            <div>
+                                <h3 class="font-bold text-emerald-800 bangla-font">করিমুল হাসান (বেক্সিমকো)</h3>
+                                <p class="text-sm text-gray-600 bangla-font">কর্পোরেট পিকনিক, সাজেক</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 bangla-font">"গত মাসে আমাদের অফিসের ২০০ জনের পিকনিক সাজেকে নিয়ে গিয়েছিলাম। খাবার, থাকা, বিনোদন সবকিছু ছিল অসাধারণ। সবাই খুব খুশি।"</p>
+                    </div>
+                    
+                    <div class="bg-amber-50 p-6 rounded-2xl shadow-lg">
+                        <div class="flex items-center gap-4 mb-4">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Client" class="w-16 h-16 rounded-full border-4 border-amber-600">
+                            <div>
+                                <h3 class="font-bold text-emerald-800 bangla-font">নাদিয়া রহমান</h3>
+                                <p class="text-sm text-gray-600 bangla-font">ফ্যামিলি ট্যুর, কক্সবাজার</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 bangla-font">"পরিবার নিয়ে কক্সবাজার গিয়েছিলাম। হোটেল, ট্রান্সপোর্ট, গাইড সবকিছু খুব সুন্দর ছিল। বাচ্চারা খুব এনজয় করেছে।"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 12: Emergency Contact & Safety -->
+        <section class="py-16 bg-emerald-50/50">
+            <div class="container mx-auto px-4">
+                <div class="max-w-3xl mx-auto bg-white p-8 rounded-3xl shadow-xl">
+                    <h2 class="text-3xl md:text-4xl font-bold text-center text-emerald-800 mb-4 bangla-font">জরুরি যোগাযোগ <i class="fas fa-phone-alt text-amber-600"></i></h2>
+                    <p class="text-center text-gray-600 mb-8 bangla-font">পিকনিকের সময় যেকোনো প্রয়োজনে</p>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="text-center">
+                            <i class="fas fa-ambulance text-3xl text-red-600 mb-2"></i>
+                            <h3 class="font-bold bangla-font">অ্যাম্বুলেন্স</h3>
+                            <p class="text-lg font-bold">১২৩</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-fire-extinguisher text-3xl text-orange-600 mb-2"></i>
+                            <h3 class="font-bold bangla-font">ফায়ার সার্ভিস</h3>
+                            <p class="text-lg font-bold">১৯৯</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-shield-alt text-3xl text-blue-600 mb-2"></i>
+                            <h3 class="font-bold bangla-font">পুলিশ</h3>
+                            <p class="text-lg font-bold">৯৯৯</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-user-md text-3xl text-emerald-600 mb-2"></i>
+                            <h3 class="font-bold bangla-font">আমাদের টিম</h3>
+                            <p class="text-lg font-bold">০১৭১২-৩৪৫৬৭৮</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 13: Picnic Booking Form -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="max-w-2xl mx-auto bg-gradient-to-r from-emerald-600 to-amber-600 p-1 rounded-3xl">
+                    <div class="bg-white p-8 rounded-3xl">
+                        <h2 class="text-3xl md:text-4xl font-bold text-center text-emerald-800 mb-2 bangla-font">পিকনিক বুক করুন</h2>
+                        <p class="text-center text-gray-600 mb-8 bangla-font">আপনার পিকনিকের তারিখ জানিয়ে দিন</p>
+                        
+                        <form id="picnicBookingForm" onsubmit="handlePicnicBooking(event)">
+                            <div class="space-y-4">
+                                <input type="text" id="picnicName" placeholder="আপনার নাম/অফিসের নাম" required class="w-full p-3 rounded-xl border-2 border-emerald-200 focus:border-emerald-600 outline-none bangla-font">
+                                <input type="tel" id="picnicPhone" placeholder="মোবাইল নম্বর" required class="w-full p-3 rounded-xl border-2 border-emerald-200 focus:border-emerald-600 outline-none bangla-font">
+                                <input type="email" id="picnicEmail" placeholder="ইমেইল (ঐচ্ছিক)" class="w-full p-3 rounded-xl border-2 border-emerald-200 focus:border-emerald-600 outline-none">
+                                
+                                <div class="grid grid-cols-2 gap-4">
+                                    <input type="date" id="picnicDate" required class="w-full p-3 rounded-xl border-2 border-emerald-200 focus:border-emerald-600 outline-none">
+                                    <input type="number" id="picnicPeople" placeholder="কতজন?" min="10" required class="w-full p-3 rounded-xl border-2 border-emerald-200 focus:border-emerald-600 outline-none">
+                                </div>
+                                
+                                <select id="picnicDestination" required class="w-full p-3 rounded-xl border-2 border-emerald-200 focus:border-emerald-600 outline-none bangla-font">
+                                    <option value="">গন্তব্য নির্বাচন করুন</option>
+                                    <option value="sajek">সাজেক ভ্যালি</option>
+                                    <option value="cox">কক্সবাজার</option>
+                                    <option value="sylhet">সিলেট/শ্রীমঙ্গল</option>
+                                    <option value="bandarban">বান্দরবান</option>
+                                    <option value="kuakata">কুয়াকাটা</option>
+                                    <option value="other">অন্যান্য</option>
+                                </select>
+                                
+                                <textarea id="picnicMessage" rows="3" placeholder="বিশেষ অনুরোধ থাকলে জানান..." class="w-full p-3 rounded-xl border-2 border-emerald-200 focus:border-emerald-600 outline-none bangla-font"></textarea>
+                                
+                                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-6 rounded-xl text-xl transition-all bangla-font">
+                                    <i class="fas fa-paper-plane mr-2"></i>পিকনিক বুক করুন
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <div id="picnicFormMessage" class="mt-4 hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 14: Packing Checklist (প্যাকিং চেকলিস্ট) -->
+        <section class="py-16 bg-emerald-50/50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-emerald-800 mb-4 bangla-font">প্যাকিং চেকলিস্ট <i class="fas fa-suitcase text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">পিকনিকে কী কী নেবেন?</p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+                    <div class="bg-white p-3 rounded-xl text-center">
+                        <i class="fas fa-tshirt text-2xl text-emerald-600 mb-1"></i>
+                        <span class="block text-sm bangla-font">অতিরিক্ত কাপড়</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl text-center">
+                        <i class="fas fa-shoe-prints text-2xl text-amber-600 mb-1"></i>
+                        <span class="block text-sm bangla-font">আরামদায়ক জুতা</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl text-center">
+                        <i class="fas fa-sun text-2xl text-yellow-600 mb-1"></i>
+                        <span class="block text-sm bangla-font">সানস্ক্রিন/ক্যাপ</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl text-center">
+                        <i class="fas fa-capsules text-2xl text-red-600 mb-1"></i>
+                        <span class="block text-sm bangla-font">প্রাথমিক চিকিৎসা</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl text-center">
+                        <i class="fas fa-camera text-2xl text-purple-600 mb-1"></i>
+                        <span class="block text-sm bangla-font">ক্যামেরা</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl text-center">
+                        <i class="fas fa-mosquito text-2xl text-orange-600 mb-1"></i>
+                        <span class="block text-sm bangla-font">মশারি/মশার ওষুধ</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl text-center">
+                        <i class="fas fa-umbrella text-2xl text-blue-600 mb-1"></i>
+                        <span class="block text-sm bangla-font">ছাতা/রেইনকোট</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl text-center">
+                        <i class="fas fa-wallet text-2xl text-green-600 mb-1"></i>
+                        <span class="block text-sm bangla-font">নগদ টাকা</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer (Same as Homepage) -->
+        <footer class="bg-teal-900 text-white relative overflow-hidden">
+            <div class="absolute inset-0 gamcha-bg opacity-10"></div>
+            <div class="container mx-auto px-4 py-12 relative z-10">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 bangla-font">আনন্দ উৎসব</h3>
+                        <p class="text-teal-200 mb-4 bangla-font">বাংলাদেশের নিজস্ব আয়োজক। আপনার আনন্দকে আমরা দেই নতুন মাত্রা।</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-teal-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-all"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="w-10 h-10 bg-teal-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-all"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="w-10 h-10 bg-teal-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-all"><i class="fab fa-youtube"></i></a>
+                            <a href="#" class="w-10 h-10 bg-teal-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-all"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-4 bangla-font">দ্রুত লিংক</h4>
+                        <ul class="space-y-2">
+                            <li><a href="index.html" class="text-teal-200 hover:text-white transition-colors bangla-font">বাড়ি</a></li>
+                            <li><a href="biye.html" class="text-teal-200 hover:text-white transition-colors bangla-font">বিয়ে</a></li>
+                            <li><a href="picnic.html" class="text-teal-200 hover:text-white transition-colors bangla-font">পিকনিক</a></li>
+                            <li><a href="khatna-annaprashon.html" class="text-teal-200 hover:text-white transition-colors bangla-font">ধর্মীয় অনুষ্ঠান</a></li>
+                            <li><a href="boishakhi.html" class="text-teal-200 hover:text-white transition-colors bangla-font">বৈশাখী আয়োজন</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-4 bangla-font">সেবাসমূহ</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">ইভেন্ট প্ল্যানিং</a></li>
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">ক্যাটারিং</a></li>
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">ডেকোরেশন</a></li>
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">ফটোগ্রাফি</a></li>
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">মিউজিক ও এন্টারটেইনমেন্ট</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-4 bangla-font">যোগাযোগ</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-start gap-2"><i class="fas fa-map-marker-alt mt-1 text-amber-400"></i> <span class="text-teal-200 bangla-font">বসুন্ধরা, ঢাকা - ১২২৯</span></li>
+                            <li class="flex items-start gap-2"><i class="fas fa-phone mt-1 text-amber-400"></i> <span class="text-teal-200 bangla-font">০১৭১২-৩৪৫৬৭৮</span></li>
+                            <li class="flex items-start gap-2"><i class="fas fa-envelope mt-1 text-amber-400"></i> <span class="text-teal-200">info@anandautsab.com</span></li>
+                        </ul>
+                        
+                        <!-- Newsletter -->
+                        <div class="mt-6">
+                            <h5 class="font-bold mb-2 bangla-font">আপডেট পান</h5>
+                            <form onsubmit="handleNewsletter(event)" class="flex">
+                                <input type="email" placeholder="ইমেইল" class="flex-1 p-2 rounded-l-lg text-gray-800 outline-none">
+                                <button type="submit" class="bg-amber-600 px-4 rounded-r-lg hover:bg-amber-700 transition-colors">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="border-t border-teal-800 mt-8 pt-8 text-center text-teal-300">
+                    <p class="bangla-font">© ২০২৪ আনন্দ উৎসব - সমস্ত অধিকার সংরক্ষিত | বাংলাদেশের নিজস্ব আয়োজক</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // ==================== PICNIC PAGE SPECIFIC FUNCTIONS ====================
+        
+        // Live Weather Simulation (Mock)
+        window.addEventListener('load', function() {
+            const temps = ['২৮°C', '৩২°C', '২৫°C', '৩০°C'];
+            const randomTemp = temps[Math.floor(Math.random() * temps.length)];
+            document.getElementById('temperature').textContent = randomTemp;
+        });
+        
+        // Package Selection
+        function selectPicnicPackage(packageType) {
+            const packageNames = {
+                'daylong': 'ডে-লং পিকনিক',
+                'overnight': 'ওভারনাইট ট্যুর',
+                'corporate': 'কর্পোরেট পিকনিক'
+            };
+            
+            const messageDiv = document.getElementById('picnicPackageMessage');
+            messageDiv.innerHTML = `
+                <div class="bg-green-100 text-green-700 p-4 rounded-xl inline-block">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    আপনি ${packageNames[packageType]} প্যাকেজ সিলেক্ট করেছেন। আমাদের টিম খুব শীঘ্রই যোগাযোগ করবে।
+                </div>
+            `;
+            messageDiv.classList.remove('hidden');
+            
+            setTimeout(() => {
+                messageDiv.classList.add('hidden');
+            }, 5000);
+        }
+        
+        // Picnic Menu Filter
+        function filterPicnicMenu(category) {
+            const items = document.querySelectorAll('.menu-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            buttons.forEach(btn => {
+                if(btn.getAttribute('onclick')?.includes(category)) {
+                    btn.classList.add('bg-emerald-600', 'text-white');
+                    btn.classList.remove('bg-gray-200', 'hover:bg-gray-300');
+                } else {
+                    btn.classList.remove('bg-emerald-600', 'text-white');
+                    btn.classList.add('bg-gray-200', 'hover:bg-gray-300');
+                }
+            });
+            
+            items.forEach(item => {
+                if(category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+        
+        // Panta Iliss Game
+        let fishCaught = 0;
+        let gameActive = true;
+        
+        function catchFish() {
+            if(!gameActive) return;
+            
+            // Random chance to catch fish (30%)
+            if(Math.random() < 0.3) {
+                fishCaught++;
+                document.getElementById('fishCount').textContent = fishCaught;
+                
+                // Animate caught fish
+                const fishId = Math.floor(Math.random() * 4) + 1;
+                const fish = document.getElementById(`fish${fishId}`);
+                fish.style.transform = 'scale(1.5)';
+                fish.style.color = '#f59e0b';
+                setTimeout(() => {
+                    fish.style.transform = 'scale(1)';
+                    fish.style.color = '';
+                }, 300);
+                
+                document.getElementById('gameMessage').innerHTML = '🎣 আপনি একটা মাছ ধরেছেন!';
+                
+                // Check for prize
+                if(fishCaught >= 10) {
+                    document.getElementById('prizeMessage').classList.remove('hidden');
+                    gameActive = false;
+                    document.getElementById('gameMessage').innerHTML = '🎉 আপনি জিতেছেন! বিশেষ ছাড়ের জন্য যোগাযোগ করুন।';
+                }
+            } else {
+                document.getElementById('gameMessage').innerHTML = '😞 মাছ ধরতে পারেননি, আবার চেষ্টা করুন!';
+            }
+        }
+        
+        function resetGame() {
+            fishCaught = 0;
+            gameActive = true;
+            document.getElementById('fishCount').textContent = '0';
+            document.getElementById('gameMessage').innerHTML = 'মাছ ধরতে ট্যাঙ্কের ওপর ক্লিক করুন!';
+            document.getElementById('prizeMessage').classList.add('hidden');
+        }
+        
+        // Floating fish animation
+        const style = document.createElement('style');
+        style.textContent = `
+            .floating-fish {
+                position: absolute;
+                animation: swim 3s ease-in-out infinite;
+            }
+            @keyframes swim {
+                0%, 100% { transform: translateY(0px) rotate(0deg); }
+                50% { transform: translateY(-10px) rotate(5deg); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Spot Details
+        function showSpotDetails(spot) {
+            const modal = document.getElementById('destinationModal');
+            const title = document.getElementById('destinationTitle');
+            const content = document.getElementById('destinationContent');
+            
+            const spotData = {
+                'sajek': {
+                    title: 'সাজেক ভ্যালি',
+                    desc: 'রাঙ্গামাটি জেলায় অবস্থিত। সমুদ্রপৃষ্ঠ থেকে ১৮০০ ফুট উচ্চতায়। মেঘের রাজ্য বলা হয়। পাহাড়ের চূড়ায় সূর্যোদয় ও সূর্যাস্ত দেখার অপরূপ দৃশ্য।'
+                },
+                'cox': {
+                    title: 'কক্সবাজার',
+                    desc: 'বিশ্বের দীর্ঘতম সমুদ্র সৈকত। ১২০ কিমি দীর্ঘ। হিমছড়ি, ইনানী, মহেশখালী দ্বীপ ভ্রমণ। সমুদ্রের ঢেউয়ে ভাসা, সী ফুড খাওয়া।'
+                },
+                'sylhet': {
+                    title: 'শ্রীমঙ্গল',
+                    desc: 'চা বাগানের দেশ। লাউয়াছড়া জাতীয় উদ্যান, মাধবপুর হ্রদ, চা বাগানে সকালের হাঁটা। সাতছড়ি জাতীয় উদ্যানেও যেতে পারেন।'
+                },
+                'bandarban': {
+                    title: 'বান্দরবান',
+                    desc: 'পাহাড়ের দেশ। নীলগিরি, চিম্বুক পাহাড়, বগালেক, রিজুক ঝর্ণা। বৌদ্ধ মন্দির ও মারমা সম্প্রদায়ের সংস্কৃতি দেখতে পাবেন।'
+                }
+            };
+            
+            title.textContent = spotData[spot].title;
+            content.textContent = spotData[spot].desc;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        function closeDestinationModal() {
+            document.getElementById('destinationModal').classList.add('hidden');
+        }
+        
+        // Weather-based suggestions
+        function suggestDestination(weather) {
+            const modal = document.getElementById('destinationModal');
+            const title = document.getElementById('destinationTitle');
+            const content = document.getElementById('destinationContent');
+            
+            const weatherData = {
+                'sunny': {
+                    title: 'রোদেলা দিনের জন্য পরামর্শ',
+                    desc: 'কক্সবাজার, সেন্ট মার্টিন, কুয়াকাটা - সমুদ্র সৈকতে যেতে পারেন। সকালে গোসল, দুপুরে ককটেল, বিকালে সৈকতে হাঁটা।'
+                },
+                'rainy': {
+                    title: 'বৃষ্টির দিনের জন্য পরামর্শ',
+                    desc: 'সিলেটের চা বাগান, জাফলং, বিছানাকান্দি - বৃষ্টিতে চা বাগানের সৌন্দর্য বেড়ে যায়। জলপ্রপাত দেখতে পারেন।'
+                },
+                'foggy': {
+                    title: 'কুয়াশার দিনের জন্য পরামর্শ',
+                    desc: 'বান্দরবান, খাগড়াছড়ি, রাঙ্গামাটি - পাহাড়ের চূড়ায় কুয়াশার সকাল অনন্য। নীলগিরি, চিম্বুক যেতে পারেন।'
+                }
+            };
+            
+            title.textContent = weatherData[weather].title;
+            content.textContent = weatherData[weather].desc;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        // Picnic Cost Calculator
+        function calculatePicnicCost() {
+            const people = parseInt(document.getElementById('peopleCount').value) || 20;
+            const picnicType = document.getElementById('picnicTypeCalc').value;
+            const transport = document.getElementById('transportType').value;
+            
+            // Base rates per person
+            let baseRate = 0;
+            switch(picnicType) {
+                case 'daylong': baseRate = 800; break;
+                case 'overnight': baseRate = 2500; break;
+                case 'corporate': baseRate = 1200; break;
+            }
+            
+            // Transport cost per person
+            let transportCost = 0;
+            switch(transport) {
+                case 'nonac': transportCost = 300; break;
+                case 'ac': transportCost = 500; break;
+                case 'micro': transportCost = 400; break;
+                case 'private': transportCost = 600; break;
+            }
+            
+            const total = (baseRate + transportCost) * people;
+            
+            document.getElementById('totalPicnicCost').textContent = total.toLocaleString('bn-BD') + ' টাকা';
+            document.getElementById('picnicCostResult').classList.remove('hidden');
+        }
+        
+        // Game Schedule Modal
+        function showGameSchedule() {
+            document.getElementById('gameScheduleModal').classList.remove('hidden');
+            document.getElementById('gameScheduleModal').classList.add('flex');
+        }
+        
+        function closeGameSchedule() {
+            document.getElementById('gameScheduleModal').classList.add('hidden');
+        }
+        
+        // Picnic Booking Form
+        function handlePicnicBooking(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('picnicName').value;
+            const phone = document.getElementById('picnicPhone').value;
+            const date = document.getElementById('picnicDate').value;
+            
+            if(!/^(01[3-9]\d{8})$/.test(phone)) {
+                showPicnicFormMessage('সঠিক মোবাইল নম্বর দিন (০১*********)', 'error');
+                return;
+            }
+            
+            showPicnicFormMessage('আপনার পিকনিক বুকিংয়ের অনুরোধ পাঠানো হয়েছে। আমরা খুব শীঘ্রই যোগাযোগ করব।', 'success');
+            document.getElementById('picnicBookingForm').reset();
+        }
+        
+        function showPicnicFormMessage(msg, type) {
+            const msgDiv = document.getElementById('picnicFormMessage');
+            msgDiv.textContent = msg;
+            msgDiv.className = `mt-4 p-3 rounded-lg text-center ${type === 'error' ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'}`;
+            msgDiv.classList.remove('hidden');
+            
+            setTimeout(() => {
+                msgDiv.classList.add('hidden');
+            }, 5000);
+        }
+        
+        // Newsletter (reused)
+        window.handleNewsletter = function(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            if(email) {
+                alert('আপডেটের জন্য ধন্যবাদ! আমরা খুব শীঘ্রই যোগাযোগ করব।');
+                event.target.reset();
+            }
+        };
+        
+        // Close modals on outside click
+        document.getElementById('destinationModal')?.addEventListener('click', function(e) {
+            if(e.target === this) closeDestinationModal();
+        });
+        
+        document.getElementById('gameScheduleModal')?.addEventListener('click', function(e) {
+            if(e.target === this) closeGameSchedule();
+        });
+    </script>
+</body>
+</html>

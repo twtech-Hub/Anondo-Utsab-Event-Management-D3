@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>স্মৃতি - আনন্দ উৎসব | আমাদের আয়োজনের ছবি</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lightbox CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css">
+    <!-- Custom Styles -->
+    <style>
+        * {
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+        }
+        .bangla-font {
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .english-font {
+            font-family: 'Poppins', sans-serif;
+        }
+        .album-pattern {
+            background-image: repeating-linear-gradient(45deg, #8b5cf6 0px, #8b5cf6 2px, transparent 2px, transparent 8px);
+        }
+        .photo-frame {
+            border: 8px solid white;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .photo-frame:hover {
+            transform: scale(1.02) rotate(0.5deg);
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.2);
+        }
+        .floating-photo {
+            animation: floatPhoto 6s ease-in-out infinite;
+        }
+        @keyframes floatPhoto {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+        .memory-wall-bg {
+            background: linear-gradient(135deg, #f3e8ff 0%, #fff1f2 50%, #fef9c3 100%);
+        }
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+        .photo-filter {
+            transition: all 0.3s ease;
+        }
+        .active-filter {
+            background-color: #8b5cf6;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-purple-50/30">
+
+    <!-- Floating Boi Mela Navigation (Same as Homepage) -->
+    <nav class="fixed top-1/2 -translate-y-1/2 left-4 z-50 hidden lg:block">
+        <div class="bg-white/90 backdrop-blur-sm rounded-2xl chatai-shadow p-3 border-2 border-amber-600/30">
+            <ul class="space-y-4">
+                <li><a href="index.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center" title="বাড়ি"><i class="fas fa-home text-teal-600 text-xl"></i></a></li>
+                <li><a href="biye.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center" title="বিয়ে"><i class="fas fa-heart text-rose-600 text-xl"></i></a></li>
+                <li><a href="picnic.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center" title="পিকনিক"><i class="fas fa-tree text-emerald-600 text-xl"></i></a></li>
+                <li><a href="khatna-annaprashon.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center" title="ধর্মীয়"><i class="fas fa-child text-orange-600 text-xl"></i></a></li>
+                <li><a href="boishakhi.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center" title="বৈশাখী"><i class="fas fa-drum text-red-600 text-xl"></i></a></li>
+                <li><a href="gallery.html" class="block p-3 bg-purple-600 text-white rounded-xl hover:bg-purple-700 transition-all text-center" title="গ্যালারি"><i class="fas fa-camera text-xl"></i></a></li>
+                <li><a href="contact.html" class="block p-3 hover:bg-amber-100 rounded-xl transition-all text-center group" title="যোগাযোগ"><i class="fas fa-phone text-blue-600 group-hover:text-blue-700 text-xl"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-t-4 border-purple-600 chatai-shadow">
+        <div class="flex justify-around items-center p-2">
+            <a href="index.html" class="flex flex-col items-center p-2 text-teal-600"><i class="fas fa-home text-xl"></i><span class="text-xs">বাড়ি</span></a>
+            <a href="biye.html" class="flex flex-col items-center p-2 text-rose-600"><i class="fas fa-heart text-xl"></i><span class="text-xs">বিয়ে</span></a>
+            <a href="picnic.html" class="flex flex-col items-center p-2 text-emerald-600"><i class="fas fa-tree text-xl"></i><span class="text-xs">পিকনিক</span></a>
+            <a href="khatna-annaprashon.html" class="flex flex-col items-center p-2 text-orange-600"><i class="fas fa-child text-xl"></i><span class="text-xs">ধর্মীয়</span></a>
+            <a href="boishakhi.html" class="flex flex-col items-center p-2 text-red-600"><i class="fas fa-drum text-xl"></i><span class="text-xs">বৈশাখী</span></a>
+            <a href="gallery.html" class="flex flex-col items-center p-2 text-purple-600"><i class="fas fa-camera text-xl"></i><span class="text-xs">গ্যালারি</span></a>
+            <a href="contact.html" class="flex flex-col items-center p-2 text-blue-600"><i class="fas fa-phone text-xl"></i><span class="text-xs">যোগাযোগ</span></a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="pb-20 lg:pb-0">
+
+        <!-- Section 1: Gallery Gateway (Hero) -->
+        <header class="relative min-h-[60vh] flex items-center justify-center overflow-hidden memory-wall-bg">
+            <!-- Floating Photo Frames -->
+            <div class="absolute top-20 left-10 floating-photo">
+                <div class="w-24 h-24 bg-white/30 backdrop-blur-sm rounded-2xl rotate-6 border-4 border-white/50 flex items-center justify-center">
+                    <i class="fas fa-camera text-5xl text-white/70"></i>
+                </div>
+            </div>
+            <div class="absolute bottom-20 right-10 floating-photo" style="animation-delay: 1s;">
+                <div class="w-32 h-32 bg-white/30 backdrop-blur-sm rounded-2xl -rotate-3 border-4 border-white/50 flex items-center justify-center">
+                    <i class="fas fa-images text-6xl text-white/70"></i>
+                </div>
+            </div>
+            <div class="absolute top-40 right-1/4 floating-photo" style="animation-delay: 2s;">
+                <div class="w-20 h-20 bg-white/30 backdrop-blur-sm rounded-2xl rotate-12 border-4 border-white/50 flex items-center justify-center">
+                    <i class="fas fa-heart text-4xl text-white/70"></i>
+                </div>
+            </div>
+            
+            <div class="container mx-auto px-4 text-center relative z-10">
+                <div class="bg-white/80 backdrop-blur-md p-8 md:p-12 rounded-3xl border-4 border-white/70 max-w-4xl mx-auto">
+                    <h1 class="text-5xl md:text-7xl font-bold text-purple-800 mb-4 bangla-font">স্মৃতি</h1>
+                    <p class="text-2xl md:text-3xl text-amber-700 mb-6 bangla-font">আমাদের আয়োজনের মemory wall</p>
+                    <div class="w-24 h-1 bg-purple-600 mx-auto mb-8 album-pattern"></div>
+                    <p class="text-lg md:text-xl text-gray-700 mb-8 max-w-2xl mx-auto bangla-font">হাজারো স্মৃতি, অসংখ্য আনন্দের মুহূর্ত। বিয়ে, পিকনিক, ধর্মীয় অনুষ্ঠান, বৈশাখী মেলা - সব আয়োজনের ছবি এক ঠিকানায়।</p>
+                    
+                    <!-- Memory Counter -->
+                    <div class="grid grid-cols-3 gap-4 max-w-md mx-auto">
+                        <div class="bg-purple-100 p-3 rounded-xl">
+                            <div class="text-2xl font-bold text-purple-700" id="totalPhotos">৫০০+</div>
+                            <div class="text-xs bangla-font">ছবি</div>
+                        </div>
+                        <div class="bg-amber-100 p-3 rounded-xl">
+                            <div class="text-2xl font-bold text-amber-700" id="totalEvents">১০০+</div>
+                            <div class="text-xs bangla-font">আয়োজন</div>
+                        </div>
+                        <div class="bg-rose-100 p-3 rounded-xl">
+                            <div class="text-2xl font-bold text-rose-700" id="happyClients">১০০০+</div>
+                            <div class="text-xs bangla-font">খুশি গ্রাহক</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Section 2: Category Filter -->
+        <section class="py-8 bg-white sticky top-0 z-40 shadow-md">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-wrap justify-center gap-2 md:gap-4">
+                    <button onclick="filterGallery('all')" class="filter-btn active-filter px-4 md:px-6 py-2 rounded-full text-sm md:text-base bangla-font transition-all" data-filter="all">সবগুলো</button>
+                    <button onclick="filterGallery('wedding')" class="filter-btn bg-gray-200 hover:bg-gray-300 px-4 md:px-6 py-2 rounded-full text-sm md:text-base bangla-font transition-all" data-filter="wedding">বিয়ে</button>
+                    <button onclick="filterGallery('picnic')" class="filter-btn bg-gray-200 hover:bg-gray-300 px-4 md:px-6 py-2 rounded-full text-sm md:text-base bangla-font transition-all" data-filter="picnic">পিকনিক</button>
+                    <button onclick="filterGallery('religious')" class="filter-btn bg-gray-200 hover:bg-gray-300 px-4 md:px-6 py-2 rounded-full text-sm md:text-base bangla-font transition-all" data-filter="religious">ধর্মীয়</button>
+                    <button onclick="filterGallery('festival')" class="filter-btn bg-gray-200 hover:bg-gray-300 px-4 md:px-6 py-2 rounded-full text-sm md:text-base bangla-font transition-all" data-filter="festival">বৈশাখী/উৎসব</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Photo Filters (Color Effects) -->
+        <section class="py-8 bg-purple-50/50">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <span class="font-bold text-purple-800 bangla-font">ফটো ফিল্টার:</span>
+                    <button onclick="applyPhotoFilter('none')" class="filter-photo bg-white px-4 py-2 rounded-full shadow hover:shadow-md transition-all" data-filter="none">অরিজিনাল</button>
+                    <button onclick="applyPhotoFilter('sepia')" class="filter-photo bg-white px-4 py-2 rounded-full shadow hover:shadow-md transition-all" data-filter="sepia">সেপিয়া</button>
+                    <button onclick="applyPhotoFilter('grayscale')" class="filter-photo bg-white px-4 py-2 rounded-full shadow hover:shadow-md transition-all" data-filter="grayscale">সাদা-কালো</button>
+                    <button onclick="applyPhotoFilter('warm')" class="filter-photo bg-white px-4 py-2 rounded-full shadow hover:shadow-md transition-all" data-filter="warm">উষ্ণ</button>
+                    <button onclick="applyPhotoFilter('cool')" class="filter-photo bg-white px-4 py-2 rounded-full shadow hover:shadow-md transition-all" data-filter="cool">ঠান্ডা</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Featured Memory of the Month -->
+        <section class="py-12 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl md:text-3xl font-bold text-center text-purple-800 mb-6 bangla-font">এই মাসের সেরা স্মৃতি <i class="fas fa-crown text-amber-500"></i></h2>
+                
+                <div class="max-w-4xl mx-auto bg-gradient-to-r from-purple-600 to-amber-600 p-1 rounded-3xl">
+                    <div class="bg-white p-6 rounded-3xl flex flex-col md:flex-row gap-6">
+                        <div class="md:w-1/2">
+                            <a href="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1000" data-lightbox="featured" data-title="রাজকীয় বাঙালি বিয়ে - গাজীপুর">
+                                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1000" alt="Featured Wedding" class="w-full h-64 object-cover rounded-2xl photo-frame">
+                            </a>
+                        </div>
+                        <div class="md:w-1/2 flex flex-col justify-center">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm bangla-font">বিয়ে</span>
+                                <span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-sm bangla-font">গাজীপুর</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-purple-800 mb-2 bangla-font">রাজকীয় বাঙালি বিয়ে</h3>
+                            <p class="text-gray-600 mb-4 bangla-font">নিশাত ও রাফসানের বিয়ের আয়োজন। গায়ে হলুদ থেকে বউভাত পর্যন্ত সবকিছু ছিল অসাধারণ। ৫০০+ অতিথি এই অনুষ্ঠানে অংশ নেন।</p>
+                            <div class="flex items-center gap-4 text-sm text-gray-500">
+                                <span><i class="far fa-heart text-rose-600"></i> ২৫০ লাইক</span>
+                                <span><i class="far fa-comment"></i> ৪৫ মন্তব্য</span>
+                                <span><i class="far fa-calendar"></i> ১৫ জানু, ২০২৪</span>
+                            </div>
+                            <button onclick="likePhoto('featured')" class="mt-4 bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-full self-start bangla-font">
+                                <i class="far fa-heart mr-2"></i>লাইক দিন
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Wedding Gallery -->
+        <section id="wedding-gallery" class="py-12 bg-purple-50/30 gallery-section" data-category="wedding">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl md:text-3xl font-bold text-center text-rose-700 mb-8 bangla-font">বিয়ের ছবি <i class="fas fa-heart text-rose-600"></i></h2>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Wedding Photo 1 -->
+                    <div class="gallery-item relative group" data-category="wedding">
+                        <a href="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1000" data-lightbox="wedding" data-title="বাঙালি বিয়ে - ঢাকা">
+                            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600" alt="Wedding" class="w-full h-64 object-cover rounded-2xl photo-frame">
+                        </a>
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 text-white p-3 rounded-xl opacity-0 group-hover:opacity-100 transition-all">
+                            <p class="text-sm bangla-font">বাঙালি বিয়ে - ঢাকা</p>
+                            <div class="flex justify-between mt-1 text-xs">
+                                <span><i class="far fa-heart"></i> <span class="like-count">১২৪</span></span>
+                                <button onclick="likePhoto(this)" class="hover:text-rose-400"><i class="far fa-thumbs-up"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Wedding Photo 2 -->
+                    <div class="gallery-item relative group" data-category="wedding">
+                        <a href="https://images.unsplash.com/photo-1583939003579-730e1918ee0a?q=80&w=1000" data-lightbox="wedding" data-title="গায়ে হলুদ - চট্টগ্রাম">
+                            <img src="https://images.unsplash.com/photo-1583939003579-730e1918ee0a?q=80&w=600" alt="Gaye Holud" class="w-full h-64 object-cover rounded-2xl photo-frame">
+                        </a>
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 text-white p-3 rounded-xl opacity-0 group-hover:opacity-100 transition-all">
+                            <p class="text-sm bangla-font">গায়ে হলুদ - চট্টগ্রাম</p>
+                            <div class="flex justify-between mt-1 text-xs">
+                                <span><i class="far fa-heart"></i> <span class="like-count">৯৮</span></span>
+                                <button onclick="likePhoto(this)" class="hover:text-rose-400"><i class="far fa-thumbs-up"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Wedding Photo 3 -->
+                    <div class="gallery-item relative group" data-category="wedding">
+                        <a href="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1000" data-lightbox="wedding" data-title="বউভাত - সিলেট">
+                            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=600" alt="Bou Bhat" class="w-full h-64 object-cover rounded-2xl photo-frame">
+                        </a>
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 text-white p-3 rounded-xl opacity-0 group-hover:opacity-100 transition-all">
+                            <p class="text-sm bangla-font">বউভাত - সিলেট</p>
+                            <div class="flex justify-between mt-1 text-xs">
+                                <span><i class="far fa-heart"></i> <span class="like-count">১৫৬</span></span>
+                                <button onclick="likePhoto(this)" class="hover:text-rose-400"><i class="far fa-thumbs-up"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Wedding Photo 4 -->
+                    <div class="gallery-item relative group" data-category="wedding">
+                        <a href="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?q=80&w=1000" data-lightbox="wedding" data-title="বিয়ের মন্ডপ - রাজশাহী">
+                            <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?q=80&w=600" alt="Wedding Mandap" class="w-full h-64 object-cover rounded-2xl photo-frame">
+                        </a>
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 text-white p-3 rounded-xl opacity-0 group-hover:opacity-100 transition-all">
+                            <p class="text-sm bangla-font">বিয়ের মন্ডপ - রাজশাহী</p>
+                            <div class="flex justify-between mt-1 text-xs">
+                                <span><i class="far fa-heart"></i> <span class="like-count">৮৭</span></span>
+                                <button onclick="likePhoto(this)" class="hover:text-rose-400"><i class="far fa-thumbs-up"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Wedding Photo 5 -->
+                    <div class="gallery-item relative group" data-category="wedding">
+                        <a href="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=1000" data-lightbox="wedding" data-title="ওয়েডিং ডে - কুমিল্লা">
+                            <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=600" alt="Wedding Day" class="w-full h-64 object-cover rounded-2xl photo-frame">
+                        </a>
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 text-white p-3 rounded-xl opacity-0 group-hover:opacity-100 transition-all">
+                            <p class="text-sm bangla-font">ওয়েডিং ডে - কুমিল্লা</p>
+                            <div class="flex justify-between mt-1 text-xs">
+                                <span><i class="far fa-heart"></i> <span class="like-count">১১২</span></span>
+                                <button onclick="likePhoto(this)" class="hover:text-rose-400"><i class="far fa-thumbs-up"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Wedding Photo 6 -->
+                    <div class="gallery-item relative group" data-category="wedding">
+                        <a href="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=1000" data-lightbox="wedding" data-title="রিসেপশন - খুলনা">
+                            <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=600" alt="Reception" class="w-full h-64 object-cover rounded-2xl photo-frame">
+                        </a>
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 text-white p-3 rounded-xl opacity-0 group-hover:opacity-100 transition-all">
+                            <p class="text-sm bangla-font">রিসেপশন - খুলনা</p>
+                            <div class="flex justify-between mt-1 text-xs">
+                                <span><i class="far fa-heart"></i> <span class="like-count">১৪৩</span></span>
+                                <button onclick="likePhoto(this)" class="hover:text-rose-400"><i class="far fa-thumbs-up"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Picnic Gallery -->
+        <section id="picnic-gallery" class="py-12 bg-emerald-50/30 gallery-section" data-category="picnic">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl md:text-3xl font-bold text-center text-emerald-700 mb-8 bangla-font">পিকনিকের ছবি <i class="fas fa-tree text-emerald-600"></i></h2>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Picnic Photo 1 -->
+                    <div class="gallery-item relative group" data-category="picnic">
+                        <a href="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?q=80&w=1000" data-lightbox="picnic" data-title="সাজেক ভ্যালি পিকনিক">
+                            <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?q=80&w=600" alt="Sajek Picnic" class="w-full h-64 object-cover rounded-2xl photo-frame">
+                        </a>
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 text-white p-3 rounded-xl opacity-0 group-hover:opacity-100 transition-all">
+                            <p class="text-sm bangla-font">সাজেক ভ্যালি পিকনিক</p>
+                            <div class="flex justify-between mt-1 text-xs">
+                                <span><i class="far fa-heart"></i> <span class="like-count">২১০</span></span>
+                                <button onclick="likePhoto(this)" class="hover:text-rose-400"><i class="far fa-thumbs-up"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Picnic Photo 2 -->
+                    <div class="gallery-item relative group" data-category="picnic">
+                        <a href="https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1000" data-lightbox="picnic" data-title="কক্সবাজার সমুদ্র সৈকত">
+                            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=600" alt="Cox's Bazar" class="w-full h-64 object-cover rounded-2xl photo-frame">
+                        </a>
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 text-white p-3 rounded-xl opacity-0 group-hover:opacity-100 transition-all">
+                            <p class="text-sm bangla-font">কক্সবাজার সমুদ্র সৈকত</p>
+                            <div class="flex justify-between mt-1 text-xs">
+                                <span><i class="far fa-heart"></i> <span class="like-count">১৮৭</span></span>
+                                <button onclick="likePhoto(this)" class="hover:text-rose-400"><i class="far fa-thumbs-up"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Picnic Photo 3 -->
+                    <div class="gallery-item relative group" data-category="picnic">
+                        <a href="https://images.unsplash.com/photo-1563911892437-1feda0179e1b?q=80&w=1000" data-lightbox="picnic" data-title="শ্রীমঙ্গল চা বাগান">
+                            <img src="https://images.unsplash.com/photo-1563911892437-1feda0179e1b?q=80&w=600" alt="Srimangal" class="w-full h-64 object-cover rounded-2xl photo-frame">
+                        </a>
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 text-white p-3 rounded-xl opacity-0 group-hover:opacity-100 transition-all">
+                            <p class="text-sm bangla-font">শ্রীমঙ্গল চা বাগান</p>
+                            <div class="flex justify-between mt-1 text-xs">
+                                <span><i class="far fa-heart"></i> <span class="like-count">১৫৬</span></span>
+                                <button onclick="likePhoto(this)" class="hover:text-rose-400"><i class="far fa-thumbs-up"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Picnic Photo 4 -->
+                    <div class="gallery-item relative group" data-category="picnic">
+                        <a href="https://images.unsplash.com/photo-1589793900147-1d8c6c9b3f1d?q=80&w=1000" data-lightbox="picnic" data-title="বান্দরবান নীলগিরি">
+                            <img src="https://images.unsplash.com/photo-1589793900147-1d8c6c9b3f1d?q=80&w=600" alt="Bandarban" class="w-full h-64 object-cover rounded-2xl photo-frame">
+                        </a>
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 text-white p-3 rounded-xl opacity-0 group-hover:opacity-100 transition-all">
+                            <p class="text-sm bangla-font">বান্দরবান নীলগিরি</p>
+                            <div class="flex justify-between mt-1 text-xs">
+                                <span><i class="far fa-heart"></i> <span class="like-count">১৩৪</span></span>
+                                <button onclick="likePhoto(this)" class="hover:text-rose-400"><i class="far fa-thumbs-up"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Picnic Photo 5 -->
+                    <div class="gallery-item relative group" data-category="picnic">
+                        <a href="https://images.unsplash.com/photo-1507120878965-54b2d3939100?q=80&w=1000" data-lightbox="picnic" data-title="সেন্ট মার্টিন দ্বীপ">
+                            <img src="https://images.unsplash.com/photo-1507120878965-54b2d3939100?q=80&w=600" alt="Saint Martin" class="w-full h-64 object-cover rounded-2xl photo-frame">
+                        </a>
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 text-white p-3 rounded-xl opacity-0 group-hover:opacity-100 transition-all">
+                            <p class="text-sm bangla-font">সেন্ট মার্টিন দ্বীপ</p>
+                            <div class="flex justify-between mt-1 text-xs">
+                                <span><i class="far fa-heart"></i> <span class="like-count">২০৫</span></span>
+                                <button onclick="likePhoto(this)" class="hover:text-rose-400"><i class="far fa-thumbs-up"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Picnic Photo 6 -->
+                    <div class="gallery-item relative group" data-category="picnic">
+                        <a href="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=1000" data-lightbox="picnic" data-title="রাতারগুল সোয়াম্প ফরেস্ট">
+                            <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=600" alt="Ratangul" class="w-full h-64 object-cover rounded-2xl photo-frame">
+                        </a>
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 text-white p-3 rounded-xl opacity-0 group-hover:opacity-100 transition-all">
+                            <p class="text-sm bangla-font">রাতারগুল সোয়াম্প ফরেস্ট</p>
+                            <div class="flex justify-between mt-1 text-xs">
+                                <span><i class="far fa-heart"></i> <span class="like-count">৯৮</span></span>
+                                <button onclick="likePhoto(this)" class="hover:text-rose-400"><i class="far fa-thumbs-up"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Religious Ceremony Gallery -->
+        <section id="religious-gallery" class="py-12 bg-orange-50/30 gallery-section" data-category="religious">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl md:text-3xl font-bold text-center text-orange-700 mb-8 bangla-font">ধর্মীয় অনুষ্ঠানের ছবি <i class="fas fa-child text-orange-600"></i></h2>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Religious Photo 1 -->
+                    <div class="gallery-item relative group" data-category="religious">
+                        <a href="https://images.unsplash.com/photo-1591085686350-798c0f9faa7f?q=80&w=1000" data-lightbox="religious" data-title="অন্নপ্রাশন - ঢাকা">
+                            <img src="https://images.unsplash.com/photo-1591085686350-798c0f9faa7f?q=80&w=600" alt="Annaprashon" class="w-full h-64 object-cover rounded-2xl photo-frame">
+                        </a>
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 text-white p-3 rounded-xl opacity-0 group-hover:opacity-100 transition-all">
+                            <p class="text-sm bangla-font">অন্নপ্রাশন - ঢাকা</p>
+                            <div class="flex justify-between mt-1 text-xs">
+                                <span><i class="far fa-heart"></i> <span class="like-count">১৬৭</span></span>
+                                <button onclick="likePhoto(this)" class="hover:text-rose-400"><i class="far fa-thumbs-up"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Religious Photo 2 -->
+                    <div class="gallery-item relative group" data-category="religious">
+                        <a href="https://images.unsplash.com/photo-1635129204420-6d52c7b8d5a9?q=80&w=1000" data-lightbox="religious" data-title="খাতনা অনুষ্ঠান - চট্টগ্রাম">
+                            <img src="https://images.unsplash.com/photo-1635129204420-6d52c7b8d5a9?q=80&w=600" alt="Khatna" class="w-full h-64 object-cover rounded-2xl photo-frame">
+                        </a>
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 text-white p-3 rounded-xl opacity-0 group-hover:opacity-100 transition-all">
+                            <p class="text-sm bangla-font">খাতনা অনুষ্ঠান - চট্টগ্রাম</p>
+                            <div class="flex justify-between mt-1 text-xs">
+                                <span><i class="far fa-heart"></i> <span class="like-count">১২৩</span></span>
+                                <button onclick="likePhoto(this)" class="hover:text-rose-400"><i class="far fa-thumbs-up"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Religious Photo 3 -->
+                    <div class="gallery-item relative group" data-category="religious">
+                        <a href="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=1000" data-lightbox="religious" data-title="আকিকা - রাজশাহী">
+                            <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=600" alt="Akika" class="w-full h-64 object-cover rounded-2xl photo-frame">
+                        </a>
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 text-white p-3 rounded-xl opacity-0 group-hover:opacity-100 transition-all">
+                            <p class="text-sm bangla-font">আকিকা - রাজশাহী</p>
+                            <div class="flex justify-between mt-1 text-xs">
+                                <span><i class="far fa-heart"></i> <span class="like-count">৮৯</span></span>
+                                <button onclick="likePhoto(this)" class="hover:text-rose-400"><i class="far fa-thumbs-up"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Religious Photo 4 -->
+                    <div class="gallery-item relative group" data-category="religious">
+                        <a href="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=1000" data-lightbox="religious" data-title="নামকরণ - খুলনা">
+                            <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=600" alt="Naming Ceremony" class="w-full h-64 object-cover rounded-2xl photo-frame">
+                        </a>
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 text-white p-3 rounded-xl opacity-0 group-hover:opacity-100 transition-all">
+                            <p class="text-sm bangla-font">নামকরণ - খুলনা</p>
+                            <div class="flex justify-between mt-1 text-xs">
+                                <span><i class="far fa-heart"></i> <span class="like-count">৭৬</span></span>
+                                <button onclick="likePhoto(this)" class="hover:text-rose-400"><i class="far fa-thumbs-up"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Religious Photo 5 -->
+                    <div class="gallery-item relative group" data-category="religious">
+                        <a href="https://images.unsplash.com/photo-1591604021695-0c69b7c05981?q=80&w=1000" data-lightbox="religious" data-title="হিন্দু অন্নপ্রাশন - বরিশাল">
+                            <img src="https://images.unsplash.com/photo-1591604021695-0c69b7c05981?q=80&w=600" alt="Hindu Annaprashon" class="w-full h-64 object-cover rounded-2xl photo-frame">
+                        </a>
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 text-white p-3 rounded-xl opacity-0 group-hover:opacity-100 transition-all">
+                            <p class="text-sm bangla-font">হিন্দু অন্নপ্রাশন - বরিশাল</p>
+                            <div class="flex justify-between mt-1 text-xs">
+                                <span><i class="far fa-heart"></i> <span class="like-count">১০৪</span></span>
+                                <button onclick="likePhoto(this)" class="hover:text-rose-400"><i class="far fa-thumbs-up"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Religious Photo 6 -->
+                    <div class="gallery-item relative group" data-category="religious">
+                        <a href="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?q=80&w=1000" data-lightbox="religious" data-title="দোয়া মাহফিল - সিলেট">
+                            <img src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?q=80&w=600" alt="Dua Mahfil" class="w-full h-64 object-cover rounded-2xl photo-frame">
+                        </a>
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 text-white p-3 rounded-xl opacity-0 group-hover:opacity-100 transition-all">
+                            <p class="text-sm bangla-font">দোয়া মাহফিল - সিলেট</p>
+                            <div class="flex justify-between mt-1 text-xs">
+                                <span><i class="far fa-heart"></i> <span class="like-count">১৪৫</span></span>
+                                <button onclick="likePhoto(this)" class="hover:text-rose-400"><i class="far fa-thumbs-up"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Festival Gallery -->
+        <section id="festival-gallery" class="py-12 bg-red-50/30 gallery-section" data-category="festival">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl md:text-3xl font-bold text-center text-red-700 mb-8 bangla-font">বৈশাখী ও উৎসবের ছবি <i class="fas fa-drum text-red-600"></i></h2>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Festival Photo 1 -->
+                    <div class="gallery-item relative group" data-category="festival">
+                        <a href="https://images.unsplash.com/photo-1558383331-5203a718b5fe?q=80&w=1000" data-lightbox="festival" data-title="পহেলা বৈশাখ - ঢাকা বিশ্ববিদ্যালয়">
+                            <img src="https://images.unsplash.com/photo-1558383331-5203a718b5fe?q=80&w=600" alt="Pohela Boishakh" class="w-full h-64 object-cover rounded-2xl photo-frame">
+                        </a>
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 text-white p-3 rounded-xl opacity-0 group-hover:opacity-100 transition-all">
+                            <p class="text-sm bangla-font">পহেলা বৈশাখ - ঢাকা বিশ্ববিদ্যালয়</p>
+                            <div class="flex justify-between mt-1 text-xs">
+                                <span><i class="far fa-heart"></i> <span class="like-count">৩১২</span></span>
+                                <button onclick="likePhoto(this)" class="hover:text-rose-400"><i class="far fa-thumbs-up"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Festival Photo 2 -->
+                    <div class="gallery-item relative group" data-category="festival">
+                        <a href="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1000" data-lightbox="festival" data-title="মঙ্গল শোভাযাত্রা">
+                            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=600" alt="Mangal Shobhajatra" class="w-full h-64 object-cover rounded-2xl photo-frame">
+                        </a>
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 text-white p-3 rounded-xl opacity-0 group-hover:opacity-100 transition-all">
+                            <p class="text-sm bangla-font">মঙ্গল শোভাযাত্রা</p>
+                            <div class="flex justify-between mt-1 text-xs">
+                                <span><i class="far fa-heart"></i> <span class="like-count">২৮৭</span></span>
+                                <button onclick="likePhoto(this)" class="hover:text-rose-400"><i class="far fa-thumbs-up"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Festival Photo 3 -->
+                    <div class="gallery-item relative group" data-category="festival">
+                        <a href="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?q=80&w=1000" data-lightbox="festival" data-title="বৈশাখী মেলা">
+                            <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?q=80&w=600" alt="Boishakhi Mela" class="w-full h-64 object-cover rounded-2xl photo-frame">
+                        </a>
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 text-white p-3 rounded-xl opacity-0 group-hover:opacity-100 transition-all">
+                            <p class="text-sm bangla-font">বৈশাখী মেলা</p>
+                            <div class="flex justify-between mt-1 text-xs">
+                                <span><i class="far fa-heart"></i> <span class="like-count">১৯৮</span></span>
+                                <button onclick="likePhoto(this)" class="hover:text-rose-400"><i class="far fa-thumbs-up"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Festival Photo 4 -->
+                    <div class="gallery-item relative group" data-category="festival">
+                        <a href="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1000" data-lightbox="festival" data-title="বসন্ত উৎসব">
+                            <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=600" alt="Basanta Utsab" class="w-full h-64 object-cover rounded-2xl photo-frame">
+                        </a>
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 text-white p-3 rounded-xl opacity-0 group-hover:opacity-100 transition-all">
+                            <p class="text-sm bangla-font">বসন্ত উৎসব</p>
+                            <div class="flex justify-between mt-1 text-xs">
+                                <span><i class="far fa-heart"></i> <span class="like-count">১৭৬</span></span>
+                                <button onclick="likePhoto(this)" class="hover:text-rose-400"><i class="far fa-thumbs-up"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Festival Photo 5 -->
+                    <div class="gallery-item relative group" data-category="festival">
+                        <a href="https://images.unsplash.com/photo-1544928147-79a2dbc1f389?q=80&w=1000" data-lightbox="festival" data-title="চৈত্র সংক্রান্তি">
+                            <img src="https://images.unsplash.com/photo-1544928147-79a2dbc1f389?q=80&w=600" alt="Chaitra Sankranti" class="w-full h-64 object-cover rounded-2xl photo-frame">
+                        </a>
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 text-white p-3 rounded-xl opacity-0 group-hover:opacity-100 transition-all">
+                            <p class="text-sm bangla-font">চৈত্র সংক্রান্তি</p>
+                            <div class="flex justify-between mt-1 text-xs">
+                                <span><i class="far fa-heart"></i> <span class="like-count">১২৩</span></span>
+                                <button onclick="likePhoto(this)" class="hover:text-rose-400"><i class="far fa-thumbs-up"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Festival Photo 6 -->
+                    <div class="gallery-item relative group" data-category="festival">
+                        <a href="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?q=80&w=1000" data-lightbox="festival" data-title="নবান্ন উৎসব">
+                            <img src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?q=80&w=600" alt="Nabanna" class="w-full h-64 object-cover rounded-2xl photo-frame">
+                        </a>
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 text-white p-3 rounded-xl opacity-0 group-hover:opacity-100 transition-all">
+                            <p class="text-sm bangla-font">নবান্ন উৎসব</p>
+                            <div class="flex justify-between mt-1 text-xs">
+                                <span><i class="far fa-heart"></i> <span class="like-count">১৫৪</span></span>
+                                <button onclick="likePhoto(this)" class="hover:text-rose-400"><i class="far fa-thumbs-up"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 9: Memory Wall - Polaroid Style -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl md:text-3xl font-bold text-center text-purple-800 mb-8 bangla-font">মেমরি ওয়াল <i class="fas fa-camera-retro text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">পোলারয়েড স্টাইলে সাজানো স্মৃতি</p>
+                
+                <div class="flex flex-wrap justify-center gap-6">
+                    <!-- Polaroid 1 -->
+                    <div class="bg-white p-3 pb-8 rounded-lg shadow-xl rotate-[-2deg] hover:rotate-0 transition-all w-48">
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=400" alt="Memory" class="w-full h-40 object-cover">
+                        <p class="text-center mt-2 text-sm bangla-font">বিয়ে, ঢাকা</p>
+                    </div>
+                    
+                    <!-- Polaroid 2 -->
+                    <div class="bg-white p-3 pb-8 rounded-lg shadow-xl rotate-[3deg] hover:rotate-0 transition-all w-48">
+                        <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?q=80&w=400" alt="Memory" class="w-full h-40 object-cover">
+                        <p class="text-center mt-2 text-sm bangla-font">পিকনিক, সাজেক</p>
+                    </div>
+                    
+                    <!-- Polaroid 3 -->
+                    <div class="bg-white p-3 pb-8 rounded-lg shadow-xl rotate-[-1deg] hover:rotate-0 transition-all w-48">
+                        <img src="https://images.unsplash.com/photo-1591085686350-798c0f9faa7f?q=80&w=400" alt="Memory" class="w-full h-40 object-cover">
+                        <p class="text-center mt-2 text-sm bangla-font">অন্নপ্রাশন</p>
+                    </div>
+                    
+                    <!-- Polaroid 4 -->
+                    <div class="bg-white p-3 pb-8 rounded-lg shadow-xl rotate-[2deg] hover:rotate-0 transition-all w-48">
+                        <img src="https://images.unsplash.com/photo-1558383331-5203a718b5fe?q=80&w=400" alt="Memory" class="w-full h-40 object-cover">
+                        <p class="text-center mt-2 text-sm bangla-font">বৈশাখী মেলা</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 10: Video Memories -->
+        <section class="py-16 bg-purple-50/50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl md:text-3xl font-bold text-center text-purple-800 mb-4 bangla-font">ভিডিও স্মৃতি <i class="fas fa-video text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">আমাদের আয়োজনের ভিডিও মুহূর্ত</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+                    <!-- Video 1 -->
+                    <div class="bg-white p-4 rounded-2xl shadow-lg">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600" alt="Video Thumb" class="w-full h-48 object-cover rounded-xl">
+                            <div class="absolute inset-0 bg-black/40 flex items-center justify-center rounded-xl">
+                                <i class="fas fa-play-circle text-6xl text-white/80 hover:text-white cursor-pointer" onclick="playVideo('wedding')"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-bold mt-3 bangla-font">বিয়ের মূহুর্ত - গাজীপুর</h3>
+                        <p class="text-sm text-gray-600 bangla-font">২:৩৪ মিনিট | ১২৪ বার দেখা</p>
+                    </div>
+                    
+                    <!-- Video 2 -->
+                    <div class="bg-white p-4 rounded-2xl shadow-lg">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?q=80&w=600" alt="Video Thumb" class="w-full h-48 object-cover rounded-xl">
+                            <div class="absolute inset-0 bg-black/40 flex items-center justify-center rounded-xl">
+                                <i class="fas fa-play-circle text-6xl text-white/80 hover:text-white cursor-pointer" onclick="playVideo('picnic')"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-bold mt-3 bangla-font">সাজেক ভ্যালি পিকনিক</h3>
+                        <p class="text-sm text-gray-600 bangla-font">৩:১৫ মিনিট | ২৫৬ বার দেখা</p>
+                    </div>
+                </div>
+                
+                <!-- Video Modal -->
+                <div id="videoModal" class="fixed inset-0 bg-black/90 hidden items-center justify-center z-50">
+                    <div class="relative max-w-3xl w-full">
+                        <button onclick="closeVideoModal()" class="absolute -top-10 right-0 text-white text-2xl"><i class="fas fa-times"></i></button>
+                        <div class="bg-black aspect-video flex items-center justify-center">
+                            <p class="text-white bangla-font">ভিডিও প্লেয়ার (ডেমো মোড)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 11: Client Upload Section -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl md:text-3xl font-bold text-center text-purple-800 mb-4 bangla-font">আপনার স্মৃতি শেয়ার করুন <i class="fas fa-cloud-upload-alt text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">আমাদের আয়োজনের ছবি আপলোড করুন</p>
+                
+                <div class="max-w-md mx-auto bg-purple-50 p-8 rounded-3xl shadow-xl">
+                    <form id="uploadForm" onsubmit="handleUpload(event)">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-purple-700 font-bold mb-2 bangla-font">আপনার নাম</label>
+                                <input type="text" id="uploaderName" required class="w-full p-3 rounded-xl border-2 border-purple-200 focus:border-purple-600 outline-none bangla-font">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-purple-700 font-bold mb-2 bangla-font">ইভেন্টের ধরণ</label>
+                                <select id="uploadEventType" required class="w-full p-3 rounded-xl border-2 border-purple-200 focus:border-purple-600 outline-none bangla-font">
+                                    <option value="wedding">বিয়ে</option>
+                                    <option value="picnic">পিকনিক</option>
+                                    <option value="religious">ধর্মীয় অনুষ্ঠান</option>
+                                    <option value="festival">বৈশাখী/উৎসব</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-purple-700 font-bold mb-2 bangla-font">ছবি সিলেক্ট করুন</label>
+                                <input type="file" id="photoUpload" accept="image/*" required class="w-full p-3 rounded-xl border-2 border-purple-200 focus:border-purple-600 outline-none">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-purple-700 font-bold mb-2 bangla-font">ক্যাপশন</label>
+                                <input type="text" id="uploadCaption" placeholder="ছবি সম্পর্কে কিছু বলুন..." class="w-full p-3 rounded-xl border-2 border-purple-200 focus:border-purple-600 outline-none bangla-font">
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-4 px-6 rounded-xl text-xl transition-all bangla-font">
+                                <i class="fas fa-cloud-upload-alt mr-2"></i>আপলোড করুন
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div id="uploadMessage" class="mt-4 hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 12: Most Liked Photos -->
+        <section class="py-16 bg-purple-50/50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl md:text-3xl font-bold text-center text-purple-800 mb-4 bangla-font">সর্বাধিক পছন্দের ছবি <i class="fas fa-fire text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">দর্শকদের সবচেয়ে পছন্দের মুহূর্ত</p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=400" alt="Top Photo" class="w-full h-32 object-cover rounded-xl">
+                        <div class="absolute top-2 left-2 bg-rose-600 text-white px-2 py-1 rounded-full text-xs">
+                            <i class="fas fa-heart"></i> ৩৪৫
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?q=80&w=400" alt="Top Photo" class="w-full h-32 object-cover rounded-xl">
+                        <div class="absolute top-2 left-2 bg-rose-600 text-white px-2 py-1 rounded-full text-xs">
+                            <i class="fas fa-heart"></i> ২৮৭
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1558383331-5203a718b5fe?q=80&w=400" alt="Top Photo" class="w-full h-32 object-cover rounded-xl">
+                        <div class="absolute top-2 left-2 bg-rose-600 text-white px-2 py-1 rounded-full text-xs">
+                            <i class="fas fa-heart"></i> ২৫৬
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1591085686350-798c0f9faa7f?q=80&w=400" alt="Top Photo" class="w-full h-32 object-cover rounded-xl">
+                        <div class="absolute top-2 left-2 bg-rose-600 text-white px-2 py-1 rounded-full text-xs">
+                            <i class="fas fa-heart"></i> ১৯৮
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 13: Memory Quiz -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl md:text-3xl font-bold text-center text-purple-800 mb-4 bangla-font">স্মৃতি কুইজ <i class="fas fa-question-circle text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">ছবি দেখে বলুন কোন ইভেন্টের?</p>
+                
+                <div class="max-w-md mx-auto bg-purple-50 p-6 rounded-2xl shadow-lg">
+                    <div class="text-center">
+                        <img id="quizImage" src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=400" alt="Quiz" class="w-full h-48 object-cover rounded-xl mx-auto mb-4">
+                        
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="checkQuiz('wedding')" class="quiz-option bg-white hover:bg-purple-100 p-3 rounded-xl border-2 border-purple-200 transition-all bangla-font">বিয়ে</button>
+                            <button onclick="checkQuiz('picnic')" class="quiz-option bg-white hover:bg-purple-100 p-3 rounded-xl border-2 border-purple-200 transition-all bangla-font">পিকনিক</button>
+                            <button onclick="checkQuiz('religious')" class="quiz-option bg-white hover:bg-purple-100 p-3 rounded-xl border-2 border-purple-200 transition-all bangla-font">ধর্মীয়</button>
+                            <button onclick="checkQuiz('festival')" class="quiz-option bg-white hover:bg-purple-100 p-3 rounded-xl border-2 border-purple-200 transition-all bangla-font">উৎসব</button>
+                        </div>
+                        
+                        <div id="quizResult" class="mt-4 text-lg bangla-font"></div>
+                        <button onclick="nextQuiz()" class="mt-4 bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-full bangla-font">
+                            পরবর্তী ছবি
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 14: Memory Journal -->
+        <section class="py-16 bg-purple-50/50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl md:text-3xl font-bold text-center text-purple-800 mb-4 bangla-font">স্মৃতির ডায়েরি <i class="fas fa-book-open text-amber-600"></i></h2>
+                <p class="text-center text-gray-600 mb-8 bangla-font">আপনার অনুভূতি লিখুন</p>
+                
+                <div class="max-w-lg mx-auto bg-white p-6 rounded-2xl shadow-xl">
+                    <form id="memoryForm" onsubmit="saveMemory(event)">
+                        <textarea id="memoryText" rows="4" placeholder="আপনার স্মৃতি বা অনুভূতি লিখুন..." class="w-full p-4 rounded-xl border-2 border-purple-200 focus:border-purple-600 outline-none bangla-font"></textarea>
+                        
+                        <div class="flex gap-4 mt-4">
+                            <input type="text" id="memoryAuthor" placeholder="আপনার নাম" class="flex-1 p-3 rounded-xl border-2 border-purple-200 focus:border-purple-600 outline-none bangla-font">
+                            <button type="submit" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-xl bangla-font">
+                                <i class="fas fa-pen mr-2"></i>লিখুন
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div id="memoryEntries" class="mt-6 space-y-3">
+                        <!-- Memory entries will appear here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer (Same as Homepage) -->
+        <footer class="bg-teal-900 text-white relative overflow-hidden">
+            <div class="absolute inset-0 gamcha-bg opacity-10"></div>
+            <div class="container mx-auto px-4 py-12 relative z-10">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 bangla-font">আনন্দ উৎসব</h3>
+                        <p class="text-teal-200 mb-4 bangla-font">বাংলাদেশের নিজস্ব আয়োজক। আপনার আনন্দকে আমরা দেই নতুন মাত্রা।</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-teal-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-all"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="w-10 h-10 bg-teal-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-all"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="w-10 h-10 bg-teal-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-all"><i class="fab fa-youtube"></i></a>
+                            <a href="#" class="w-10 h-10 bg-teal-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-all"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-4 bangla-font">দ্রুত লিংক</h4>
+                        <ul class="space-y-2">
+                            <li><a href="index.html" class="text-teal-200 hover:text-white transition-colors bangla-font">বাড়ি</a></li>
+                            <li><a href="biye.html" class="text-teal-200 hover:text-white transition-colors bangla-font">বিয়ে</a></li>
+                            <li><a href="picnic.html" class="text-teal-200 hover:text-white transition-colors bangla-font">পিকনিক</a></li>
+                            <li><a href="khatna-annaprashon.html" class="text-teal-200 hover:text-white transition-colors bangla-font">ধর্মীয় অনুষ্ঠান</a></li>
+                            <li><a href="boishakhi.html" class="text-teal-200 hover:text-white transition-colors bangla-font">বৈশাখী আয়োজন</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-4 bangla-font">সেবাসমূহ</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">ইভেন্ট প্ল্যানিং</a></li>
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">ক্যাটারিং</a></li>
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">ডেকোরেশন</a></li>
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">ফটোগ্রাফি</a></li>
+                            <li><a href="#" class="text-teal-200 hover:text-white transition-colors bangla-font">মিউজিক ও এন্টারটেইনমেন্ট</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-4 bangla-font">যোগাযোগ</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-start gap-2"><i class="fas fa-map-marker-alt mt-1 text-amber-400"></i> <span class="text-teal-200 bangla-font">বসুন্ধরা, ঢাকা - ১২২৯</span></li>
+                            <li class="flex items-start gap-2"><i class="fas fa-phone mt-1 text-amber-400"></i> <span class="text-teal-200 bangla-font">০১৭১২-৩৪৫৬৭৮</span></li>
+                            <li class="flex items-start gap-2"><i class="fas fa-envelope mt-1 text-amber-400"></i> <span class="text-teal-200">info@anandautsab.com</span></li>
+                        </ul>
+                        
+                        <!-- Newsletter -->
+                        <div class="mt-6">
+                            <h5 class="font-bold mb-2 bangla-font">আপডেট পান</h5>
+                            <form onsubmit="handleNewsletter(event)" class="flex">
+                                <input type="email" placeholder="ইমেইল" class="flex-1 p-2 rounded-l-lg text-gray-800 outline-none">
+                                <button type="submit" class="bg-amber-600 px-4 rounded-r-lg hover:bg-amber-700 transition-colors">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="border-t border-teal-800 mt-8 pt-8 text-center text-teal-300">
+                    <p class="bangla-font">© ২০২৪ আনন্দ উৎসব - সমস্ত অধিকার সংরক্ষিত | বাংলাদেশের নিজস্ব আয়োজক</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Lightbox JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+    
+    <script>
+        // ==================== GALLERY PAGE SPECIFIC FUNCTIONS ====================
+        
+        // Initialize Lightbox
+        lightbox.option({
+            'resizeDuration': 200,
+            'wrapAround': true,
+            'albumLabel': 'ছবি %1 - %2',
+            'fadeDuration': 300,
+            'imageFadeDuration': 300
+        });
+        
+        // Category Filter
+        function filterGallery(category) {
+            const sections = document.querySelectorAll('.gallery-section');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            // Update active button
+            buttons.forEach(btn => {
+                if(btn.getAttribute('data-filter') === category) {
+                    btn.classList.add('active-filter');
+                    btn.classList.remove('bg-gray-200', 'hover:bg-gray-300');
+                } else {
+                    btn.classList.remove('active-filter');
+                    btn.classList.add('bg-gray-200', 'hover:bg-gray-300');
+                }
+            });
+            
+            // Show/hide sections
+            if(category === 'all') {
+                sections.forEach(section => {
+                    section.style.display = 'block';
+                });
+            } else {
+                sections.forEach(section => {
+                    if(section.getAttribute('data-category') === category) {
+                        section.style.display = 'block';
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
+            }
+        }
+        
+        // Photo Filters (Color Effects)
+        function applyPhotoFilter(filter) {
+            const images = document.querySelectorAll('.gallery-item img');
+            const buttons = document.querySelectorAll('.filter-photo');
+            
+            // Update active button
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-purple-600', 'text-white');
+                btn.classList.add('bg-white');
+            });
+            event.target.classList.add('bg-purple-600', 'text-white');
+            
+            // Apply filter to all gallery images
+            images.forEach(img => {
+                switch(filter) {
+                    case 'none':
+                        img.style.filter = 'none';
+                        break;
+                    case 'sepia':
+                        img.style.filter = 'sepia(80%)';
+                        break;
+                    case 'grayscale':
+                        img.style.filter = 'grayscale(100%)';
+                        break;
+                    case 'warm':
+                        img.style.filter = 'brightness(110%) saturate(120%)';
+                        break;
+                    case 'cool':
+                        img.style.filter = 'brightness(105%) saturate(90%) hue-rotate(5deg)';
+                        break;
+                }
+            });
+        }
+        
+        // Like Photo Function
+        function likePhoto(element) {
+            const likeSpan = element.parentElement.querySelector('.like-count');
+            if(likeSpan) {
+                let count = parseInt(likeSpan.textContent);
+                likeSpan.textContent = count + 1;
+                
+                // Show animation
+                element.innerHTML = '<i class="fas fa-thumbs-up text-rose-400"></i>';
+                
+                // Optional: show message
+                alert('আপনার লাইকটি রেকর্ড করা হয়েছে!');
+            }
+        }
+        
+        // Video Modal
+        function playVideo(type) {
+            document.getElementById('videoModal').classList.remove('hidden');
+            document.getElementById('videoModal').classList.add('flex');
+        }
+        
+        function closeVideoModal() {
+            document.getElementById('videoModal').classList.add('hidden');
+        }
+        
+        // Upload Form
+        function handleUpload(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('uploaderName').value;
+            
+            showUploadMessage('আপনার ছবি আপলোডের জন্য পাঠানো হয়েছে। অ্যাডমিন অনুমোদনের পর দেখানো হবে।', 'success');
+            document.getElementById('uploadForm').reset();
+        }
+        
+        function showUploadMessage(msg, type) {
+            const msgDiv = document.getElementById('uploadMessage');
+            msgDiv.textContent = msg;
+            msgDiv.className = `mt-4 p-3 rounded-lg text-center ${type === 'error' ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'}`;
+            msgDiv.classList.remove('hidden');
+            
+            setTimeout(() => {
+                msgDiv.classList.add('hidden');
+            }, 5000);
+        }
+        
+        // Memory Quiz
+        const quizImages = [
+            { url: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=400', category: 'wedding' },
+            { url: 'https://images.unsplash.com/photo-1527529482837-4698179dc6ce?q=80&w=400', category: 'picnic' },
+            { url: 'https://images.unsplash.com/photo-1591085686350-798c0f9faa7f?q=80&w=400', category: 'religious' },
+            { url: 'https://images.unsplash.com/photo-1558383331-5203a718b5fe?q=80&w=400', category: 'festival' }
+        ];
+        
+        let currentQuiz = 0;
+        
+        function checkQuiz(answer) {
+            const result = document.getElementById('quizResult');
+            const correct = quizImages[currentQuiz].category;
+            
+            if(answer === correct) {
+                result.innerHTML = '<span class="text-green-600">✅ সঠিক উত্তর! আপনি চিনতে পেরেছেন!</span>';
+            } else {
+                result.innerHTML = '<span class="text-red-600">❌ ভুল উত্তর! আবার চেষ্টা করুন।</span>';
+            }
+        }
+        
+        function nextQuiz() {
+            currentQuiz = (currentQuiz + 1) % quizImages.length;
+            document.getElementById('quizImage').src = quizImages[currentQuiz].url;
+            document.getElementById('quizResult').innerHTML = '';
+        }
+        
+        // Memory Journal
+        function saveMemory(event) {
+            event.preventDefault();
+            
+            const text = document.getElementById('memoryText').value;
+            const author = document.getElementById('memoryAuthor').value;
+            
+            if(!text || !author) {
+                alert('অনুগ্রহ করে আপনার নাম ও স্মৃতি লিখুন');
+                return;
+            }
+            
+            const memoryDiv = document.createElement('div');
+            memoryDiv.className = 'bg-purple-50 p-4 rounded-xl';
+            memoryDiv.innerHTML = `
+                <p class="text-gray-800 mb-2 bangla-font">"${text}"</p>
+                <p class="text-right text-sm text-purple-600 bangla-font">- ${author}</p>
+            `;
+            
+            document.getElementById('memoryEntries').prepend(memoryDiv);
+            
+            document.getElementById('memoryForm').reset();
+        }
+        
+        // Newsletter
+        window.handleNewsletter = function(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            if(email) {
+                alert('আপডেটের জন্য ধন্যবাদ! আমরা খুব শীঘ্রই যোগাযোগ করব।');
+                event.target.reset();
+            }
+        };
+        
+        // Close modal on outside click
+        document.getElementById('videoModal')?.addEventListener('click', function(e) {
+            if(e.target === this) {
+                closeVideoModal();
+            }
+        });
+    </script>
+</body>
+</html>
